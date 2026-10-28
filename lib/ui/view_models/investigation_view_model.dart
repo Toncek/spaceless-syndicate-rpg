@@ -33,6 +33,8 @@ class InvestigationViewModel extends ChangeNotifier {
   final Set<String> _solvedHotspotIds = {};
   bool _isLoading = false;
   bool _disposed = false;
+  
+  final Set<int> _unlockedActs = {1};
 
   InvestigationViewModel({
     required this.caseRepository,
@@ -57,6 +59,14 @@ class InvestigationViewModel extends ChangeNotifier {
   SpecialistType get activeSpecialist => _activeSpecialist;
   Set<String> get solvedHotspotIds => _solvedHotspotIds;
   bool get isLoading => _isLoading;
+  Set<int> get unlockedActs => _unlockedActs;
+
+  bool isActUnlocked(int act) => _unlockedActs.contains(act);
+
+  void unlockAct(int act) {
+    _unlockedActs.add(act);
+    notifyListeners();
+  }
 
   /// Aggregates all tokens from hotspots in the case
   Map<String, ThaiToken> get tokenDictionary {
@@ -96,13 +106,26 @@ class InvestigationViewModel extends ChangeNotifier {
   }
 
   Future<void> loadAct1() async {
+    await loadAct(1);
+  }
+
+  Future<void> loadAct(int actNumber) async {
+    if (!isActUnlocked(actNumber)) return;
+
     _isLoading = true;
     notifyListeners();
     try {
-      final caseFile = await caseRepository.loadAct1NightMarket();
+      CaseFile caseFile;
+      if (actNumber == 1) {
+        caseFile = await caseRepository.loadAct1NightMarket();
+      } else if (actNumber == 2) {
+        caseFile = await caseRepository.loadAct2NeonTransit();
+      } else {
+        throw Exception('Unknown act number: $actNumber');
+      }
       setCase(caseFile);
     } catch (e) {
-      debugPrint('Error loading Act 1 case: $e');
+      debugPrint('Error loading Act $actNumber case: $e');
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -125,8 +148,27 @@ class InvestigationViewModel extends ChangeNotifier {
     }
   }
 
+  bool _areAllCurrentCaseHotspotsSolved() {
+    if (_currentCase == null) return false;
+    for (final node in _currentCase!.nodes) {
+      for (final hotspot in node.hotspots) {
+        if (!_solvedHotspotIds.contains(hotspot.id)) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
   void markHotspotSolved(String hotspotId) {
     _solvedHotspotIds.add(hotspotId);
+    
+    if (_currentCase != null && _currentCase!.caseId == 'case_01_vanishing_ledger') {
+      if (_areAllCurrentCaseHotspotsSolved()) {
+        unlockAct(2);
+      }
+    }
+    
     notifyListeners();
   }
 

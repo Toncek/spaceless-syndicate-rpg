@@ -24,4 +24,9 @@ class CaseRepository {
   Future<CaseFile> loadAct1NightMarket() async {
     return loadCase('assets/cases/act1_night_market.json');
   }
+
+  /// Helper to load Act 2 Neon Transit case.
+  Future<CaseFile> loadAct2NeonTransit() async {
+    return loadCase('assets/cases/act2_neon_transit.json');
+  }
 }
