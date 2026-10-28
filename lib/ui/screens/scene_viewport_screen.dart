@@ -7,6 +7,7 @@ import '../theme/syndicate_theme.dart';
 import '../view_models/investigation_view_model.dart';
 import '../widgets/tools/font_inspector_loupe_widget.dart';
 import '../widgets/tools/kham_phuan_oscilloscope_widget.dart';
+import '../widgets/tools/line_chat_terminal_widget.dart';
 import '../widgets/tools/srs_casebook_drawer.dart';
 import '../widgets/tools/syntactic_laser_cutter_widget.dart';
 
@@ -85,6 +86,19 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
           onPlayFrequency: (freq) {
             vm.ttsService.playNormal(freq);
           },
+          onSolved: (val) {
+            if (val) onSolved();
+          },
+        );
+      case 'LINE_TERMINAL':
+      case 'LINE_CHAT_TERMINAL':
+        return LineChatTerminalWidget(
+          contactName: 'K-9 Courier',
+          status: 'Online',
+          rawContinuousThai: hotspot.rawContinuousThai,
+          validCutIndices: hotspot.validCutIndices,
+          forbiddenVowelFrameCuts: hotspot.forbiddenVowelFrameCuts,
+          tokens: hotspot.tokens,
           onSolved: (val) {
             if (val) onSolved();
           },

@@ -136,7 +136,7 @@
       "hotspots": [
         {
           "id": "line_terminal_leak",
-          "type": "SPACELESS_DIALOGUE",
+          "type": "LINE_CHAT_TERMINAL",
           "requiredSpecialist": "STREET_FIXER",
           "position": { "x": 0.40, "y": 0.60 },
           "rawContinuousThai": "เขาส่งของคืนนี้",

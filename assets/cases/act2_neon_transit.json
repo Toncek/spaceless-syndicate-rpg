@@ -1,0 +1,140 @@
+{
+  "caseId": "case_02_phantom_cargo",
+  "act": 2,
+  "district": "NEON_TRANSIT_HUB",
+  "obecStage": 2,
+  "title": "The Phantom Cargo of Bang Sue",
+  "nodes": [
+    {
+      "sceneId": "act2_station_concourse",
+      "title": "Bang Sue Station Concourse",
+      "backgroundAsset": "assets/scenes/bang_sue_concourse.webp",
+      "connectedNodes": ["act2_cargo_platform"],
+      "hotspots": [
+        {
+          "id": "confused_transit_sign",
+          "type": "FONT_INSPECTOR_PUZZLE",
+          "requiredSpecialist": "STREET_FIXER",
+          "position": { "x": 0.40, "y": 0.30 },
+          "corruptedFontText": "คลาด",
+          "schoolFontReference": "ตลาด",
+          "lookAlikeGroup": ["ต", "ด", "ค"],
+          "forgedCharIndex": 0,
+          "explanationEn": "The corrupted transit sign uses a looped standard script where ต (t - mid class) looks like ค (kh - low class)."
+        }
+      ]
+    },
+    {
+      "sceneId": "act2_cargo_platform",
+      "title": "Platform 9 Cargo Bay",
+      "backgroundAsset": "assets/scenes/cargo_platform.webp",
+      "connectedNodes": ["act2_station_concourse", "act2_signal_tower"],
+      "hotspots": [
+        {
+          "id": "cargo_manifest_leak",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": { "x": 0.60, "y": 0.50 },
+          "rawContinuousThai": "ตำรวจตรวจกล่องหนัก",
+          "validCutIndices": [6, 11, 16],
+          "forbiddenVowelFrameCuts": [1, 2, 7, 8, 12, 13, 17],
+          "tokens": [
+            {
+              "id": "w_act2_01",
+              "th": "ตำรวจ",
+              "en": "police",
+              "enph": "tam-ruat",
+              "posTag": "SUBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "ตำ",
+                  "initial_consonant": "ต (t - mid class)",
+                  "vowel_pattern": "ำ (am compound)",
+                  "final_consonant": "",
+                  "tone_mark": "",
+                  "transcribed_syllable": "tam"
+                },
+                {
+                  "raw_syllable": "รวจ",
+                  "initial_consonant": "ร (r - low class)",
+                  "vowel_pattern": "ัว (ua compound)",
+                  "final_consonant": "จ (c - dead stop)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "ruat"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_02",
+              "th": "ตรวจ",
+              "en": "inspect",
+              "enph": "truat",
+              "posTag": "VERB",
+              "syllables": [
+                {
+                  "raw_syllable": "ตรวจ",
+                  "initial_consonant": "ต (t - mid class)",
+                  "vowel_pattern": "ัว (ua compound)",
+                  "final_consonant": "จ (c - dead stop)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "truat"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_03",
+              "th": "กล่อง",
+              "en": "box",
+              "enph": "klong",
+              "posTag": "OBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "กล่อง",
+                  "initial_consonant": "ก (k - mid class)",
+                  "vowel_pattern": "อ (long aw)",
+                  "final_consonant": "ง (ng - live sonorant)",
+                  "tone_mark": "่ (mai ek)",
+                  "transcribed_syllable": "klong"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_04",
+              "th": "หนัก",
+              "en": "heavy",
+              "enph": "nak",
+              "posTag": "ADJECTIVE",
+              "syllables": [
+                {
+                  "raw_syllable": "หนัก",
+                  "initial_consonant": "ห (h - high class)",
+                  "vowel_pattern": "ั (short a)",
+                  "final_consonant": "ก (k - dead stop)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "nak"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "act2_signal_tower",
+      "title": "Signal Dispatch Tower",
+      "backgroundAsset": "assets/scenes/signal_tower.webp",
+      "connectedNodes": ["act2_cargo_platform"],
+      "hotspots": [
+        {
+          "id": "dispatch_kham_phuan",
+          "type": "KHAM_PHUAN_PUZZLE",
+          "requiredSpecialist": "PHONETIC_ANALYST",
+          "position": { "x": 0.50, "y": 0.20 },
+          "rawSlangPair": "ตามี",
+          "decodedPair": "ตีมา",
+          "explanationEn": "Spoonerism slang swapping vowel mantles: ตามี (grandfather has) inverted decodes to ตีมา (hit towards)."
+        }
+      ]
+    }
+  ]
+}
