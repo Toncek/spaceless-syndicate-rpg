@@ -1,0 +1,152 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:spaceless_syndicate_rpg/data/models/case_models.dart';
+import 'package:spaceless_syndicate_rpg/data/models/syllable_breakdown.dart';
+import 'package:spaceless_syndicate_rpg/ui/widgets/tools/font_inspector_loupe_widget.dart';
+import 'package:spaceless_syndicate_rpg/ui/widgets/tools/kham_phuan_oscilloscope_widget.dart';
+import 'package:spaceless_syndicate_rpg/ui/widgets/tools/syllable_xray_compass_widget.dart';
+import 'package:spaceless_syndicate_rpg/ui/widgets/tools/syntactic_laser_cutter_widget.dart';
+
+void main() {
+  testWidgets('SyntacticLaserCutterWidget triggers rupture on prefix vowel and solves on valid cuts', (tester) async {
+    bool solved = false;
+    final tokens = [
+      const ThaiToken(id: '1', th: 'ฉัน', en: 'I', enph: 'chan', posTag: 'SUBJECT'),
+      const ThaiToken(id: '2', th: 'กิน', en: 'eat', enph: 'kin', posTag: 'VERB'),
+      const ThaiToken(id: '3', th: 'ข้าว', en: 'rice', enph: 'khaao', posTag: 'OBJECT'),
+    ];
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SyntacticLaserCutterWidget(
+            rawContinuousThai: 'ฉันกินข้าว',
+            validCutIndices: const [3, 6],
+            forbiddenVowelFrameCuts: const [1, 7],
+            tokens: tokens,
+            onSolved: (val) => solved = val,
+          ),
+        ),
+      ),
+    );
+
+    // Initial state: No rupture alert
+    expect(find.byKey(const ValueKey('vowel_rupture_alert')), findsNothing);
+
+    // Tap forbidden cut slot (index 1)
+    await tester.tap(find.byKey(const ValueKey('cut_slot_1')));
+    await tester.pump();
+
+    // Verify Vowel Frame Ruptured Alert is displayed
+    expect(find.byKey(const ValueKey('vowel_rupture_alert')), findsOneWidget);
+    expect(find.textContaining('VOWEL FRAME RUPTURED'), findsOneWidget);
+
+    // Tap valid cuts at index 3 and 6
+    await tester.tap(find.byKey(const ValueKey('cut_slot_3')));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('cut_slot_6')));
+    await tester.pump();
+
+    // Now roles are displayed
+    expect(find.text('ASSIGN SYNTACTIC ROLES:'), findsOneWidget);
+
+    // Assign SUBJECT to ฉัน, VERB to กิน, OBJECT to ข้าว
+    await tester.tap(find.widgetWithText(ChoiceChip, 'SUBJECT').first);
+    await tester.pump();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'VERB').at(1));
+    await tester.pump();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'OBJECT').at(2));
+    await tester.pump();
+
+    expect(solved, true);
+    expect(find.text('SYNTAX VERIFIED'), findsOneWidget);
+  });
+
+  testWidgets('SyllableXrayCompassWidget renders syllable in valid order and displays badges', (tester) async {
+    const syllable = SyllableBreakdown(
+      rawSyllable: 'ข้าว',
+      initialConsonant: 'ข (kh - high class)',
+      vowelPattern: 'า (long aa)',
+      finalConsonant: 'ว (w - live sonorant)',
+      toneMark: '้',
+      transcribedSyllable: 'khaao',
+    );
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: SyllableXrayCompassWidget(syllable: syllable),
+        ),
+      ),
+    );
+
+    expect(find.text('/khaao/'), findsOneWidget);
+    expect(find.text('High Class (Suung)'), findsOneWidget);
+    expect(find.text('Live (Kham Pen)'), findsOneWidget);
+    expect(find.text('Zone: RIGHT'), findsOneWidget);
+  });
+
+  testWidgets('FontInspectorLoupeWidget detects forgery at target index', (tester) async {
+    bool solved = false;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: FontInspectorLoupeWidget(
+            corruptedFontText: 'ป้านข้าว',
+            schoolFontReference: 'ร้านข้าว',
+            lookAlikeGroup: const ['ร', 'ป', 'บ'],
+            forgedCharIndex: 0,
+            explanationEn: 'In this headless neon font, the forger swapped ร with ป.',
+            onSolved: (val) => solved = val,
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byKey(const ValueKey('forgery_explanation_box')), findsNothing);
+
+    // Tap non-forged character index 1
+    await tester.tap(find.byKey(const ValueKey('corrupted_char_1')));
+    await tester.pump();
+    expect(solved, false);
+    expect(find.byKey(const ValueKey('forgery_explanation_box')), findsNothing);
+
+    // Tap forged character index 0
+    await tester.tap(find.byKey(const ValueKey('corrupted_char_0')));
+    await tester.pump();
+
+    expect(solved, true);
+    expect(find.byKey(const ValueKey('forgery_explanation_box')), findsOneWidget);
+    expect(find.textContaining('forger swapped ร with ป'), findsOneWidget);
+  });
+
+  testWidgets('KhamPhuanOscilloscopeWidget swaps mantles and decodes slang', (tester) async {
+    bool solved = false;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: KhamPhuanOscilloscopeWidget(
+            rawSlangPair: 'นาช้ำ',
+            decodedPair: 'น้ำชา',
+            explanationEn: 'Decoded to bribe tea money',
+            onSolved: (val) => solved = val,
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('CURRENT FREQUENCY: นาช้ำ'), findsOneWidget);
+    expect(find.text('SLANG DECODED'), findsNothing);
+
+    // Tap swap mantles button
+    await tester.tap(find.byKey(const ValueKey('swap_mantles_button')));
+    await tester.pump();
+
+    expect(solved, true);
+    expect(find.text('CURRENT FREQUENCY: น้ำชา'), findsOneWidget);
+    expect(find.text('SLANG DECODED'), findsOneWidget);
+    expect(find.text('Decoded to bribe tea money'), findsOneWidget);
+  });
+}
