@@ -10,6 +10,7 @@ import '../widgets/tools/kham_phuan_oscilloscope_widget.dart';
 import '../widgets/tools/line_chat_terminal_widget.dart';
 import '../widgets/tools/srs_casebook_drawer.dart';
 import '../widgets/tools/syntactic_laser_cutter_widget.dart';
+import '../widgets/tools/tone_contour_oscilloscope_widget.dart';
 
 class SceneViewportScreen extends ConsumerStatefulWidget {
   const SceneViewportScreen({super.key});
@@ -99,6 +100,16 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
           validCutIndices: hotspot.validCutIndices,
           forbiddenVowelFrameCuts: hotspot.forbiddenVowelFrameCuts,
           tokens: hotspot.tokens,
+          onSolved: (val) {
+            if (val) onSolved();
+          },
+        );
+      case 'TONE_CONTOUR_PUZZLE':
+        return ToneContourOscilloscopeWidget(
+          targetSyllable: hotspot.rawSlangPair.isNotEmpty
+              ? hotspot.rawSlangPair
+              : (hotspot.tokens.isNotEmpty ? hotspot.tokens.first.th : 'ข้าว'),
+          targetTone: hotspot.decodedPair.isNotEmpty ? hotspot.decodedPair : 'Falling',
           onSolved: (val) {
             if (val) onSolved();
           },
@@ -303,7 +314,11 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
                 ? Icons.check
                 : (hotspot.type == 'FONT_INSPECTOR_PUZZLE'
                     ? Icons.search
-                    : (hotspot.type == 'KHAM_PHUAN_PUZZLE' ? Icons.radio : Icons.content_cut)),
+                    : (hotspot.type == 'KHAM_PHUAN_PUZZLE'
+                        ? Icons.radio
+                        : (hotspot.type == 'TONE_CONTOUR_PUZZLE'
+                            ? Icons.graphic_eq
+                            : (hotspot.type.contains('LINE') ? Icons.chat : Icons.content_cut)))),
             color: Colors.black,
             size: 24,
           ),
