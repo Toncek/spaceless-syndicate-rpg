@@ -1,0 +1,299 @@
+import 'package:flutter/material.dart';
+import '../../theme/syndicate_theme.dart';
+import '../../../data/models/case_models.dart';
+
+class SyntacticLaserCutterWidget extends StatefulWidget {
+  final String rawContinuousThai;
+  final List<int> validCutIndices;
+  final List<int> forbiddenVowelFrameCuts;
+  final List<ThaiToken> tokens;
+  final ValueChanged<bool>? onSolved;
+
+  const SyntacticLaserCutterWidget({
+    super.key,
+    required this.rawContinuousThai,
+    required this.validCutIndices,
+    required this.forbiddenVowelFrameCuts,
+    required this.tokens,
+    this.onSolved,
+  });
+
+  @override
+  State<SyntacticLaserCutterWidget> createState() => _SyntacticLaserCutterWidgetState();
+}
+
+class _SyntacticLaserCutterWidgetState extends State<SyntacticLaserCutterWidget> {
+  final Set<int> _placedCuts = {};
+  String? _ruptureAlert;
+  final Map<int, String> _assignedRoles = {}; // tokenIndex -> roleTag
+  bool _cutsComplete = false;
+  bool _puzzleSolved = false;
+
+  void _onSlotTapped(int index) {
+    if (_puzzleSolved) return;
+
+    setState(() {
+      _ruptureAlert = null;
+      if (_placedCuts.contains(index)) {
+        _placedCuts.remove(index);
+      } else {
+        if (widget.forbiddenVowelFrameCuts.contains(index)) {
+          _ruptureAlert =
+              'VOWEL FRAME RUPTURED!\nPrefix vowels (เ-, แ-, โ-, ใ-, ไ-) are written to the left of the consonant core, but pronounced after it. Never slice a leading vowel away from its anchor!';
+          return;
+        }
+        _placedCuts.add(index);
+      }
+
+      // Check if all valid cuts are placed and no extra invalid cuts
+      final validSet = widget.validCutIndices.toSet();
+      if (_placedCuts.length == validSet.length && _placedCuts.containsAll(validSet)) {
+        _cutsComplete = true;
+      } else {
+        _cutsComplete = false;
+      }
+    });
+  }
+
+  void _onAssignRole(int tokenIndex, String role) {
+    setState(() {
+      _assignedRoles[tokenIndex] = role;
+      _checkCompletion();
+    });
+  }
+
+  void _checkCompletion() {
+    if (!_cutsComplete) return;
+
+    bool allCorrect = true;
+    for (int i = 0; i < widget.tokens.length; i++) {
+      final expected = widget.tokens[i].posTag.toUpperCase();
+      final assigned = _assignedRoles[i]?.toUpperCase();
+      if (assigned != expected) {
+        allCorrect = false;
+        break;
+      }
+    }
+
+    if (allCorrect) {
+      _puzzleSolved = true;
+      widget.onSolved?.call(true);
+    }
+  }
+
+  Color _getRoleColor(String? role) {
+    switch (role?.toUpperCase()) {
+      case 'SUBJECT':
+        return SyndicateColors.roleSubject;
+      case 'VERB':
+        return SyndicateColors.roleVerb;
+      case 'OBJECT':
+        return SyndicateColors.roleObject;
+      case 'TIME_PARTICLE':
+        return SyndicateColors.roleTimeParticle;
+      default:
+        return SyndicateColors.textSecondary;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final chars = widget.rawContinuousThai.characters.toList();
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: SyndicateColors.surface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: _puzzleSolved ? SyndicateColors.successEmerald : SyndicateColors.neonCyan.withValues(alpha: 0.6),
+          width: 1.5,
+        ),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'SYNTACTIC LASER CUTTER',
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: SyndicateColors.neonCyan,
+                      letterSpacing: 1.2,
+                    ),
+              ),
+              if (_puzzleSolved)
+                const Chip(
+                  avatar: Icon(Icons.check_circle, color: SyndicateColors.successEmerald, size: 18),
+                  label: Text('SYNTAX VERIFIED', style: TextStyle(color: SyndicateColors.successEmerald, fontWeight: FontWeight.bold)),
+                  backgroundColor: Color(0xFF064E3B),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          const Text(
+            'Tap between characters to place laser cuts. Isolate words without rupturing bound vowel frames.',
+            style: TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
+          ),
+          const SizedBox(height: 16),
+
+          // Laser cutting interactive strip
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
+            decoration: BoxDecoration(
+              color: SyndicateColors.background,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: SyndicateColors.surfaceBorder),
+            ),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (int i = 0; i < chars.length; i++) ...[
+                    Text(
+                      chars[i],
+                      style: SyndicateTheme.thaiStyle(
+                        fontSize: 26,
+                        fontWeight: FontWeight.bold,
+                        color: SyndicateColors.textPrimary,
+                      ),
+                    ),
+                    if (i < chars.length - 1)
+                      GestureDetector(
+                        key: ValueKey('cut_slot_${i + 1}'),
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => _onSlotTapped(i + 1),
+                        child: Container(
+                          width: 22,
+                          height: 48,
+                          alignment: Alignment.center,
+                          child: _placedCuts.contains(i + 1)
+                              ? Container(
+                                  width: 4,
+                                  height: 40,
+                                  decoration: BoxDecoration(
+                                    color: SyndicateColors.neonCyan,
+                                    borderRadius: BorderRadius.circular(2),
+                                    boxShadow: const [
+                                      BoxShadow(color: SyndicateColors.neonCyan, blurRadius: 8),
+                                    ],
+                                  ),
+                                )
+                              : Container(
+                                  width: 2,
+                                  height: 20,
+                                  color: SyndicateColors.surfaceBorder,
+                                ),
+                        ),
+                      ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+
+          // Vowel Frame Rupture Alert
+          if (_ruptureAlert != null) ...[
+            const SizedBox(height: 14),
+            Container(
+              key: const ValueKey('vowel_rupture_alert'),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: const Color(0xFF450A0A),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: SyndicateColors.alertCrimson, width: 1.5),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.warning_amber_rounded, color: SyndicateColors.alertCrimson, size: 28),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      _ruptureAlert!,
+                      style: const TextStyle(
+                        color: Color(0xFFFCA5A5),
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                        height: 1.4,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+
+          // Token Role Tagging Section (Active once valid cuts are placed)
+          if (_cutsComplete) ...[
+            const SizedBox(height: 20),
+            Text(
+              'ASSIGN SYNTACTIC ROLES:',
+              style: Theme.of(context).textTheme.titleSmall?.copyWith(color: SyndicateColors.neonAmber),
+            ),
+            const SizedBox(height: 10),
+            for (int i = 0; i < widget.tokens.length; i++) ...[
+              _buildTokenRoleRow(i, widget.tokens[i]),
+              const SizedBox(height: 8),
+            ],
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTokenRoleRow(int index, ThaiToken token) {
+    const roles = ['SUBJECT', 'VERB', 'OBJECT', 'TIME_PARTICLE'];
+    final assigned = _assignedRoles[index];
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: SyndicateColors.surfaceVariant,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 70,
+            child: Text(
+              token.th,
+              style: SyndicateTheme.thaiStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+          ),
+          Text(
+            '(${token.en})',
+            style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
+          ),
+          const Spacer(),
+          Wrap(
+            spacing: 6,
+            children: roles.map((role) {
+              final isSelected = assigned?.toUpperCase() == role;
+              final color = _getRoleColor(role);
+
+              return ChoiceChip(
+                label: Text(
+                  role.replaceAll('_', ' '),
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    color: isSelected ? Colors.black : color,
+                  ),
+                ),
+                selected: isSelected,
+                selectedColor: color,
+                backgroundColor: SyndicateColors.surface,
+                onSelected: (val) {
+                  if (val) _onAssignRole(index, role);
+                },
+              );
+            }).toList(),
+          ),
+        ],
+      ),
+    );
+  }
+}
