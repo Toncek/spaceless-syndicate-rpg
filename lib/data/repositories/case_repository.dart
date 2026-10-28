@@ -1,0 +1,27 @@
+import 'dart:convert';
+import 'package:flutter/services.dart';
+import '../models/case_models.dart';
+
+class CaseRepository {
+  final AssetBundle? bundle;
+
+  CaseRepository({this.bundle});
+
+  /// Loads a CaseFile from JSON string directly (useful for tests or custom loaders).
+  CaseFile loadFromString(String jsonString) {
+    final Map<String, dynamic> data = json.decode(jsonString) as Map<String, dynamic>;
+    return CaseFile.fromJson(data);
+  }
+
+  /// Loads a CaseFile from assets.
+  Future<CaseFile> loadCase(String assetPath) async {
+    final activeBundle = bundle ?? rootBundle;
+    final jsonString = await activeBundle.loadString(assetPath);
+    return loadFromString(jsonString);
+  }
+
+  /// Helper to load Act 1 Night Market default case.
+  Future<CaseFile> loadAct1NightMarket() async {
+    return loadCase('assets/cases/act1_night_market.json');
+  }
+}

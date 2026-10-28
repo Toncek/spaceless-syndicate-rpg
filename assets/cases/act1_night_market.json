@@ -110,6 +110,118 @@
           ]
         }
       ]
+    },
+    {
+      "sceneId": "act1_alley_radio_box",
+      "title": "Alleyway Radio Box",
+      "backgroundAsset": "assets/scenes/alley_radio_box.webp",
+      "connectedNodes": ["act1_market_stall_01", "act1_smuggler_terminal"],
+      "hotspots": [
+        {
+          "id": "radio_kham_phuan_code",
+          "type": "KHAM_PHUAN_PUZZLE",
+          "requiredSpecialist": "PHONETIC_ANALYST",
+          "position": { "x": 0.50, "y": 0.45 },
+          "rawSlangPair": "นาช้ำ",
+          "decodedPair": "น้ำชา",
+          "explanationEn": "Spoonerism slang swapping vowel mantles: นาช้ำ (bruised field) inverted decodes to น้ำชา (tea / bribe payoff money)."
+        }
+      ]
+    },
+    {
+      "sceneId": "act1_smuggler_terminal",
+      "title": "Smuggler's LINE Chat Terminal",
+      "backgroundAsset": "assets/scenes/smuggler_terminal.webp",
+      "connectedNodes": ["act1_alley_radio_box"],
+      "hotspots": [
+        {
+          "id": "line_terminal_leak",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "STREET_FIXER",
+          "position": { "x": 0.40, "y": 0.60 },
+          "rawContinuousThai": "เขาส่งของคืนนี้",
+          "validCutIndices": [3, 6, 10],
+          "forbiddenVowelFrameCuts": [1, 7, 11],
+          "tokens": [
+            {
+              "id": "w_act1_05",
+              "th": "เขา",
+              "en": "he / they",
+              "enph": "khao",
+              "posTag": "SUBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "เขา",
+                  "initial_consonant": "ข (kh - high class)",
+                  "vowel_pattern": "เ-า (ao compound)",
+                  "final_consonant": "",
+                  "tone_mark": "",
+                  "transcribed_syllable": "khao"
+                }
+              ]
+            },
+            {
+              "id": "w_act1_06",
+              "th": "ส่ง",
+              "en": "send / deliver",
+              "enph": "song",
+              "posTag": "VERB",
+              "syllables": [
+                {
+                  "raw_syllable": "ส่ง",
+                  "initial_consonant": "ส (s - high class)",
+                  "vowel_pattern": "Short o (inherent)",
+                  "final_consonant": "ง (ng - live sonorant)",
+                  "tone_mark": "่ (mai ek)",
+                  "transcribed_syllable": "song"
+                }
+              ]
+            },
+            {
+              "id": "w_act1_07",
+              "th": "ของ",
+              "en": "goods / contraband",
+              "enph": "khong",
+              "posTag": "OBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "ของ",
+                  "initial_consonant": "ข (kh - high class)",
+                  "vowel_pattern": "อ (long aw)",
+                  "final_consonant": "ง (ng - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "khong"
+                }
+              ]
+            },
+            {
+              "id": "w_act1_08",
+              "th": "คืนนี้",
+              "en": "tonight",
+              "enph": "khuen-nii",
+              "posTag": "TIME_PARTICLE",
+              "syllables": [
+                {
+                  "raw_syllable": "คืน",
+                  "initial_consonant": "ค (kh - low class)",
+                  "vowel_pattern": "ื (long ue)",
+                  "final_consonant": "น (n - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "khuen"
+                },
+                {
+                  "raw_syllable": "นี้",
+                  "initial_consonant": "น (n - low class)",
+                  "vowel_pattern": "ี (long ii)",
+                  "final_consonant": "",
+                  "tone_mark": "้ (mai tho)",
+                  "transcribed_syllable": "nii"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
