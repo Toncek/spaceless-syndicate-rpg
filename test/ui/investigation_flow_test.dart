@@ -1,0 +1,135 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:spaceless_syndicate_rpg/data/models/case_models.dart';
+import 'package:spaceless_syndicate_rpg/data/models/specialist_profile.dart';
+import 'package:spaceless_syndicate_rpg/data/repositories/case_repository.dart';
+import 'package:spaceless_syndicate_rpg/services/srs_casebook_service.dart';
+import 'package:spaceless_syndicate_rpg/services/tts_service.dart';
+import 'package:spaceless_syndicate_rpg/ui/screens/bangkok_map_screen.dart';
+import 'package:spaceless_syndicate_rpg/ui/screens/scene_viewport_screen.dart';
+import 'package:spaceless_syndicate_rpg/ui/view_models/investigation_view_model.dart';
+
+void main() {
+  CaseFile createMockCase() {
+    return const CaseFile(
+      caseId: 'case_01_vanishing_ledger',
+      act: 1,
+      district: 'NIGHT_FOOD_MARKET',
+      obecStage: 1,
+      title: 'The Vanishing Rice Ledger',
+      nodes: [
+        CaseNode(
+          sceneId: 'act1_market_stall_01',
+          title: "Uncle Somchai's Rice Stall",
+          backgroundAsset: 'assets/scenes/market_rice_stall.webp',
+          connectedNodes: ['act1_alley_radio_box'],
+          hotspots: [
+            SceneHotspot(
+              id: 'neon_sign_forgery',
+              type: 'FONT_INSPECTOR_PUZZLE',
+              requiredSpecialist: SpecialistType.STREET_FIXER,
+              position: HotspotPosition(x: 0.5, y: 0.3),
+              corruptedFontText: 'ป้านข้าว',
+              schoolFontReference: 'ร้านข้าว',
+              lookAlikeGroup: ['ร', 'ป', 'บ'],
+              forgedCharIndex: 0,
+              explanationEn: 'Forger swapped ร with ป.',
+            ),
+            SceneHotspot(
+              id: 'witness_somchai_dialogue',
+              type: 'SPACELESS_DIALOGUE',
+              requiredSpecialist: SpecialistType.CRYPTOGRAPHER,
+              position: HotspotPosition(x: 0.3, y: 0.5),
+              rawContinuousThai: 'ฉันกินข้าว',
+              validCutIndices: [3],
+              forbiddenVowelFrameCuts: [1],
+              tokens: [
+                ThaiToken(id: 'w1', th: 'ฉัน', en: 'I', enph: 'chan', posTag: 'SUBJECT'),
+                ThaiToken(id: 'w2', th: 'กินข้าว', en: 'eat rice', enph: 'kin-khaao', posTag: 'VERB'),
+              ],
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  testWidgets('Investigation Flow: Node navigation, specialist switching, and hotspot interactions', (tester) async {
+    final mockCase = createMockCase();
+    final caseRepo = CaseRepository();
+    final srsService = SrsCasebookService();
+    final ttsService = TtsService();
+    final vm = InvestigationViewModel(
+      caseRepository: caseRepo,
+      casebookService: srsService,
+      ttsService: ttsService,
+    );
+    vm.setCase(mockCase);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          investigationViewModelProvider.overrideWith((ref) => vm),
+          srsCasebookServiceProvider.overrideWith((ref) => srsService),
+        ],
+        child: const MaterialApp(
+          home: BangkokMapScreen(),
+        ),
+      ),
+    );
+
+    // Verify Bangkok Map renders nodes
+    expect(find.text('BANGKOK DISTRICT MAP'), findsOneWidget);
+    expect(find.text("Uncle Somchai's Rice Stall"), findsOneWidget);
+
+    // Tap node tile to navigate to SceneViewportScreen
+    await tester.tap(find.byKey(const ValueKey('node_tile_act1_market_stall_01')));
+    await tester.pumpAndSettle();
+
+    // Verify Scene Viewport is active
+    expect(find.text("UNCLE SOMCHAI'S RICE STALL"), findsOneWidget);
+
+    // Active specialist default is CRYPTOGRAPHER
+    expect(vm.activeSpecialist, SpecialistType.CRYPTOGRAPHER);
+
+    // Tapping Font Inspector hotspot (requires STREET_FIXER) when CRYPTOGRAPHER is active shows mismatch
+    await tester.tap(find.byKey(const ValueKey('hotspot_neon_sign_forgery')));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Specialist Mismatch'), findsOneWidget);
+
+    // Dismiss SnackBar to unblock HUD chips
+    ScaffoldMessenger.of(tester.element(find.byType(SceneViewportScreen))).clearSnackBars();
+    await tester.pumpAndSettle();
+
+    // Switch specialist to STREET_FIXER via HUD
+    await tester.tap(find.byKey(const ValueKey('specialist_chip_STREET_FIXER')));
+    await tester.pumpAndSettle();
+
+    expect(vm.activeSpecialist, SpecialistType.STREET_FIXER);
+
+    // Now tap Font Inspector hotspot again -> Dialog opens
+    await tester.tap(find.byKey(const ValueKey('hotspot_neon_sign_forgery')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('FONT INSPECTOR LOUPE'), findsOneWidget);
+
+    // Solve the puzzle inside dialog
+    await tester.tap(find.byKey(const ValueKey('corrupted_char_0')));
+    await tester.pumpAndSettle();
+
+    expect(vm.isHotspotSolved('neon_sign_forgery'), true);
+
+    // Close dialog
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+
+    // Open SRS Casebook Drawer
+    await tester.tap(find.byKey(const ValueKey('open_casebook_button')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('SRS CASEBOOK LEXICON'), findsOneWidget);
+    expect(find.text('ฉัน'), findsOneWidget);
+  });
+}
