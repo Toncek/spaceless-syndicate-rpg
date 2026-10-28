@@ -29,10 +29,13 @@ class _SrsCasebookDrawerState extends State<SrsCasebookDrawer> {
   void initState() {
     super.initState();
     if (widget.isInterrogationActive) {
-      // Record peek on active words
-      for (final word in widget.casebookService.allWords) {
-        widget.casebookService.recordCasebookPeek(word.wordId, isInterrogationActive: true);
-      }
+      // Record peek on active words post-frame to prevent markNeedsBuild collision
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        for (final word in widget.casebookService.allWords) {
+          widget.casebookService.recordCasebookPeek(word.wordId, isInterrogationActive: true);
+        }
+      });
     }
   }
 

@@ -117,7 +117,7 @@ class _StreetInterceptionModalState extends State<StreetInterceptionModal> {
                         ),
                       ),
                       Text(
-                        'Recall without notes to maintain your cover: 00:0${_remainingSeconds}s',
+                        'Recall without notes to maintain your cover: 00:${_remainingSeconds.toString().padLeft(2, '0')}s',
                         style: const TextStyle(color: SyndicateColors.neonAmber, fontSize: 12),
                       ),
                     ],

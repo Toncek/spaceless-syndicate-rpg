@@ -63,6 +63,8 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
   }
 
   Widget _buildToolForHotspot(SceneHotspot hotspot, VoidCallback onSolved) {
+    final vm = ref.read(investigationViewModelProvider);
+
     switch (hotspot.type) {
       case 'FONT_INSPECTOR_PUZZLE':
         return FontInspectorLoupeWidget(
@@ -80,6 +82,9 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
           rawSlangPair: hotspot.rawSlangPair,
           decodedPair: hotspot.decodedPair,
           explanationEn: hotspot.explanationEn,
+          onPlayFrequency: (freq) {
+            vm.ttsService.playNormal(freq);
+          },
           onSolved: (val) {
             if (val) onSolved();
           },
@@ -91,6 +96,22 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
           validCutIndices: hotspot.validCutIndices,
           forbiddenVowelFrameCuts: hotspot.forbiddenVowelFrameCuts,
           tokens: hotspot.tokens,
+          onConsultCasebook: () {
+            showModalBottomSheet(
+              context: context,
+              backgroundColor: Colors.transparent,
+              isScrollControlled: true,
+              builder: (sheetCtx) => SizedBox(
+                height: MediaQuery.of(sheetCtx).size.height * 0.85,
+                child: SrsCasebookDrawer(
+                  casebookService: vm.casebookService,
+                  tokenDictionary: vm.tokenDictionary,
+                  isInterrogationActive: true,
+                  onClose: () => Navigator.of(sheetCtx).pop(),
+                ),
+              ),
+            );
+          },
           onSolved: (val) {
             if (val) onSolved();
           },

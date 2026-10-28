@@ -96,6 +96,32 @@ void main() {
         finalConsonant: 'ก (k - stop)',
       );
       expect(deadSyllable.isLiveSyllable, false);
+
+      // 5. Inherent vowel zone
+      final inherentSyllable = SyllableBreakdown(
+        rawSyllable: 'ส่ง',
+        initialConsonant: 'ส (s - high class)',
+        vowelPattern: 'Short o (inherent)',
+        finalConsonant: 'ง (ng - live)',
+      );
+      expect(inherentSyllable.vowelSpatialZone, 'inherent');
+
+      // 6. Fallback initial consonant from rawSyllable when initialConsonant descriptor is empty
+      final fallbackSyllable = SyllableBreakdown(
+        rawSyllable: 'กิ',
+        initialConsonant: '',
+        vowelPattern: 'ิ (short i)',
+      );
+      expect(fallbackSyllable.initialConsonantChar, 'ก');
+      expect(fallbackSyllable.consonantToneClass, 'mid');
+
+      // 7. Empty syllable returns unknown tone class
+      const emptySyllable = SyllableBreakdown(
+        rawSyllable: '',
+        initialConsonant: '',
+        vowelPattern: '',
+      );
+      expect(emptySyllable.consonantToneClass, 'unknown');
     });
   });
 }

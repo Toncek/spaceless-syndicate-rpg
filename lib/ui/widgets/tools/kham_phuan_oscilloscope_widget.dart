@@ -6,6 +6,7 @@ class KhamPhuanOscilloscopeWidget extends StatefulWidget {
   final String decodedPair;
   final String? explanationEn;
   final ValueChanged<bool>? onSolved;
+  final ValueChanged<String>? onPlayFrequency;
 
   const KhamPhuanOscilloscopeWidget({
     super.key,
@@ -13,6 +14,7 @@ class KhamPhuanOscilloscopeWidget extends StatefulWidget {
     required this.decodedPair,
     this.explanationEn,
     this.onSolved,
+    this.onPlayFrequency,
   });
 
   @override
@@ -31,18 +33,69 @@ class _KhamPhuanOscilloscopeWidgetState extends State<KhamPhuanOscilloscopeWidge
     });
   }
 
-  // Parses 2 syllables from "นาช้ำ"
-  // Core 1: น, Mantle 1: า
-  // Core 2: ช, Mantle 2: ้ำ
-  String get _core1 => widget.rawSlangPair.isNotEmpty ? widget.rawSlangPair[0] : '';
-  String get _mantle1 => widget.rawSlangPair.length > 1 ? widget.rawSlangPair[1] : '';
-  String get _core2 => widget.rawSlangPair.length > 2 ? widget.rawSlangPair[2] : '';
-  String get _mantle2 => widget.rawSlangPair.length > 3 ? widget.rawSlangPair.substring(3) : '';
+  (String, String, String, String) _getDecomposedSyllables() {
+    final raw = widget.rawSlangPair.trim();
+    if (raw.isEmpty) return ('', '', '', '');
+
+    // 1. Check if space or hyphen separated
+    final parts = raw.split(RegExp(r'[\s\-]+')).where((s) => s.isNotEmpty).toList();
+    if (parts.length >= 2) {
+      final s1 = _extractCoreAndMantle(parts[0]);
+      final s2 = _extractCoreAndMantle(parts[1]);
+      return (s1.$1, s1.$2, s2.$1, s2.$2);
+    }
+
+    // 2. Continuous Thai: identify consonant positions
+    final consonants = <int>[];
+    for (int i = 0; i < raw.length; i++) {
+      final code = raw.codeUnitAt(i);
+      if (code >= 0x0E01 && code <= 0x0E2E) {
+        consonants.add(i);
+      }
+    }
+
+    if (consonants.length >= 2) {
+      int splitIdx = consonants[1];
+      if (splitIdx > 0 && _isPrefixVowel(raw.codeUnitAt(splitIdx - 1))) {
+        splitIdx--;
+      }
+      final syl1 = raw.substring(0, splitIdx);
+      final syl2 = raw.substring(splitIdx);
+      final s1 = _extractCoreAndMantle(syl1);
+      final s2 = _extractCoreAndMantle(syl2);
+      return (s1.$1, s1.$2, s2.$1, s2.$2);
+    }
+
+    // Fallback safe slicing
+    final c1 = raw.isNotEmpty ? raw[0] : '';
+    final m1 = raw.length > 1 ? raw[1] : '';
+    final c2 = raw.length > 2 ? raw[2] : '';
+    final m2 = raw.length > 3 ? raw.substring(3) : '';
+    return (c1, m1, c2, m2);
+  }
+
+  static bool _isPrefixVowel(int code) {
+    return code >= 0x0E40 && code <= 0x0E44;
+  }
+
+  static (String, String) _extractCoreAndMantle(String syllable) {
+    if (syllable.isEmpty) return ('', '');
+    for (int i = 0; i < syllable.length; i++) {
+      final code = syllable.codeUnitAt(i);
+      if (code >= 0x0E01 && code <= 0x0E2E) {
+        final core = syllable[i];
+        final mantle = syllable.substring(0, i) + syllable.substring(i + 1);
+        return (core, mantle);
+      }
+    }
+    return (syllable[0], syllable.length > 1 ? syllable.substring(1) : '');
+  }
 
   @override
   Widget build(BuildContext context) {
-    final activeMantle1 = _isSwapped ? _mantle2 : _mantle1;
-    final activeMantle2 = _isSwapped ? _mantle1 : _mantle2;
+    final (core1, mantle1, core2, mantle2) = _getDecomposedSyllables();
+    final activeMantle1 = _isSwapped ? mantle2 : mantle1;
+    final activeMantle2 = _isSwapped ? mantle1 : mantle2;
     final currentText = _isSwapped ? widget.decodedPair : widget.rawSlangPair;
 
     return Container(
@@ -118,7 +171,7 @@ class _KhamPhuanOscilloscopeWidgetState extends State<KhamPhuanOscilloscopeWidge
                     // Syllable 1
                     _buildSyllableUnit(
                       unitIndex: 1,
-                      core: _core1,
+                      core: core1,
                       mantle: activeMantle1,
                       isSwapped: _isSwapped,
                     ),
@@ -138,20 +191,34 @@ class _KhamPhuanOscilloscopeWidgetState extends State<KhamPhuanOscilloscopeWidge
                     // Syllable 2
                     _buildSyllableUnit(
                       unitIndex: 2,
-                      core: _core2,
+                      core: core2,
                       mantle: activeMantle2,
                       isSwapped: _isSwapped,
                     ),
                   ],
                 ),
                 const SizedBox(height: 12),
-                Text(
-                  'CURRENT FREQUENCY: $currentText',
-                  style: TextStyle(
-                    color: _isSwapped ? SyndicateColors.successEmerald : SyndicateColors.textPrimary,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      'CURRENT FREQUENCY: $currentText',
+                      style: TextStyle(
+                        color: _isSwapped ? SyndicateColors.successEmerald : SyndicateColors.textPrimary,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    if (widget.onPlayFrequency != null) ...[
+                      const SizedBox(width: 8),
+                      IconButton(
+                        key: const ValueKey('play_frequency_audio_button'),
+                        icon: const Icon(Icons.volume_up, color: SyndicateColors.neonCyan, size: 20),
+                        onPressed: () => widget.onPlayFrequency!(currentText),
+                        tooltip: 'Listen to frequency',
+                      ),
+                    ],
+                  ],
                 ),
               ],
             ),

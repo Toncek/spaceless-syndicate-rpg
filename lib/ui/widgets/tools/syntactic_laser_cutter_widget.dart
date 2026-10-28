@@ -8,6 +8,7 @@ class SyntacticLaserCutterWidget extends StatefulWidget {
   final List<int> forbiddenVowelFrameCuts;
   final List<ThaiToken> tokens;
   final ValueChanged<bool>? onSolved;
+  final VoidCallback? onConsultCasebook;
 
   const SyntacticLaserCutterWidget({
     super.key,
@@ -16,6 +17,7 @@ class SyntacticLaserCutterWidget extends StatefulWidget {
     required this.forbiddenVowelFrameCuts,
     required this.tokens,
     this.onSolved,
+    this.onConsultCasebook,
   });
 
   @override
@@ -98,7 +100,7 @@ class _SyntacticLaserCutterWidgetState extends State<SyntacticLaserCutterWidget>
 
   @override
   Widget build(BuildContext context) {
-    final chars = widget.rawContinuousThai.characters.toList();
+    final chars = widget.rawContinuousThai.split('');
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -124,12 +126,24 @@ class _SyntacticLaserCutterWidgetState extends State<SyntacticLaserCutterWidget>
                       letterSpacing: 1.2,
                     ),
               ),
-              if (_puzzleSolved)
-                const Chip(
-                  avatar: Icon(Icons.check_circle, color: SyndicateColors.successEmerald, size: 18),
-                  label: Text('SYNTAX VERIFIED', style: TextStyle(color: SyndicateColors.successEmerald, fontWeight: FontWeight.bold)),
-                  backgroundColor: Color(0xFF064E3B),
-                ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (widget.onConsultCasebook != null)
+                    IconButton(
+                      key: const ValueKey('consult_casebook_cutter_button'),
+                      icon: const Icon(Icons.menu_book, color: SyndicateColors.neonAmber, size: 20),
+                      tooltip: 'Consult SRS Casebook (Interrogation Peek Alert!)',
+                      onPressed: widget.onConsultCasebook,
+                    ),
+                  if (_puzzleSolved)
+                    const Chip(
+                      avatar: Icon(Icons.check_circle, color: SyndicateColors.successEmerald, size: 18),
+                      label: Text('SYNTAX VERIFIED', style: TextStyle(color: SyndicateColors.successEmerald, fontWeight: FontWeight.bold)),
+                      backgroundColor: Color(0xFF064E3B),
+                    ),
+                ],
+              ),
             ],
           ),
           const SizedBox(height: 12),

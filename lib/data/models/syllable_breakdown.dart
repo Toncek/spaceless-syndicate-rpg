@@ -44,6 +44,12 @@ class SyllableBreakdown {
         return String.fromCharCode(rune);
       }
     }
+    // Fallback to rawSyllable if initialConsonant descriptor is empty
+    for (final rune in rawSyllable.runes) {
+      if (rune >= 0x0E01 && rune <= 0x0E2E) {
+        return String.fromCharCode(rune);
+      }
+    }
     return '';
   }
 
@@ -62,10 +68,12 @@ class SyllableBreakdown {
   /// - 'high': ข ฃ ฉ ฐ ถ ผ ฝ ศ ษ ส ห
   /// - 'low': all other consonants
   String get consonantToneClass {
+    final char = initialConsonantChar;
+    if (char.isEmpty) return 'unknown';
+
     const midConsonants = {'ก', 'จ', 'ด', 'ต', 'ฎ', 'ฏ', 'บ', 'ป', 'อ'};
     const highConsonants = {'ข', 'ฃ', 'ฉ', 'ฐ', 'ถ', 'ผ', 'ฝ', 'ศ', 'ษ', 'ส', 'ห'};
 
-    final char = initialConsonantChar;
     if (midConsonants.contains(char)) {
       return 'mid';
     }
@@ -94,6 +102,10 @@ class SyllableBreakdown {
     }
 
     // Open syllable (no final consonant): short vowels are Dead, long are Live
+    if (vowelPattern.toLowerCase().contains('short')) {
+      return false;
+    }
+
     const shortVowels = {'ะ', 'ิ', 'ึ', 'ุ', 'ั', '็'};
     for (final rune in vowelPattern.runes) {
       if (shortVowels.contains(String.fromCharCode(rune))) {
@@ -104,6 +116,7 @@ class SyllableBreakdown {
   }
 
   /// Spatial classification of the vowel pattern:
+  /// - 'inherent': unwritten vowels in the core
   /// - 'left': เ- แ- โ- ใ- ไ-
   /// - 'right': -า -ะ -ำ
   /// - 'top': -ิ -ี -ึ -ื -ั -็
@@ -111,6 +124,10 @@ class SyllableBreakdown {
   /// - 'compound': combinations like เ-ือ, เ-ีย, เ-าะ, etc.
   String get vowelSpatialZone {
     final pattern = vowelPattern;
+    if (pattern.toLowerCase().contains('inherent')) {
+      return 'inherent';
+    }
+
     final hasLeft = pattern.contains('เ') || pattern.contains('แ') || pattern.contains('โ') || pattern.contains('ใ') || pattern.contains('ไ');
     final hasTop = pattern.contains('ิ') || pattern.contains('ี') || pattern.contains('ึ') || pattern.contains('ื') || pattern.contains('ั') || pattern.contains('็') || pattern.contains('ํ');
     final hasBottom = pattern.contains('ุ') || pattern.contains('ู');

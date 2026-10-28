@@ -44,6 +44,7 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
             targetWord: targetWord,
             onEncounterResolved: (success) {
               Navigator.of(dialogCtx).pop();
+              if (!mounted) return;
               srs.clearStreetInterception();
               if (success) {
                 srs.recordRecallWithoutPeeking(targetWord.wordId);
@@ -226,7 +227,7 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
     );
   }
 
-  Widget _buildSceneNodeTile(dynamic node) {
+  Widget _buildSceneNodeTile(CaseNode node) {
     final vm = ref.watch(investigationViewModelProvider);
     final isCurrent = vm.currentNode?.sceneId == node.sceneId;
 

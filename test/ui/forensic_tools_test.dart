@@ -149,4 +149,67 @@ void main() {
     expect(find.text('SLANG DECODED'), findsOneWidget);
     expect(find.text('Decoded to bribe tea money'), findsOneWidget);
   });
+
+  testWidgets('KhamPhuanOscilloscopeWidget supports audio playback and complex space-separated pairs', (tester) async {
+    String? playedText;
+    bool solved = false;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: KhamPhuanOscilloscopeWidget(
+            rawSlangPair: 'เท นา',
+            decodedPair: 'ทา เน',
+            onPlayFrequency: (freq) => playedText = freq,
+            onSolved: (val) => solved = val,
+          ),
+        ),
+      ),
+    );
+
+    // Initial audio button test
+    final audioBtn = find.byKey(const ValueKey('play_frequency_audio_button'));
+    expect(audioBtn, findsOneWidget);
+    await tester.tap(audioBtn);
+    await tester.pump();
+    expect(playedText, 'เท นา');
+
+    // Swap
+    await tester.tap(find.byKey(const ValueKey('swap_mantles_button')));
+    await tester.pump();
+    expect(solved, true);
+
+    // Audio button on swapped state
+    await tester.tap(audioBtn);
+    await tester.pump();
+    expect(playedText, 'ทา เน');
+  });
+
+  testWidgets('SyntacticLaserCutterWidget consult Casebook callback is triggered', (tester) async {
+    bool consultTapped = false;
+    final tokens = [
+      const ThaiToken(id: '1', th: 'ฉัน', en: 'I', enph: 'chan', posTag: 'SUBJECT'),
+    ];
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SyntacticLaserCutterWidget(
+            rawContinuousThai: 'ฉัน',
+            validCutIndices: const [],
+            forbiddenVowelFrameCuts: const [],
+            tokens: tokens,
+            onConsultCasebook: () => consultTapped = true,
+          ),
+        ),
+      ),
+    );
+
+    final consultBtn = find.byKey(const ValueKey('consult_casebook_cutter_button'));
+    expect(consultBtn, findsOneWidget);
+    await tester.tap(consultBtn);
+    await tester.pump();
+
+    expect(consultTapped, true);
+  });
 }

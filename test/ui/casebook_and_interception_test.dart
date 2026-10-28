@@ -67,6 +67,7 @@ void main() {
 
     expect(find.text('น้ำชา'), findsOneWidget);
     expect(find.text('SYNDICATE ENFORCER INTERCEPTION!'), findsOneWidget);
+    expect(find.textContaining('00:10s'), findsOneWidget);
 
     // Tap correct choice
     final correctButton = find.byKey(const ValueKey('interception_opt_tea / bribe money'));
