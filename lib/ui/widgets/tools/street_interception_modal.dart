@@ -1,0 +1,193 @@
+import 'dart:async';
+import 'package:flutter/material.dart';
+import '../../theme/syndicate_theme.dart';
+import '../../../services/srs_casebook_service.dart';
+
+class StreetInterceptionModal extends StatefulWidget {
+  final CasebookWordEntry targetWord;
+  final ValueChanged<bool> onEncounterResolved;
+  final List<String> distractorOptions;
+  final int initialSeconds;
+
+  const StreetInterceptionModal({
+    super.key,
+    required this.targetWord,
+    required this.onEncounterResolved,
+    this.distractorOptions = const ['rice stall', 'underworld tea money', 'transit pass', 'radio frequency'],
+    this.initialSeconds = 10,
+  });
+
+  @override
+  State<StreetInterceptionModal> createState() => _StreetInterceptionModalState();
+}
+
+class _StreetInterceptionModalState extends State<StreetInterceptionModal> {
+  late int _remainingSeconds;
+  Timer? _timer;
+  bool _resolved = false;
+  late List<String> _options;
+
+  @override
+  void initState() {
+    super.initState();
+    _remainingSeconds = widget.initialSeconds;
+
+    // Build shuffled options containing target word meaning
+    final Set<String> opts = {widget.targetWord.confirmedEn};
+    for (final d in widget.distractorOptions) {
+      if (d.toLowerCase() != widget.targetWord.confirmedEn.toLowerCase()) {
+        opts.add(d);
+      }
+      if (opts.length >= 4) break;
+    }
+    _options = opts.toList()..shuffle();
+
+    _startTimer();
+  }
+
+  void _startTimer() {
+    _timer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted) return;
+      setState(() {
+        if (_remainingSeconds > 1) {
+          _remainingSeconds--;
+        } else {
+          _remainingSeconds = 0;
+          _handleTimeout();
+        }
+      });
+    });
+  }
+
+  void _handleTimeout() {
+    if (_resolved) return;
+    _resolved = true;
+    _timer?.cancel();
+    widget.onEncounterResolved(false);
+  }
+
+  void _selectOption(String option) {
+    if (_resolved) return;
+    _resolved = true;
+    _timer?.cancel();
+
+    final isCorrect = option.toLowerCase() == widget.targetWord.confirmedEn.toLowerCase();
+    widget.onEncounterResolved(isCorrect);
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final progress = _remainingSeconds / widget.initialSeconds;
+
+    return Dialog(
+      backgroundColor: SyndicateColors.surface,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      shape: RoundedRectangleBorder(
+        side: const BorderSide(color: SyndicateColors.alertCrimson, width: 2),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Header Alert
+            Row(
+              children: [
+                const Icon(Icons.warning_amber_rounded, color: SyndicateColors.alertCrimson, size: 28),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'SYNDICATE ENFORCER INTERCEPTION!',
+                        style: TextStyle(
+                          color: SyndicateColors.alertCrimson,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                          letterSpacing: 1.1,
+                        ),
+                      ),
+                      Text(
+                        'Recall without notes to maintain your cover: 00:0${_remainingSeconds}s',
+                        style: const TextStyle(color: SyndicateColors.neonAmber, fontSize: 12),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+
+            // Linear Countdown Timer
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: progress,
+                backgroundColor: SyndicateColors.background,
+                color: _remainingSeconds <= 3 ? SyndicateColors.alertCrimson : SyndicateColors.neonAmber,
+                minHeight: 6,
+              ),
+            ),
+            const SizedBox(height: 20),
+
+            // Thai Challenge Word
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 24),
+              decoration: BoxDecoration(
+                color: SyndicateColors.background,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: SyndicateColors.surfaceBorder),
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                widget.targetWord.th,
+                style: SyndicateTheme.thaiStyle(
+                  fontSize: 36,
+                  fontWeight: FontWeight.bold,
+                  color: SyndicateColors.textPrimary,
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+
+            const Text(
+              'Select confirmed English meaning before patrol timer expires:',
+              style: TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 14),
+
+            // Multiple Choice Options
+            for (final option in _options) ...[
+              ElevatedButton(
+                key: ValueKey('interception_opt_$option'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: SyndicateColors.surfaceVariant,
+                  foregroundColor: SyndicateColors.textPrimary,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  side: const BorderSide(color: SyndicateColors.surfaceBorder),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                ),
+                onPressed: () => _selectOption(option),
+                child: Text(
+                  option,
+                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                ),
+              ),
+              const SizedBox(height: 8),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
