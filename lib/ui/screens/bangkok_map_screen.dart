@@ -1,0 +1,324 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
+import '../../data/models/case_models.dart';
+import '../theme/syndicate_theme.dart';
+import '../view_models/investigation_view_model.dart';
+import '../widgets/tools/street_interception_modal.dart';
+import 'scene_viewport_screen.dart';
+
+class BangkokMapScreen extends ConsumerStatefulWidget {
+  const BangkokMapScreen({super.key});
+
+  @override
+  ConsumerState<BangkokMapScreen> createState() => _BangkokMapScreenState();
+}
+
+class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final vm = ref.read(investigationViewModelProvider);
+      if (vm.currentCase == null && !vm.isLoading) {
+        vm.loadAct1();
+      }
+    });
+  }
+
+  void _onNodeSelected(String sceneId) {
+    final vm = ref.read(investigationViewModelProvider);
+    final srs = ref.read(srsCasebookServiceProvider);
+
+    // Check if moving triggers Street Interception
+    if (srs.hasPendingStreetInterception) {
+      final targetWord = srs.decayedOrPeekedWords.isNotEmpty
+          ? srs.decayedOrPeekedWords.first
+          : (srs.allWords.isNotEmpty ? srs.allWords.first : null);
+
+      if (targetWord != null) {
+        showDialog(
+          context: context,
+          barrierDismissible: false,
+          builder: (dialogCtx) => StreetInterceptionModal(
+            targetWord: targetWord,
+            onEncounterResolved: (success) {
+              Navigator.of(dialogCtx).pop();
+              srs.clearStreetInterception();
+              if (success) {
+                srs.recordRecallWithoutPeeking(targetWord.wordId);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Linguistic cover maintained. Syndicate patrol bypassed!'),
+                    backgroundColor: SyndicateColors.successEmerald,
+                  ),
+                );
+              } else {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Interception botched! Syndicate suspicion increased.'),
+                    backgroundColor: SyndicateColors.alertCrimson,
+                  ),
+                );
+              }
+              vm.navigateToNode(sceneId);
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const SceneViewportScreen()),
+              );
+            },
+          ),
+        );
+        return;
+      }
+    }
+
+    vm.navigateToNode(sceneId);
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const SceneViewportScreen()),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final vm = ref.watch(investigationViewModelProvider);
+    final caseFile = vm.currentCase;
+
+    return Scaffold(
+      backgroundColor: SyndicateColors.background,
+      appBar: AppBar(
+        title: Text(
+          'BANGKOK DISTRICT MAP',
+          style: GoogleFonts.orbitron(letterSpacing: 1.2, fontWeight: FontWeight.bold),
+        ),
+        actions: [
+          IconButton(
+            key: const ValueKey('refresh_case_button'),
+            icon: const Icon(Icons.refresh, color: SyndicateColors.neonCyan),
+            onPressed: () => vm.loadAct1(),
+          ),
+        ],
+      ),
+      body: vm.isLoading
+          ? const Center(child: CircularProgressIndicator(color: SyndicateColors.neonCyan))
+          : SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // City Intel Banner
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: SyndicateColors.surface,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: SyndicateColors.neonCyan.withValues(alpha: 0.5)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'OPERATION: ${caseFile?.title.toUpperCase() ?? "THE VANISHING LEDGER"}',
+                          style: GoogleFonts.orbitron(
+                            color: SyndicateColors.neonAmber,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        const Text(
+                          'Act 1: Night Food Market • OBEC Linguistic Stage 1 (Monosyllables & Traiyang)',
+                          style: TextStyle(color: SyndicateColors.textSecondary, fontSize: 12),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+
+                  // District 1 (Active) & Scene Nodes
+                  _buildActiveDistrictCard(caseFile),
+                  const SizedBox(height: 16),
+
+                  // Locked Districts
+                  _buildLockedDistrictCard(
+                    actNumber: 2,
+                    name: 'NEON TRANSIT HUB',
+                    description: 'MRT / BTS underground transfer lines & high-speed train manifests.',
+                    lockReason: 'Requires Case 01 completion & Clearance Level 2',
+                  ),
+                  const SizedBox(height: 12),
+                  _buildLockedDistrictCard(
+                    actNumber: 3,
+                    name: 'BROADCAST TOWER',
+                    description: 'State communications relay & pirated radio frequencies.',
+                    lockReason: 'Requires Act 2 completion',
+                  ),
+                  const SizedBox(height: 12),
+                  _buildLockedDistrictCard(
+                    actNumber: 4,
+                    name: 'WAT MOLILOK SANCTUARY',
+                    description: 'Ancient river temple holding classified Thai orthography archives.',
+                    lockReason: 'Requires Act 3 completion',
+                  ),
+                ],
+              ),
+            ),
+    );
+  }
+
+  Widget _buildActiveDistrictCard(CaseFile? caseFile) {
+    final nodes = caseFile?.nodes ?? [];
+
+    return Container(
+      decoration: BoxDecoration(
+        color: SyndicateColors.surface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: SyndicateColors.neonCyan, width: 1.5),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: const BoxDecoration(
+              color: SyndicateColors.surfaceVariant,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(11)),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.location_on, color: SyndicateColors.neonCyan, size: 20),
+                const SizedBox(width: 8),
+                Text(
+                  'ACT 1: NIGHT FOOD MARKET',
+                  style: GoogleFonts.orbitron(
+                    color: SyndicateColors.neonCyan,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13,
+                  ),
+                ),
+                const Spacer(),
+                const Chip(
+                  label: Text('ACTIVE SECTOR', style: TextStyle(color: SyndicateColors.neonCyan, fontSize: 10, fontWeight: FontWeight.bold)),
+                  backgroundColor: Color(0xFF0C2A38),
+                  visualDensity: VisualDensity.compact,
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Investigate local vendors, alleyway radio transmitters, and encrypted chat terminals:',
+                  style: TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
+                ),
+                const SizedBox(height: 12),
+                for (final node in nodes) ...[
+                  _buildSceneNodeTile(node),
+                  const SizedBox(height: 10),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSceneNodeTile(dynamic node) {
+    final vm = ref.watch(investigationViewModelProvider);
+    final isCurrent = vm.currentNode?.sceneId == node.sceneId;
+
+    return InkWell(
+      key: ValueKey('node_tile_${node.sceneId}'),
+      onTap: () => _onNodeSelected(node.sceneId),
+      borderRadius: BorderRadius.circular(8),
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: isCurrent ? SyndicateColors.neonCyan.withValues(alpha: 0.1) : SyndicateColors.background,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(
+            color: isCurrent ? SyndicateColors.neonCyan : SyndicateColors.surfaceBorder,
+            width: isCurrent ? 1.5 : 1,
+          ),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              isCurrent ? Icons.gps_fixed : Icons.circle_outlined,
+              color: isCurrent ? SyndicateColors.neonCyan : SyndicateColors.textMuted,
+              size: 20,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    node.title,
+                    style: TextStyle(
+                      color: isCurrent ? SyndicateColors.neonCyan : SyndicateColors.textPrimary,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '${node.hotspots.length} forensic hotspot(s)',
+                    style: const TextStyle(color: SyndicateColors.textMuted, fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.arrow_forward_ios, color: SyndicateColors.textMuted, size: 14),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLockedDistrictCard({
+    required int actNumber,
+    required String name,
+    required String description,
+    required String lockReason,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: SyndicateColors.surface.withValues(alpha: 0.4),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: SyndicateColors.surfaceBorder.withValues(alpha: 0.5)),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.lock_outline, color: SyndicateColors.textMuted, size: 24),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'ACT $actNumber: $name',
+                  style: GoogleFonts.orbitron(color: SyndicateColors.textMuted, fontWeight: FontWeight.bold, fontSize: 12),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  description,
+                  style: const TextStyle(color: SyndicateColors.textMuted, fontSize: 11),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  lockReason,
+                  style: const TextStyle(color: SyndicateColors.neonAmber, fontSize: 10, fontStyle: FontStyle.italic),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
