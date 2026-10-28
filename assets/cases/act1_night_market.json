@@ -1,0 +1,115 @@
+{
+  "caseId": "case_01_vanishing_ledger",
+  "act": 1,
+  "district": "NIGHT_FOOD_MARKET",
+  "obecStage": 1,
+  "title": "The Vanishing Rice Ledger",
+  "nodes": [
+    {
+      "sceneId": "act1_market_stall_01",
+      "title": "Uncle Somchai's Rice Stall",
+      "backgroundAsset": "assets/scenes/market_rice_stall.webp",
+      "connectedNodes": ["act1_alley_radio_box"],
+      "hotspots": [
+        {
+          "id": "neon_sign_forgery",
+          "type": "FONT_INSPECTOR_PUZZLE",
+          "requiredSpecialist": "STREET_FIXER",
+          "position": { "x": 0.65, "y": 0.22 },
+          "corruptedFontText": "ป้านข้าว",
+          "schoolFontReference": "ร้านข้าว",
+          "lookAlikeGroup": ["ร", "ป", "บ"],
+          "forgedCharIndex": 0,
+          "explanationEn": "In this headless neon font, the forger swapped ร (r - low class) with ป (p - mid class, long upward tail)."
+        },
+        {
+          "id": "witness_somchai_dialogue",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": { "x": 0.35, "y": 0.55 },
+          "rawContinuousThai": "ฉันกินข้าวเมื่อวาน",
+          "validCutIndices": [3, 6, 10],
+          "forbiddenVowelFrameCuts": [1, 7, 11, 12],
+          "tokens": [
+            {
+              "id": "w_act1_01",
+              "th": "ฉัน",
+              "en": "I / me",
+              "enph": "chan",
+              "posTag": "SUBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "ฉัน",
+                  "initial_consonant": "ฉ (ch - high class)",
+                  "vowel_pattern": "ั (short a)",
+                  "final_consonant": "น (n - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "chan"
+                }
+              ]
+            },
+            {
+              "id": "w_act1_02",
+              "th": "กิน",
+              "en": "eat",
+              "enph": "kin",
+              "posTag": "VERB",
+              "syllables": [
+                {
+                  "raw_syllable": "กิน",
+                  "initial_consonant": "ก (k - mid class)",
+                  "vowel_pattern": "ิ (short i)",
+                  "final_consonant": "น (n - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "kin"
+                }
+              ]
+            },
+            {
+              "id": "w_act1_03",
+              "th": "ข้าว",
+              "en": "rice",
+              "enph": "khaao",
+              "posTag": "OBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "ข้าว",
+                  "initial_consonant": "ข (kh - high class)",
+                  "vowel_pattern": "า (long aa)",
+                  "final_consonant": "ว (w - live sonorant)",
+                  "tone_mark": "้ (mai tho)",
+                  "transcribed_syllable": "khaao"
+                }
+              ]
+            },
+            {
+              "id": "w_act1_04",
+              "th": "เมื่อวาน",
+              "en": "yesterday",
+              "enph": "muea-waan",
+              "posTag": "TIME_PARTICLE",
+              "syllables": [
+                {
+                  "raw_syllable": "เมื่อ",
+                  "initial_consonant": "ม (m - low class)",
+                  "vowel_pattern": "เ-ือ (uea compound)",
+                  "final_consonant": "",
+                  "tone_mark": "่ (mai ek)",
+                  "transcribed_syllable": "muea"
+                },
+                {
+                  "raw_syllable": "วาน",
+                  "initial_consonant": "ว (w - low class)",
+                  "vowel_pattern": "า (long aa)",
+                  "final_consonant": "น (n - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "waan"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

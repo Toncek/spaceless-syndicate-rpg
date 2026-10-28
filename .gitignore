@@ -1,0 +1,29 @@
+# Flutter / Dart / Pub
+.dart_tool/
+.packages
+build/
+pubspec.lock
+*.g.dart.bak
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Python Data Pipeline & Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+.coverage
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Strictly block temporary agent patch scripts
+patch_*.dart
+tools/patch_*.dart
+*.tmp
