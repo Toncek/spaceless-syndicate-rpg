@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../utils/app_strings.dart';
+import '../../../services/language_service.dart';
 import '../../theme/syndicate_theme.dart';
 
-class FontInspectorLoupeWidget extends StatefulWidget {
+class FontInspectorLoupeWidget extends ConsumerStatefulWidget {
   final String corruptedFontText;
   final String schoolFontReference;
   final List<String> lookAlikeGroup;
@@ -20,10 +23,10 @@ class FontInspectorLoupeWidget extends StatefulWidget {
   });
 
   @override
-  State<FontInspectorLoupeWidget> createState() => _FontInspectorLoupeWidgetState();
+  ConsumerState<FontInspectorLoupeWidget> createState() => _FontInspectorLoupeWidgetState();
 }
 
-class _FontInspectorLoupeWidgetState extends State<FontInspectorLoupeWidget> {
+class _FontInspectorLoupeWidgetState extends ConsumerState<FontInspectorLoupeWidget> {
   int? _inspectedIndex;
   bool _isForgeryRevealed = false;
 
@@ -42,29 +45,43 @@ class _FontInspectorLoupeWidgetState extends State<FontInspectorLoupeWidget> {
     final corruptedChars = widget.corruptedFontText.characters.toList();
     final referenceChars = widget.schoolFontReference.characters.toList();
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: SyndicateColors.surface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: _isForgeryRevealed ? SyndicateColors.successEmerald : SyndicateColors.neonAmber,
-          width: 1.5,
+    return SingleChildScrollView(
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: SyndicateColors.surface,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: _isForgeryRevealed ? SyndicateColors.successEmerald : SyndicateColors.neonAmber,
+            width: 1.5,
+          ),
         ),
-      ),
-      child: Column(
+        child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'FONT INSPECTOR LOUPE',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: SyndicateColors.neonAmber,
-                      letterSpacing: 1.2,
+              Expanded(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        AppStrings.get('tool_font_inspector', ref.watch(appLanguageProvider)),
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              color: SyndicateColors.neonAmber,
+                              letterSpacing: 1.2,
+                            ),
+                      ),
                     ),
+                    IconButton(
+                      icon: const Icon(Icons.help_outline, color: SyndicateColors.neonCyan),
+                      tooltip: 'Street Fixer Forensic Tool: Compare headless commercial neon script with looped school standards. Tap the forged glyph.',
+                      onPressed: () {},
+                    ),
+                  ],
+                ),
               ),
               if (_isForgeryRevealed)
                 const Chip(
@@ -203,13 +220,15 @@ class _FontInspectorLoupeWidgetState extends State<FontInspectorLoupeWidget> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Row(
-                    children: [
+                  Row(
+                    children: const [
                       Icon(Icons.search, color: SyndicateColors.successEmerald, size: 20),
                       SizedBox(width: 6),
-                      Text(
-                        'STRUCTURAL ANOMALY DETECTED:',
-                        style: TextStyle(color: SyndicateColors.successEmerald, fontWeight: FontWeight.bold, fontSize: 13),
+                      Expanded(
+                        child: Text(
+                          'STRUCTURAL ANOMALY DETECTED:',
+                          style: TextStyle(color: SyndicateColors.successEmerald, fontWeight: FontWeight.bold, fontSize: 13),
+                        ),
                       ),
                     ],
                   ),
@@ -245,6 +264,6 @@ class _FontInspectorLoupeWidgetState extends State<FontInspectorLoupeWidget> {
           ],
         ],
       ),
-    );
+    ));
   }
 }

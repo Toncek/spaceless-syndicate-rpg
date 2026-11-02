@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../utils/app_strings.dart';
+import '../../../services/language_service.dart';
 import '../../theme/syndicate_theme.dart';
 
-class KhamPhuanOscilloscopeWidget extends StatefulWidget {
+class KhamPhuanOscilloscopeWidget extends ConsumerStatefulWidget {
   final String rawSlangPair;
   final String decodedPair;
   final String? explanationEn;
@@ -18,10 +21,10 @@ class KhamPhuanOscilloscopeWidget extends StatefulWidget {
   });
 
   @override
-  State<KhamPhuanOscilloscopeWidget> createState() => _KhamPhuanOscilloscopeWidgetState();
+  ConsumerState<KhamPhuanOscilloscopeWidget> createState() => _KhamPhuanOscilloscopeWidgetState();
 }
 
-class _KhamPhuanOscilloscopeWidgetState extends State<KhamPhuanOscilloscopeWidget> {
+class _KhamPhuanOscilloscopeWidgetState extends ConsumerState<KhamPhuanOscilloscopeWidget> {
   bool _isSwapped = false;
 
   void _toggleSwap() {
@@ -98,29 +101,43 @@ class _KhamPhuanOscilloscopeWidgetState extends State<KhamPhuanOscilloscopeWidge
     final activeMantle2 = _isSwapped ? mantle1 : mantle2;
     final currentText = _isSwapped ? widget.decodedPair : widget.rawSlangPair;
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: SyndicateColors.surface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: _isSwapped ? SyndicateColors.successEmerald : SyndicateColors.neonCyan,
-          width: 1.5,
+    return SingleChildScrollView(
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: SyndicateColors.surface,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: _isSwapped ? SyndicateColors.successEmerald : SyndicateColors.neonCyan,
+            width: 1.5,
+          ),
         ),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'KHAM PHUAN OSCILLOSCOPE',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: SyndicateColors.neonCyan,
-                      letterSpacing: 1.2,
+              Expanded(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        AppStrings.get('tool_kham_phuan_decoder', ref.watch(appLanguageProvider)),
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              color: SyndicateColors.neonCyan,
+                              letterSpacing: 1.2,
+                            ),
+                      ),
                     ),
+                    IconButton(
+                      icon: const Icon(Icons.help_outline, color: SyndicateColors.neonAmber),
+                      tooltip: 'Phonetic Analyst Tool: Swap floating vowel mantles between anchored consonant cores to invert Thai rhyming spoonerisms.',
+                      onPressed: () {},
+                    ),
+                  ],
+                ),
               ),
               if (_isSwapped)
                 const Chip(
@@ -165,8 +182,11 @@ class _KhamPhuanOscilloscopeWidgetState extends State<KhamPhuanOscilloscopeWidge
                 const SizedBox(height: 16),
 
                 // Syllable 1 & Syllable 2 Core / Mantle Blocks
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 24,
+                  runSpacing: 16,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     // Syllable 1
                     _buildSyllableUnit(
@@ -175,7 +195,6 @@ class _KhamPhuanOscilloscopeWidgetState extends State<KhamPhuanOscilloscopeWidge
                       mantle: activeMantle1,
                       isSwapped: _isSwapped,
                     ),
-                    const SizedBox(width: 24),
                     // Swap Icon Button
                     IconButton(
                       key: const ValueKey('swap_mantles_button'),
@@ -187,7 +206,6 @@ class _KhamPhuanOscilloscopeWidgetState extends State<KhamPhuanOscilloscopeWidge
                       onPressed: _toggleSwap,
                       tooltip: 'Swap Vowel Mantles',
                     ),
-                    const SizedBox(width: 24),
                     // Syllable 2
                     _buildSyllableUnit(
                       unitIndex: 2,
@@ -198,8 +216,9 @@ class _KhamPhuanOscilloscopeWidgetState extends State<KhamPhuanOscilloscopeWidge
                   ],
                 ),
                 const SizedBox(height: 12),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
                       'CURRENT FREQUENCY: $currentText',
@@ -208,6 +227,7 @@ class _KhamPhuanOscilloscopeWidgetState extends State<KhamPhuanOscilloscopeWidge
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
+                      textAlign: TextAlign.center,
                     ),
                     if (widget.onPlayFrequency != null) ...[
                       const SizedBox(width: 8),
@@ -249,7 +269,7 @@ class _KhamPhuanOscilloscopeWidgetState extends State<KhamPhuanOscilloscopeWidge
           ],
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildSyllableUnit({

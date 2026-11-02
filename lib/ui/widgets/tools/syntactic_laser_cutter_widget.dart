@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../utils/app_strings.dart';
+import '../../../services/language_service.dart';
 import '../../theme/syndicate_theme.dart';
 import '../../../data/models/case_models.dart';
 
-class SyntacticLaserCutterWidget extends StatefulWidget {
+class SyntacticLaserCutterWidget extends ConsumerStatefulWidget {
   final String rawContinuousThai;
   final List<int> validCutIndices;
   final List<int> forbiddenVowelFrameCuts;
@@ -21,10 +24,10 @@ class SyntacticLaserCutterWidget extends StatefulWidget {
   });
 
   @override
-  State<SyntacticLaserCutterWidget> createState() => _SyntacticLaserCutterWidgetState();
+  ConsumerState<SyntacticLaserCutterWidget> createState() => _SyntacticLaserCutterWidgetState();
 }
 
-class _SyntacticLaserCutterWidgetState extends State<SyntacticLaserCutterWidget> {
+class _SyntacticLaserCutterWidgetState extends ConsumerState<SyntacticLaserCutterWidget> {
   final Set<int> _placedCuts = {};
   String? _ruptureAlert;
   final Map<int, String> _assignedRoles = {}; // tokenIndex -> roleTag
@@ -100,12 +103,30 @@ class _SyntacticLaserCutterWidgetState extends State<SyntacticLaserCutterWidget>
 
   @override
   Widget build(BuildContext context) {
-    final chars = widget.rawContinuousThai.split('');
+    final lang = ref.watch(appLanguageProvider);
+    final rawStr = widget.rawContinuousThai;
+    final List<String> chars = [];
+    final List<bool> isCombiningList = [];
+    for (int i = 0; i < rawStr.length; i++) {
+      final code = rawStr.codeUnitAt(i);
+      final isCombining = (code == 0x0E31) ||
+                          (code >= 0x0E34 && code <= 0x0E3A) ||
+                          (code >= 0x0E47 && code <= 0x0E4E);
+      
+      if (isCombining && chars.isNotEmpty) {
+        chars.last += rawStr[i];
+        isCombiningList.add(true);
+      } else {
+        chars.add(rawStr[i]);
+        isCombiningList.add(false);
+      }
+    }
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: SyndicateColors.surface,
+    return SingleChildScrollView(
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: SyndicateColors.surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: _puzzleSolved ? SyndicateColors.successEmerald : SyndicateColors.neonCyan.withValues(alpha: 0.6),
@@ -119,12 +140,25 @@ class _SyntacticLaserCutterWidgetState extends State<SyntacticLaserCutterWidget>
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'SYNTACTIC LASER CUTTER',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: SyndicateColors.neonCyan,
-                      letterSpacing: 1.2,
+              Expanded(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        AppStrings.get('tool_syntactic_laser_cutter', lang),
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              color: SyndicateColors.neonCyan,
+                              letterSpacing: 1.2,
+                            ),
+                      ),
                     ),
+                    IconButton(
+                      icon: const Icon(Icons.help_outline, color: SyndicateColors.neonAmber),
+                      tooltip: 'Tap between characters to place laser cuts. Isolate words without rupturing bound vowel frames.',
+                      onPressed: () {},
+                    ),
+                  ],
+                ),
               ),
               Row(
                 mainAxisSize: MainAxisSize.min,
@@ -161,51 +195,53 @@ class _SyntacticLaserCutterWidgetState extends State<SyntacticLaserCutterWidget>
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: SyndicateColors.surfaceBorder),
             ),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (int i = 0; i < chars.length; i++) ...[
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 4,
+              runSpacing: 8,
+              children: [
+                for (int i = 0; i < rawStr.length; i++) ...[
+                  if (!isCombiningList[i])
                     Text(
-                      chars[i],
+                      chars.removeAt(0),
                       style: SyndicateTheme.thaiStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.bold,
                         color: SyndicateColors.textPrimary,
                       ),
                     ),
-                    if (i < chars.length - 1)
-                      GestureDetector(
-                        key: ValueKey('cut_slot_${i + 1}'),
-                        behavior: HitTestBehavior.opaque,
-                        onTap: () => _onSlotTapped(i + 1),
-                        child: Container(
-                          width: 22,
-                          height: 48,
-                          alignment: Alignment.center,
-                          child: _placedCuts.contains(i + 1)
-                              ? Container(
-                                  width: 4,
-                                  height: 40,
-                                  decoration: BoxDecoration(
-                                    color: SyndicateColors.neonCyan,
-                                    borderRadius: BorderRadius.circular(2),
-                                    boxShadow: const [
-                                      BoxShadow(color: SyndicateColors.neonCyan, blurRadius: 8),
-                                    ],
-                                  ),
-                                )
-                              : Container(
-                                  width: 2,
-                                  height: 20,
-                                  color: SyndicateColors.surfaceBorder,
-                                ),
-                        ),
-                      ),
-                  ],
+                  if (i < rawStr.length - 1)
+                    GestureDetector(
+                      key: ValueKey('cut_slot_${i + 1}'),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => _onSlotTapped(i + 1),
+                      child: isCombiningList[i + 1]
+                          ? Container(width: 5, height: 48, color: Colors.transparent)
+                          : Container(
+                              width: 22,
+                              height: 48,
+                              alignment: Alignment.center,
+                              child: _placedCuts.contains(i + 1)
+                                  ? Container(
+                                      width: 4,
+                                      height: 40,
+                                      decoration: BoxDecoration(
+                                        color: SyndicateColors.neonCyan,
+                                        borderRadius: BorderRadius.circular(2),
+                                        boxShadow: const [
+                                          BoxShadow(color: SyndicateColors.neonCyan, blurRadius: 8),
+                                        ],
+                                      ),
+                                    )
+                                  : Container(
+                                      width: 2,
+                                      height: 20,
+                                      color: SyndicateColors.surfaceBorder,
+                                    ),
+                            ),
+                    ),
                 ],
-              ),
+              ],
             ),
           ),
 
@@ -255,7 +291,7 @@ class _SyntacticLaserCutterWidgetState extends State<SyntacticLaserCutterWidget>
           ],
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildTokenRoleRow(int index, ThaiToken token) {
@@ -268,29 +304,36 @@ class _SyntacticLaserCutterWidgetState extends State<SyntacticLaserCutterWidget>
         color: SyndicateColors.surfaceVariant,
         borderRadius: BorderRadius.circular(6),
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: 70,
-            child: Text(
-              token.th,
-              style: SyndicateTheme.thaiStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
+          Row(
+            children: [
+              SizedBox(
+                width: 70,
+                child: Text(
+                  token.th,
+                  style: SyndicateTheme.thaiStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+              ),
+              Text(
+                '(${token.en})',
+                style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
+              ),
+            ],
           ),
-          Text(
-            '(${token.en})',
-            style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
-          ),
-          const Spacer(),
+          const SizedBox(height: 8),
           Wrap(
-            spacing: 6,
+            spacing: 8,
+            runSpacing: 8,
             children: roles.map((role) {
               final isSelected = assigned?.toUpperCase() == role;
               final color = _getRoleColor(role);
+              final lang = ref.read(appLanguageProvider);
 
               return ChoiceChip(
                 label: Text(
-                  role.replaceAll('_', ' '),
+                  AppStrings.get('pos_${role.toLowerCase()}', lang),
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.bold,

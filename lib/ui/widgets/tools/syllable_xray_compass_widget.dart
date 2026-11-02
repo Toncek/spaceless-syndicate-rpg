@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../utils/app_strings.dart';
+import '../../../services/language_service.dart';
 import '../../theme/syndicate_theme.dart';
 import '../../../data/models/syllable_breakdown.dart';
 
-class SyllableXrayCompassWidget extends StatelessWidget {
+class SyllableXrayCompassWidget extends ConsumerWidget {
   final SyllableBreakdown syllable;
   final double fontSize;
   final bool showCompass;
@@ -47,7 +50,8 @@ class SyllableXrayCompassWidget extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final lang = ref.watch(appLanguageProvider);
     final chars = syllable.rawSyllable.characters.toList();
 
     return Container(
@@ -60,6 +64,22 @@ class SyllableXrayCompassWidget extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  AppStrings.get('tool_syllable_xray', lang),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(color: SyndicateColors.neonCyan),
+                ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.help_outline, color: SyndicateColors.neonAmber),
+                tooltip: 'Analyze syllable structure, tone class, and vowel spatial zones.',
+                onPressed: () {},
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
           // Syllable rendered in strict natural Unicode order with color spans
           RichText(
             text: TextSpan(

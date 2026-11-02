@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:spaceless_syndicate_rpg/data/models/case_models.dart';
 import 'package:spaceless_syndicate_rpg/data/models/syllable_breakdown.dart';
 import 'package:spaceless_syndicate_rpg/ui/widgets/tools/font_inspector_loupe_widget.dart';
@@ -9,6 +10,9 @@ import 'package:spaceless_syndicate_rpg/ui/widgets/tools/syntactic_laser_cutter_
 
 void main() {
   testWidgets('SyntacticLaserCutterWidget triggers rupture on prefix vowel and solves on valid cuts', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.view.resetPhysicalSize());
     bool solved = false;
     final tokens = [
       const ThaiToken(id: '1', th: 'ฉัน', en: 'I', enph: 'chan', posTag: 'SUBJECT'),
@@ -17,7 +21,7 @@ void main() {
     ];
 
     await tester.pumpWidget(
-      MaterialApp(
+      ProviderScope(child: MaterialApp(
         home: Scaffold(
           body: SyntacticLaserCutterWidget(
             rawContinuousThai: 'ฉันกินข้าว',
@@ -28,12 +32,13 @@ void main() {
           ),
         ),
       ),
-    );
+    ));
 
     // Initial state: No rupture alert
     expect(find.byKey(const ValueKey('vowel_rupture_alert')), findsNothing);
 
     // Tap forbidden cut slot (index 1)
+    await tester.ensureVisible(find.byKey(const ValueKey('cut_slot_1')));
     await tester.tap(find.byKey(const ValueKey('cut_slot_1')));
     await tester.pump();
 
@@ -42,8 +47,10 @@ void main() {
     expect(find.textContaining('VOWEL FRAME RUPTURED'), findsOneWidget);
 
     // Tap valid cuts at index 3 and 6
+    await tester.ensureVisible(find.byKey(const ValueKey('cut_slot_3')));
     await tester.tap(find.byKey(const ValueKey('cut_slot_3')));
     await tester.pump();
+    await tester.ensureVisible(find.byKey(const ValueKey('cut_slot_6')));
     await tester.tap(find.byKey(const ValueKey('cut_slot_6')));
     await tester.pump();
 
@@ -51,10 +58,13 @@ void main() {
     expect(find.text('ASSIGN SYNTACTIC ROLES:'), findsOneWidget);
 
     // Assign SUBJECT to ฉัน, VERB to กิน, OBJECT to ข้าว
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'SUBJECT').first);
     await tester.tap(find.widgetWithText(ChoiceChip, 'SUBJECT').first);
     await tester.pump();
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'VERB').at(1));
     await tester.tap(find.widgetWithText(ChoiceChip, 'VERB').at(1));
     await tester.pump();
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'OBJECT').at(2));
     await tester.tap(find.widgetWithText(ChoiceChip, 'OBJECT').at(2));
     await tester.pump();
 
@@ -63,6 +73,9 @@ void main() {
   });
 
   testWidgets('SyllableXrayCompassWidget renders syllable in valid order and displays badges', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.view.resetPhysicalSize());
     const syllable = SyllableBreakdown(
       rawSyllable: 'ข้าว',
       initialConsonant: 'ข (kh - high class)',
@@ -73,12 +86,12 @@ void main() {
     );
 
     await tester.pumpWidget(
-      const MaterialApp(
+      const ProviderScope(child: MaterialApp(
         home: Scaffold(
           body: SyllableXrayCompassWidget(syllable: syllable),
         ),
       ),
-    );
+    ));
 
     expect(find.text('/khaao/'), findsOneWidget);
     expect(find.text('High Class (Suung)'), findsOneWidget);
@@ -87,10 +100,13 @@ void main() {
   });
 
   testWidgets('FontInspectorLoupeWidget detects forgery at target index', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.view.resetPhysicalSize());
     bool solved = false;
 
     await tester.pumpWidget(
-      MaterialApp(
+      ProviderScope(child: MaterialApp(
         home: Scaffold(
           body: FontInspectorLoupeWidget(
             corruptedFontText: 'ป้านข้าว',
@@ -102,7 +118,7 @@ void main() {
           ),
         ),
       ),
-    );
+    ));
 
     expect(find.byKey(const ValueKey('forgery_explanation_box')), findsNothing);
 
@@ -122,10 +138,13 @@ void main() {
   });
 
   testWidgets('KhamPhuanOscilloscopeWidget swaps mantles and decodes slang', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.view.resetPhysicalSize());
     bool solved = false;
 
     await tester.pumpWidget(
-      MaterialApp(
+      ProviderScope(child: MaterialApp(
         home: Scaffold(
           body: KhamPhuanOscilloscopeWidget(
             rawSlangPair: 'นาช้ำ',
@@ -135,12 +154,13 @@ void main() {
           ),
         ),
       ),
-    );
+    ));
 
     expect(find.text('CURRENT FREQUENCY: นาช้ำ'), findsOneWidget);
     expect(find.text('SLANG DECODED'), findsNothing);
 
     // Tap swap mantles button
+    await tester.ensureVisible(find.byKey(const ValueKey('swap_mantles_button')));
     await tester.tap(find.byKey(const ValueKey('swap_mantles_button')));
     await tester.pump();
 
@@ -151,11 +171,14 @@ void main() {
   });
 
   testWidgets('KhamPhuanOscilloscopeWidget supports audio playback and complex space-separated pairs', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.view.resetPhysicalSize());
     String? playedText;
     bool solved = false;
 
     await tester.pumpWidget(
-      MaterialApp(
+      ProviderScope(child: MaterialApp(
         home: Scaffold(
           body: KhamPhuanOscilloscopeWidget(
             rawSlangPair: 'เท นา',
@@ -165,34 +188,40 @@ void main() {
           ),
         ),
       ),
-    );
+    ));
 
     // Initial audio button test
     final audioBtn = find.byKey(const ValueKey('play_frequency_audio_button'));
     expect(audioBtn, findsOneWidget);
+    await tester.ensureVisible(audioBtn);
     await tester.tap(audioBtn);
     await tester.pump();
     expect(playedText, 'เท นา');
 
     // Swap
+    await tester.ensureVisible(find.byKey(const ValueKey('swap_mantles_button')));
     await tester.tap(find.byKey(const ValueKey('swap_mantles_button')));
     await tester.pump();
     expect(solved, true);
 
     // Audio button on swapped state
+    await tester.ensureVisible(audioBtn);
     await tester.tap(audioBtn);
     await tester.pump();
     expect(playedText, 'ทา เน');
   });
 
   testWidgets('SyntacticLaserCutterWidget consult Casebook callback is triggered', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.view.resetPhysicalSize());
     bool consultTapped = false;
     final tokens = [
       const ThaiToken(id: '1', th: 'ฉัน', en: 'I', enph: 'chan', posTag: 'SUBJECT'),
     ];
 
     await tester.pumpWidget(
-      MaterialApp(
+      ProviderScope(child: MaterialApp(
         home: Scaffold(
           body: SyntacticLaserCutterWidget(
             rawContinuousThai: 'ฉัน',
@@ -203,7 +232,7 @@ void main() {
           ),
         ),
       ),
-    );
+    ));
 
     final consultBtn = find.byKey(const ValueKey('consult_casebook_cutter_button'));
     expect(consultBtn, findsOneWidget);
