@@ -14,7 +14,7 @@ class AppStrings {
       'sk': 'Ako hrať',
     },
     'bangkok_map_title': {
-      'en': 'Bangkok Map',
+      'en': 'Bangkok District Map',
       'sk': 'Mapa Bangkoku',
     },
     
@@ -52,7 +52,7 @@ class AppStrings {
 
     // Forensic Tools
     'tool_font_inspector': {
-      'en': 'Font Inspector Loupe',
+      'en': 'FONT INSPECTOR LOUPE',
       'sk': 'Lupa Inšpektora Písiem',
     },
     'tool_acoustic_oscilloscope': {

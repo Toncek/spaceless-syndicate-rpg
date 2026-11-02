@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:spaceless_syndicate_rpg/ui/widgets/tools/line_chat_terminal_widget.dart';
 import 'package:spaceless_syndicate_rpg/ui/widgets/tools/syntactic_laser_cutter_widget.dart';
@@ -14,15 +15,17 @@ void main() {
     ];
 
     testWidgets('renders terminal header correctly', (WidgetTester tester) async {
-      await tester.pumpWidget(MaterialApp(
-        home: Scaffold(
-          body: LineChatTerminalWidget(
-            contactName: 'Ghost-Broker',
-            status: 'Offline',
-            rawContinuousThai: 'เขาส่งของคืนนี้',
-            validCutIndices: const [3, 6, 9], // Example cuts
-            forbiddenVowelFrameCuts: const [],
-            tokens: testTokens,
+      await tester.pumpWidget(ProviderScope(
+        child: MaterialApp(
+          home: Scaffold(
+            body: LineChatTerminalWidget(
+              contactName: 'Ghost-Broker',
+              status: 'Offline',
+              rawContinuousThai: 'เขาส่งของคืนนี้',
+              validCutIndices: const [3, 6, 9], // Example cuts
+              forbiddenVowelFrameCuts: const [],
+              tokens: testTokens,
+            ),
           ),
         ),
       ));
@@ -34,14 +37,16 @@ void main() {
     });
 
     testWidgets('tapping message reveals decryptor', (WidgetTester tester) async {
-      await tester.pumpWidget(MaterialApp(
-        home: Scaffold(
-          body: LineChatTerminalWidget(
-            contactName: 'K-9 Courier',
-            rawContinuousThai: 'เขาส่งของคืนนี้',
-            validCutIndices: const [3, 6, 9],
-            forbiddenVowelFrameCuts: const [],
-            tokens: testTokens,
+      await tester.pumpWidget(ProviderScope(
+        child: MaterialApp(
+          home: Scaffold(
+            body: LineChatTerminalWidget(
+              contactName: 'K-9 Courier',
+              rawContinuousThai: 'เขาส่งของคืนนี้',
+              validCutIndices: const [3, 6, 9],
+              forbiddenVowelFrameCuts: const [],
+              tokens: testTokens,
+            ),
           ),
         ),
       ));
@@ -57,17 +62,19 @@ void main() {
     testWidgets('resolving decryptor shows secured badge and calls onSolved', (WidgetTester tester) async {
       bool isSolved = false;
 
-      await tester.pumpWidget(MaterialApp(
-        home: Scaffold(
-          body: LineChatTerminalWidget(
-            contactName: 'K-9 Courier',
-            rawContinuousThai: 'เขาส่งของคืนนี้',
-            validCutIndices: const [3, 6, 9],
-            forbiddenVowelFrameCuts: const [],
-            tokens: testTokens,
-            onSolved: (val) {
-              isSolved = val;
-            },
+      await tester.pumpWidget(ProviderScope(
+        child: MaterialApp(
+          home: Scaffold(
+            body: LineChatTerminalWidget(
+              contactName: 'K-9 Courier',
+              rawContinuousThai: 'เขาส่งของคืนนี้',
+              validCutIndices: const [3, 6, 9],
+              forbiddenVowelFrameCuts: const [],
+              tokens: testTokens,
+              onSolved: (val) {
+                isSolved = val;
+              },
+            ),
           ),
         ),
       ));

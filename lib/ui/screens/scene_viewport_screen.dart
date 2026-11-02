@@ -317,6 +317,7 @@ _showToolModal(hotspot, vm);
           // Bottom HUD: 3-Specialist Switcher HUD
           Positioned(
             left: 12,
+            right: 12,
             bottom: 16,
             child: _buildSpecialistSwitcherHUD(vm),
           ),

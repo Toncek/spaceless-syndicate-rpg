@@ -9,7 +9,6 @@ import 'package:spaceless_syndicate_rpg/data/repositories/case_repository.dart';
 import 'package:spaceless_syndicate_rpg/services/srs_casebook_service.dart';
 import 'package:spaceless_syndicate_rpg/services/tts_service.dart';
 import 'package:spaceless_syndicate_rpg/ui/screens/bangkok_map_screen.dart';
-import 'package:spaceless_syndicate_rpg/ui/screens/scene_viewport_screen.dart';
 import 'package:spaceless_syndicate_rpg/ui/view_models/investigation_view_model.dart';
 
 void main() {

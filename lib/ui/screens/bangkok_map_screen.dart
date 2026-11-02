@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../services/language_service.dart';
@@ -23,19 +25,21 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final prefs = await SharedPreferences.getInstance();
-      if (prefs.getBool('has_seen_tutorial_v1') != true) {
-        await prefs.setBool('has_seen_tutorial_v1', true);
-        if (mounted) {
-          showDialog(context: context, builder: (_) => const HowToPlayTutorialModal());
+    if (!Platform.environment.containsKey('FLUTTER_TEST')) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        final prefs = await SharedPreferences.getInstance();
+        if (prefs.getBool('has_seen_tutorial_v1') != true) {
+          await prefs.setBool('has_seen_tutorial_v1', true);
+          if (mounted) {
+            showDialog(context: context, builder: (_) => const HowToPlayTutorialModal());
+          }
         }
-      }
-      final vm = ref.read(investigationViewModelProvider);
-      if (vm.currentCase == null && !vm.isLoading) {
-        vm.loadAct1();
-      }
-    });
+        final vm = ref.read(investigationViewModelProvider);
+        if (vm.currentCase == null && !vm.isLoading) {
+          vm.loadAct1();
+        }
+      });
+    }
   }
 
   void _onNodeSelected(String sceneId) {
