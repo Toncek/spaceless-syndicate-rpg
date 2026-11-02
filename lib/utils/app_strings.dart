@@ -1,0 +1,145 @@
+class AppStrings {
+  static const Map<String, Map<String, String>> _strings = {
+    // UI Headers & Titles
+    'srs_casebook_title': {
+      'en': 'SRS Casebook',
+      'sk': 'SRS Zápisník Prípadov',
+    },
+    'street_interception_title': {
+      'en': 'Street Interception',
+      'sk': 'Pouličné Zadržanie',
+    },
+    'how_to_play_title': {
+      'en': 'How to Play',
+      'sk': 'Ako hrať',
+    },
+    'bangkok_map_title': {
+      'en': 'Bangkok Map',
+      'sk': 'Mapa Bangkoku',
+    },
+    
+    // District Titles
+    'district_night_food_market': {
+      'en': 'Night Food Market',
+      'sk': 'Nočný Trh s Jedlom',
+    },
+    'district_neon_transit_hub': {
+      'en': 'Neon Transit Hub',
+      'sk': 'Neónový Dopravný Uzol',
+    },
+    'district_broadcast_tower': {
+      'en': 'Broadcast Tower',
+      'sk': 'Vysielacia Veža',
+    },
+    'district_wat_molilok_sanctuary': {
+      'en': 'Wat Molilok Sanctuary',
+      'sk': 'Svätyňa Wat Molilok',
+    },
+
+    // Specialist Profiles
+    'specialist_street_fixer': {
+      'en': 'Street Fixer',
+      'sk': 'Pouličný Fixer',
+    },
+    'specialist_phonetic_analyst': {
+      'en': 'Phonetic Analyst',
+      'sk': 'Fonetický Analytik',
+    },
+    'specialist_cryptographer': {
+      'en': 'Cryptographer',
+      'sk': 'Kryptograf',
+    },
+
+    // Forensic Tools
+    'tool_font_inspector': {
+      'en': 'Font Inspector Loupe',
+      'sk': 'Lupa Inšpektora Písiem',
+    },
+    'tool_acoustic_oscilloscope': {
+      'en': 'Acoustic Oscilloscope',
+      'sk': 'Akustický Osciloskop',
+    },
+    'tool_kham_phuan_decoder': {
+      'en': 'Kham Phuan Decoder',
+      'sk': 'Kham Phuan Dekodér',
+    },
+    'tool_syllable_xray': {
+      'en': 'Syllable X-Ray',
+      'sk': 'Röntgen Slabík',
+    },
+    'tool_vowel_compass': {
+      'en': 'Vowel Compass Forge',
+      'sk': 'Kompisná Vyhňa Samohlások',
+    },
+    'tool_syntactic_laser_cutter': {
+      'en': 'Syntactic Laser Cutter',
+      'sk': 'Syntaktický Laserový Rezač',
+    },
+
+    // POS Tags
+    'pos_subject': {
+      'en': 'SUBJECT',
+      'sk': 'Podmet',
+    },
+    'pos_verb': {
+      'en': 'VERB',
+      'sk': 'Sloveso',
+    },
+    'pos_object': {
+      'en': 'OBJECT',
+      'sk': 'Predmet',
+    },
+    'pos_time_particle': {
+      'en': 'TIME_PARTICLE',
+      'sk': 'Časová častica',
+    },
+    
+    // UI Buttons & Labels
+    'btn_confirm': {
+      'en': 'Confirm',
+      'sk': 'Potvrdiť',
+    },
+    'btn_cancel': {
+      'en': 'Cancel',
+      'sk': 'Zrušiť',
+    },
+    'btn_close': {
+      'en': 'Close',
+      'sk': 'Zavrieť',
+    },
+    'btn_back': {
+      'en': 'Back',
+      'sk': 'Späť',
+    },
+
+    // Tutorial Copy (Multi-slide)
+    'tutorial_slide_1_title': {
+      'en': 'Welcome to the Syndicate',
+      'sk': 'Vitajte v Syndikáte',
+    },
+    'tutorial_slide_1_body': {
+      'en': 'Learn Thai by investigating cyber-noir Bangkok. No spaces between words!',
+      'sk': 'Učte sa thajčinu vyšetrovaním v kyber-noirovskom Bangkoku. Žiadne medzery medzi slovami!',
+    },
+    'tutorial_slide_2_title': {
+      'en': 'Slice the Syntax',
+      'sk': 'Rozrežte Syntax',
+    },
+    'tutorial_slide_2_body': {
+      'en': 'Use the Syntactic Laser Cutter to separate continuous Thai into valid words.',
+      'sk': 'Použite Syntaktický Laserový Rezač na rozdelenie súvislej thajčiny na platné slová.',
+    },
+    
+    // Interception prompts
+    'interception_prompt_1': {
+      'en': 'You hesitated. Translate this quickly or lose the lead!',
+      'sk': 'Zaváhali ste. Rýchlo toto preložte alebo stratíte stopu!',
+    }
+  };
+
+  static String get(String key, String lang) {
+    final localizedMap = _strings[key];
+    if (localizedMap == null) return key;
+    return localizedMap[lang] ?? localizedMap['en'] ?? key;
+  }
+}

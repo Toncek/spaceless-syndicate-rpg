@@ -4,38 +4,64 @@
   "district": "NIGHT_FOOD_MARKET",
   "obecStage": 1,
   "title": "The Vanishing Rice Ledger",
+  "titleSk": "Miznúca Účtovná Kniha Ryže",
   "nodes": [
     {
       "sceneId": "act1_market_stall_01",
       "title": "Uncle Somchai's Rice Stall",
+      "titleSk": "Stánok s Ryžou Strýka Somchaia",
       "backgroundAsset": "assets/scenes/market_rice_stall.webp",
-      "connectedNodes": ["act1_alley_radio_box"],
+      "connectedNodes": [
+        "act1_alley_radio_box"
+      ],
       "hotspots": [
         {
           "id": "neon_sign_forgery",
           "type": "FONT_INSPECTOR_PUZZLE",
           "requiredSpecialist": "STREET_FIXER",
-          "position": { "x": 0.65, "y": 0.22 },
+          "position": {
+            "x": 0.65,
+            "y": 0.22
+          },
           "corruptedFontText": "ป้านข้าว",
           "schoolFontReference": "ร้านข้าว",
-          "lookAlikeGroup": ["ร", "ป", "บ"],
+          "lookAlikeGroup": [
+            "ร",
+            "ป",
+            "บ"
+          ],
           "forgedCharIndex": 0,
-          "explanationEn": "In this headless neon font, the forger swapped ร (r - low class) with ป (p - mid class, long upward tail)."
+          "explanationEn": "In this headless neon font, the forger swapped ร (r - low class) with ป (p - mid class, long upward tail).",
+          "explanationSk": "V tomto bezhlavom neónovom písme falšovateľ vymenil ร (r - nízka trieda) za ป (p - stredná trieda, dlhý chvost nahor)."
         },
         {
           "id": "witness_somchai_dialogue",
           "type": "SPACELESS_DIALOGUE",
           "requiredSpecialist": "CRYPTOGRAPHER",
-          "position": { "x": 0.35, "y": 0.55 },
+          "position": {
+            "x": 0.35,
+            "y": 0.55
+          },
           "rawContinuousThai": "ฉันกินข้าวเมื่อวาน",
-          "validCutIndices": [3, 6, 10],
-          "forbiddenVowelFrameCuts": [1, 7, 11, 12],
+          "validCutIndices": [
+            3,
+            6,
+            10
+          ],
+          "forbiddenVowelFrameCuts": [
+            1,
+            7,
+            11,
+            12
+          ],
           "tokens": [
             {
               "id": "w_act1_01",
               "th": "ฉัน",
               "en": "I / me",
               "enph": "chan",
+              "sk": "Ja / mňa",
+              "skph": "čan",
               "posTag": "SUBJECT",
               "syllables": [
                 {
@@ -44,7 +70,8 @@
                   "vowel_pattern": "ั (short a)",
                   "final_consonant": "น (n - live sonorant)",
                   "tone_mark": "",
-                  "transcribed_syllable": "chan"
+                  "transcribed_syllable": "chan",
+                  "transcribed_syllable_sk": "čan"
                 }
               ]
             },
@@ -53,6 +80,8 @@
               "th": "กิน",
               "en": "eat",
               "enph": "kin",
+              "sk": "jesť",
+              "skph": "kin",
               "posTag": "VERB",
               "syllables": [
                 {
@@ -61,7 +90,8 @@
                   "vowel_pattern": "ิ (short i)",
                   "final_consonant": "น (n - live sonorant)",
                   "tone_mark": "",
-                  "transcribed_syllable": "kin"
+                  "transcribed_syllable": "kin",
+                  "transcribed_syllable_sk": "kin"
                 }
               ]
             },
@@ -70,6 +100,8 @@
               "th": "ข้าว",
               "en": "rice",
               "enph": "khaao",
+              "sk": "ryža",
+              "skph": "cháo",
               "posTag": "OBJECT",
               "syllables": [
                 {
@@ -78,7 +110,8 @@
                   "vowel_pattern": "า (long aa)",
                   "final_consonant": "ว (w - live sonorant)",
                   "tone_mark": "้ (mai tho)",
-                  "transcribed_syllable": "khaao"
+                  "transcribed_syllable": "khaao",
+                  "transcribed_syllable_sk": "cháo"
                 }
               ]
             },
@@ -87,6 +120,8 @@
               "th": "เมื่อวาน",
               "en": "yesterday",
               "enph": "muea-waan",
+              "sk": "včera",
+              "skph": "müa-wán",
               "posTag": "TIME_PARTICLE",
               "syllables": [
                 {
@@ -95,7 +130,8 @@
                   "vowel_pattern": "เ-ือ (uea compound)",
                   "final_consonant": "",
                   "tone_mark": "่ (mai ek)",
-                  "transcribed_syllable": "muea"
+                  "transcribed_syllable": "muea",
+                  "transcribed_syllable_sk": "müa"
                 },
                 {
                   "raw_syllable": "วาน",
@@ -103,7 +139,8 @@
                   "vowel_pattern": "า (long aa)",
                   "final_consonant": "น (n - live sonorant)",
                   "tone_mark": "",
-                  "transcribed_syllable": "waan"
+                  "transcribed_syllable": "waan",
+                  "transcribed_syllable_sk": "wán"
                 }
               ]
             }
@@ -114,40 +151,64 @@
     {
       "sceneId": "act1_alley_radio_box",
       "title": "Alleyway Radio Box",
+      "titleSk": "Rádiová Búdka v Uličke",
       "backgroundAsset": "assets/scenes/alley_radio_box.webp",
-      "connectedNodes": ["act1_market_stall_01", "act1_smuggler_terminal"],
+      "connectedNodes": [
+        "act1_market_stall_01",
+        "act1_smuggler_terminal"
+      ],
       "hotspots": [
         {
           "id": "radio_kham_phuan_code",
           "type": "KHAM_PHUAN_PUZZLE",
           "requiredSpecialist": "PHONETIC_ANALYST",
-          "position": { "x": 0.50, "y": 0.45 },
+          "position": {
+            "x": 0.50,
+            "y": 0.45
+          },
           "rawSlangPair": "นาช้ำ",
           "decodedPair": "น้ำชา",
-          "explanationEn": "Spoonerism slang swapping vowel mantles: นาช้ำ (bruised field) inverted decodes to น้ำชา (tea / bribe payoff money)."
+          "explanationEn": "Spoonerism slang swapping vowel mantles: นาช้ำ (bruised field) inverted decodes to น้ำชา (tea / bribe payoff money).",
+          "explanationSk": "Spoonerizmus slang, ktorý vymieňa samohlásky: นาช้ำ (otlčené pole) sa invertovane dekóduje na น้ำชา (čaj / peniaze na úplatok)."
         }
       ]
     },
     {
       "sceneId": "act1_smuggler_terminal",
       "title": "Smuggler's LINE Chat Terminal",
+      "titleSk": "Pašerákov Terminál LINE Chatu",
       "backgroundAsset": "assets/scenes/smuggler_terminal.webp",
-      "connectedNodes": ["act1_alley_radio_box"],
+      "connectedNodes": [
+        "act1_alley_radio_box"
+      ],
       "hotspots": [
         {
           "id": "line_terminal_leak",
           "type": "LINE_CHAT_TERMINAL",
           "requiredSpecialist": "STREET_FIXER",
-          "position": { "x": 0.40, "y": 0.60 },
+          "position": {
+            "x": 0.40,
+            "y": 0.60
+          },
           "rawContinuousThai": "เขาส่งของคืนนี้",
-          "validCutIndices": [3, 6, 10],
-          "forbiddenVowelFrameCuts": [1, 7, 11],
+          "validCutIndices": [
+            3,
+            6,
+            10
+          ],
+          "forbiddenVowelFrameCuts": [
+            1,
+            7,
+            11
+          ],
           "tokens": [
             {
               "id": "w_act1_05",
               "th": "เขา",
               "en": "he / they",
               "enph": "khao",
+              "sk": "on / oni",
+              "skph": "chao",
               "posTag": "SUBJECT",
               "syllables": [
                 {
@@ -156,7 +217,8 @@
                   "vowel_pattern": "เ-า (ao compound)",
                   "final_consonant": "",
                   "tone_mark": "",
-                  "transcribed_syllable": "khao"
+                  "transcribed_syllable": "khao",
+                  "transcribed_syllable_sk": "chao"
                 }
               ]
             },
@@ -165,6 +227,8 @@
               "th": "ส่ง",
               "en": "send / deliver",
               "enph": "song",
+              "sk": "poslať / doručiť",
+              "skph": "song",
               "posTag": "VERB",
               "syllables": [
                 {
@@ -173,7 +237,8 @@
                   "vowel_pattern": "Short o (inherent)",
                   "final_consonant": "ง (ng - live sonorant)",
                   "tone_mark": "่ (mai ek)",
-                  "transcribed_syllable": "song"
+                  "transcribed_syllable": "song",
+                  "transcribed_syllable_sk": "song"
                 }
               ]
             },
@@ -182,6 +247,8 @@
               "th": "ของ",
               "en": "goods / contraband",
               "enph": "khong",
+              "sk": "tovar / kontraband",
+              "skph": "chong",
               "posTag": "OBJECT",
               "syllables": [
                 {
@@ -190,7 +257,8 @@
                   "vowel_pattern": "อ (long aw)",
                   "final_consonant": "ง (ng - live sonorant)",
                   "tone_mark": "",
-                  "transcribed_syllable": "khong"
+                  "transcribed_syllable": "khong",
+                  "transcribed_syllable_sk": "chong"
                 }
               ]
             },
@@ -199,6 +267,8 @@
               "th": "คืนนี้",
               "en": "tonight",
               "enph": "khuen-nii",
+              "sk": "dnes v noci",
+              "skph": "chün-ní",
               "posTag": "TIME_PARTICLE",
               "syllables": [
                 {
@@ -207,7 +277,8 @@
                   "vowel_pattern": "ื (long ue)",
                   "final_consonant": "น (n - live sonorant)",
                   "tone_mark": "",
-                  "transcribed_syllable": "khuen"
+                  "transcribed_syllable": "khuen",
+                  "transcribed_syllable_sk": "chün"
                 },
                 {
                   "raw_syllable": "นี้",
@@ -215,7 +286,8 @@
                   "vowel_pattern": "ี (long ii)",
                   "final_consonant": "",
                   "tone_mark": "้ (mai tho)",
-                  "transcribed_syllable": "nii"
+                  "transcribed_syllable": "nii",
+                  "transcribed_syllable_sk": "ní"
                 }
               ]
             }

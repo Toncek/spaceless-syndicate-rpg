@@ -9,6 +9,7 @@ class CaseFile {
   final String district;
   final int obecStage;
   final String title;
+  final String titleSk;
   final List<CaseNode> nodes;
 
   const CaseFile({
@@ -17,6 +18,7 @@ class CaseFile {
     required this.district,
     required this.obecStage,
     required this.title,
+    this.titleSk = '',
     required this.nodes,
   });
 
@@ -27,6 +29,7 @@ class CaseFile {
       district: (json['district'] ?? '').toString(),
       obecStage: (json['obecStage'] as num?)?.toInt() ?? 1,
       title: (json['title'] ?? '').toString(),
+      titleSk: (json['titleSk'] ?? '').toString(),
       nodes: (json['nodes'] as List<dynamic>?)
               ?.map((n) => CaseNode.fromJson(n as Map<String, dynamic>))
               .toList() ??
@@ -41,8 +44,16 @@ class CaseFile {
       'district': district,
       'obecStage': obecStage,
       'title': title,
+      'titleSk': titleSk,
       'nodes': nodes.map((n) => n.toJson()).toList(),
     };
+  }
+
+  String titleFor(String lang) {
+    if (lang == 'sk' && titleSk.isNotEmpty) {
+      return titleSk;
+    }
+    return title;
   }
 }
 
@@ -50,6 +61,7 @@ class CaseFile {
 class CaseNode {
   final String sceneId;
   final String title;
+  final String titleSk;
   final String backgroundAsset;
   final List<String> connectedNodes;
   final List<SceneHotspot> hotspots;
@@ -57,6 +69,7 @@ class CaseNode {
   const CaseNode({
     required this.sceneId,
     required this.title,
+    this.titleSk = '',
     required this.backgroundAsset,
     required this.connectedNodes,
     required this.hotspots,
@@ -66,6 +79,7 @@ class CaseNode {
     return CaseNode(
       sceneId: (json['sceneId'] ?? '').toString(),
       title: (json['title'] ?? '').toString(),
+      titleSk: (json['titleSk'] ?? '').toString(),
       backgroundAsset: (json['backgroundAsset'] ?? '').toString(),
       connectedNodes: (json['connectedNodes'] as List<dynamic>?)
               ?.map((e) => e.toString())
@@ -82,10 +96,18 @@ class CaseNode {
     return {
       'sceneId': sceneId,
       'title': title,
+      'titleSk': titleSk,
       'backgroundAsset': backgroundAsset,
       'connectedNodes': connectedNodes,
       'hotspots': hotspots.map((h) => h.toJson()).toList(),
     };
+  }
+
+  String titleFor(String lang) {
+    if (lang == 'sk' && titleSk.isNotEmpty) {
+      return titleSk;
+    }
+    return title;
   }
 }
 
@@ -119,6 +141,7 @@ class SceneHotspot {
   final List<String> lookAlikeGroup;
   final int forgedCharIndex;
   final String explanationEn;
+  final String explanationSk;
 
   // Spaceless Dialogue / Laser Cutter fields
   final String rawContinuousThai;
@@ -140,6 +163,7 @@ class SceneHotspot {
     this.lookAlikeGroup = const [],
     this.forgedCharIndex = -1,
     this.explanationEn = '',
+    this.explanationSk = '',
     this.rawContinuousThai = '',
     this.validCutIndices = const [],
     this.forbiddenVowelFrameCuts = const [],
@@ -166,6 +190,7 @@ class SceneHotspot {
           const [],
       forgedCharIndex: (json['forgedCharIndex'] as num?)?.toInt() ?? -1,
       explanationEn: (json['explanationEn'] ?? '').toString(),
+      explanationSk: (json['explanationSk'] ?? '').toString(),
       rawContinuousThai: (json['rawContinuousThai'] ?? '').toString(),
       validCutIndices: (json['validCutIndices'] as List<dynamic>?)
               ?.map((e) => (e as num).toInt())
@@ -195,6 +220,7 @@ class SceneHotspot {
       'lookAlikeGroup': lookAlikeGroup,
       'forgedCharIndex': forgedCharIndex,
       'explanationEn': explanationEn,
+      'explanationSk': explanationSk,
       'rawContinuousThai': rawContinuousThai,
       'validCutIndices': validCutIndices,
       'forbiddenVowelFrameCuts': forbiddenVowelFrameCuts,
@@ -202,6 +228,13 @@ class SceneHotspot {
       'rawSlangPair': rawSlangPair,
       'decodedPair': decodedPair,
     };
+  }
+
+  String explanationFor(String lang) {
+    if (lang == 'sk' && explanationSk.isNotEmpty) {
+      return explanationSk;
+    }
+    return explanationEn;
   }
 }
 
@@ -211,6 +244,8 @@ class ThaiToken {
   final String th;
   final String en;
   final String enph;
+  final String sk;
+  final String skph;
   final String posTag;
   final List<SyllableBreakdown> syllables;
 
@@ -219,6 +254,8 @@ class ThaiToken {
     required this.th,
     required this.en,
     required this.enph,
+    this.sk = '',
+    this.skph = '',
     this.posTag = '',
     this.syllables = const [],
   });
@@ -229,6 +266,8 @@ class ThaiToken {
       th: (json['th'] ?? '').toString(),
       en: (json['en'] ?? '').toString(),
       enph: (json['enph'] ?? '').toString(),
+      sk: (json['sk'] ?? '').toString(),
+      skph: (json['skph'] ?? '').toString(),
       posTag: (json['posTag'] ?? json['pos_tag'] ?? '').toString(),
       syllables: (json['syllables'] as List<dynamic>?)
               ?.map((s) => SyllableBreakdown.fromJson(s as Map<String, dynamic>))
@@ -243,8 +282,17 @@ class ThaiToken {
       'th': th,
       'en': en,
       'enph': enph,
+      'sk': sk,
+      'skph': skph,
       'posTag': posTag,
       'syllables': syllables.map((s) => s.toJson()).toList(),
     };
+  }
+
+  String meaningFor(String lang) {
+    if (lang == 'sk' && sk.isNotEmpty) {
+      return sk;
+    }
+    return en;
   }
 }
