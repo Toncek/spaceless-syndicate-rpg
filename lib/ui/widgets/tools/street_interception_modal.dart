@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../theme/syndicate_theme.dart';
 import '../../../services/srs_casebook_service.dart';
+import '../../../services/language_service.dart';
 
-class StreetInterceptionModal extends StatefulWidget {
+class StreetInterceptionModal extends ConsumerStatefulWidget {
   final CasebookWordEntry targetWord;
   final ValueChanged<bool> onEncounterResolved;
   final List<String> distractorOptions;
@@ -18,10 +20,10 @@ class StreetInterceptionModal extends StatefulWidget {
   });
 
   @override
-  State<StreetInterceptionModal> createState() => _StreetInterceptionModalState();
+  ConsumerState<StreetInterceptionModal> createState() => _StreetInterceptionModalState();
 }
 
-class _StreetInterceptionModalState extends State<StreetInterceptionModal> {
+class _StreetInterceptionModalState extends ConsumerState<StreetInterceptionModal> {
   late int _remainingSeconds;
   Timer? _timer;
   bool _resolved = false;
@@ -84,6 +86,7 @@ class _StreetInterceptionModalState extends State<StreetInterceptionModal> {
   @override
   Widget build(BuildContext context) {
     final progress = _remainingSeconds / widget.initialSeconds;
+    final lang = ref.watch(appLanguageProvider);
 
     return Dialog(
       backgroundColor: SyndicateColors.surface,
@@ -107,9 +110,11 @@ class _StreetInterceptionModalState extends State<StreetInterceptionModal> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'SYNDICATE ENFORCER INTERCEPTION!',
-                        style: TextStyle(
+                      Text(
+                        lang == 'sk' 
+                            ? 'ZADRŽANIE VYKONÁVATEĽOM SYNDIKÁTU!' 
+                            : 'SYNDICATE ENFORCER INTERCEPTION!',
+                        style: const TextStyle(
                           color: SyndicateColors.alertCrimson,
                           fontWeight: FontWeight.bold,
                           fontSize: 14,
@@ -117,7 +122,9 @@ class _StreetInterceptionModalState extends State<StreetInterceptionModal> {
                         ),
                       ),
                       Text(
-                        'Recall without notes to maintain your cover: 00:${_remainingSeconds.toString().padLeft(2, '0')}s',
+                        lang == 'sk' 
+                            ? 'Spomeňte si bez poznámok a udržte si krytie: 00:${_remainingSeconds.toString().padLeft(2, '0')}s'
+                            : 'Recall without notes to maintain your cover: 00:${_remainingSeconds.toString().padLeft(2, '0')}s',
                         style: const TextStyle(color: SyndicateColors.neonAmber, fontSize: 12),
                       ),
                     ],
@@ -159,9 +166,11 @@ class _StreetInterceptionModalState extends State<StreetInterceptionModal> {
             ),
             const SizedBox(height: 16),
 
-            const Text(
-              'Select confirmed English meaning before patrol timer expires:',
-              style: TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
+            Text(
+              lang == 'sk' 
+                  ? 'Vyberte potvrdený anglický význam pred vypršaním času hliadky:'
+                  : 'Select confirmed English meaning before patrol timer expires:',
+              style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 14),

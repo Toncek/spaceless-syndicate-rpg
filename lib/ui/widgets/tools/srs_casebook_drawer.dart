@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../theme/syndicate_theme.dart';
 import '../../../data/models/case_models.dart';
 import '../../../services/srs_casebook_service.dart';
+import '../../../services/language_service.dart';
+import '../../../utils/app_strings.dart';
 import 'syllable_xray_compass_widget.dart';
 
-class SrsCasebookDrawer extends StatefulWidget {
+class SrsCasebookDrawer extends ConsumerStatefulWidget {
   final SrsCasebookService casebookService;
   final bool isInterrogationActive;
   final Map<String, ThaiToken> tokenDictionary;
@@ -19,11 +22,12 @@ class SrsCasebookDrawer extends StatefulWidget {
   });
 
   @override
-  State<SrsCasebookDrawer> createState() => _SrsCasebookDrawerState();
+  ConsumerState<SrsCasebookDrawer> createState() => _SrsCasebookDrawerState();
 }
 
-class _SrsCasebookDrawerState extends State<SrsCasebookDrawer> {
+class _SrsCasebookDrawerState extends ConsumerState<SrsCasebookDrawer> {
   String? _expandedWordId;
+  final Set<String> _revealedWords = {};
 
   @override
   void initState() {
@@ -42,6 +46,7 @@ class _SrsCasebookDrawerState extends State<SrsCasebookDrawer> {
   @override
   Widget build(BuildContext context) {
     final words = widget.casebookService.allWords;
+    final lang = ref.watch(appLanguageProvider);
 
     return Drawer(
       backgroundColor: SyndicateColors.surface,
@@ -62,7 +67,7 @@ class _SrsCasebookDrawerState extends State<SrsCasebookDrawer> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'SRS CASEBOOK LEXICON',
+                      AppStrings.get('srs_casebook_title', lang),
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                             color: SyndicateColors.neonCyan,
                             letterSpacing: 1.1,
@@ -87,14 +92,16 @@ class _SrsCasebookDrawerState extends State<SrsCasebookDrawer> {
                   color: Color(0xFF450A0A),
                   border: Border(bottom: BorderSide(color: SyndicateColors.alertCrimson)),
                 ),
-                child: const Row(
+                child: Row(
                   children: [
-                    Icon(Icons.warning_amber_rounded, color: SyndicateColors.alertCrimson, size: 20),
-                    SizedBox(width: 8),
+                    const Icon(Icons.warning_amber_rounded, color: SyndicateColors.alertCrimson, size: 20),
+                    const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'WARNING: Consulting notes mid-interrogation resets SRS interval and alerts syndicate patrols!',
-                        style: TextStyle(color: Color(0xFFFCA5A5), fontSize: 11, fontWeight: FontWeight.bold),
+                        lang == 'sk' 
+                            ? 'VAROVANIE: Prezeranie poznámok počas výsluchu resetuje SRS interval a upozorní hliadky syndikátu!' 
+                            : 'WARNING: Consulting notes mid-interrogation resets SRS interval and alerts syndicate patrols!',
+                        style: const TextStyle(color: Color(0xFFFCA5A5), fontSize: 11, fontWeight: FontWeight.bold),
                       ),
                     ),
                   ],
@@ -104,11 +111,13 @@ class _SrsCasebookDrawerState extends State<SrsCasebookDrawer> {
             // Word list with ink opacity decay
             Expanded(
               child: words.isEmpty
-                  ? const Center(
+                  ? Center(
                       child: Text(
-                        'No Thai vocabulary discovered yet.\nInvestigate scenes to log entries.',
+                        lang == 'sk' 
+                            ? 'Zatiaľ nebola objavená žiadna thajská slovná zásoba.\nPreskúmajte scény na zaznamenanie záznamov.' 
+                            : 'No Thai vocabulary discovered yet.\nInvestigate scenes to log entries.',
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: SyndicateColors.textMuted),
+                        style: const TextStyle(color: SyndicateColors.textMuted),
                       ),
                     )
                   : ListView.separated(
@@ -116,7 +125,7 @@ class _SrsCasebookDrawerState extends State<SrsCasebookDrawer> {
                       itemCount: words.length,
                       separatorBuilder: (context, index) => const SizedBox(height: 10),
                       itemBuilder: (context, index) {
-                        return _buildWordCard(words[index]);
+                        return _buildWordCard(words[index], lang);
                       },
                     ),
             ),
@@ -126,10 +135,12 @@ class _SrsCasebookDrawerState extends State<SrsCasebookDrawer> {
     );
   }
 
-  Widget _buildWordCard(CasebookWordEntry entry) {
+  Widget _buildWordCard(CasebookWordEntry entry, String lang) {
     final token = widget.tokenDictionary[entry.wordId];
     final isExpanded = _expandedWordId == entry.wordId;
     final int opacityPercent = (entry.inkOpacity * 100).toInt();
+    
+    final bool isRevealed = entry.playerHypothesis.isNotEmpty || _revealedWords.contains(entry.wordId);
 
     return Container(
       padding: const EdgeInsets.all(12),
@@ -173,7 +184,7 @@ class _SrsCasebookDrawerState extends State<SrsCasebookDrawer> {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        'Ink: $opacityPercent%',
+                        '${lang == 'sk' ? 'Atrament' : 'Ink'}: $opacityPercent%',
                         style: TextStyle(
                           fontSize: 9,
                           color: entry.inkOpacity > 0.6 ? SyndicateColors.successEmerald : SyndicateColors.neonAmber,
@@ -212,10 +223,36 @@ class _SrsCasebookDrawerState extends State<SrsCasebookDrawer> {
             ],
           ),
           const SizedBox(height: 6),
-          Text(
-            'Meaning: ${entry.confirmedEn}',
-            style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
-          ),
+          
+          if (isRevealed)
+            Text(
+              '${lang == 'sk' ? 'Význam' : 'Meaning'}: ${entry.confirmedEn}',
+              style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
+            )
+          else
+            OutlinedButton.icon(
+              key: ValueKey('reveal_button_${entry.wordId}'),
+              onPressed: () {
+                setState(() {
+                  _revealedWords.add(entry.wordId);
+                });
+                widget.casebookService.recordCasebookPeek(entry.wordId, isInterrogationActive: widget.isInterrogationActive);
+              },
+              icon: const Icon(Icons.remove_red_eye, size: 16),
+              label: Text(
+                lang == 'sk' 
+                    ? 'Odhaliť forenzné overenie (počíta sa ako nakuknutie)' 
+                    : 'Reveal Forensic Verification (Counts as Peek)',
+                style: const TextStyle(fontSize: 11),
+                textAlign: TextAlign.center,
+              ),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: SyndicateColors.neonAmber,
+                side: const BorderSide(color: SyndicateColors.neonAmber),
+                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+              ),
+            ),
+            
           const SizedBox(height: 8),
 
           // Editable Player Hypothesis
@@ -223,7 +260,7 @@ class _SrsCasebookDrawerState extends State<SrsCasebookDrawer> {
             key: ValueKey('hypothesis_field_${entry.wordId}'),
             initialValue: entry.playerHypothesis,
             decoration: InputDecoration(
-              labelText: 'Detective Hypothesis',
+              labelText: lang == 'sk' ? 'Detektívna Hypotéza' : 'Detective Hypothesis',
               labelStyle: const TextStyle(color: SyndicateColors.textMuted, fontSize: 11),
               isDense: true,
               filled: true,

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:spaceless_syndicate_rpg/services/srs_casebook_service.dart';
 import 'package:spaceless_syndicate_rpg/ui/widgets/tools/srs_casebook_drawer.dart';
 import 'package:spaceless_syndicate_rpg/ui/widgets/tools/street_interception_modal.dart';
 
 void main() {
-  testWidgets('SrsCasebookDrawer shows word with ink opacity and triggers interrogation peek alert', (tester) async {
+  testWidgets('SrsCasebookDrawer hides verified meaning and reveals on tap', (tester) async {
     final service = SrsCasebookService();
     service.registerWord(
       wordId: 'w_test_01',
@@ -16,19 +17,34 @@ void main() {
 
     // Open drawer with isInterrogationActive = true
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: SrsCasebookDrawer(
-            casebookService: service,
-            isInterrogationActive: true,
+      ProviderScope(
+        child: MaterialApp(
+          home: Scaffold(
+            body: SrsCasebookDrawer(
+              casebookService: service,
+              isInterrogationActive: true,
+            ),
           ),
         ),
       ),
     );
 
-    expect(find.text('SRS CASEBOOK LEXICON'), findsOneWidget);
+    expect(find.text('SRS Casebook'), findsOneWidget);
     expect(find.byKey(const ValueKey('interrogation_peek_warning')), findsOneWidget);
     expect(find.text('ข้าว'), findsOneWidget);
+    
+    // Meaning should be hidden initially
+    expect(find.text('Meaning: rice'), findsNothing);
+
+    // The reveal button should be present
+    final revealButton = find.byKey(const ValueKey('reveal_button_w_test_01'));
+    expect(revealButton, findsOneWidget);
+
+    // Tap the reveal button
+    await tester.tap(revealButton);
+    await tester.pumpAndSettle();
+
+    // Now meaning should be visible
     expect(find.text('Meaning: rice'), findsOneWidget);
 
     // Service should flag street interception
@@ -53,13 +69,15 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: StreetInterceptionModal(
-            targetWord: entry,
-            initialSeconds: 10,
-            distractorOptions: const ['rice stall', 'station', 'tomorrow'],
-            onEncounterResolved: (val) => resolved = val,
+      ProviderScope(
+        child: MaterialApp(
+          home: Scaffold(
+            body: StreetInterceptionModal(
+              targetWord: entry,
+              initialSeconds: 10,
+              distractorOptions: const ['rice stall', 'station', 'tomorrow'],
+              onEncounterResolved: (val) => resolved = val,
+            ),
           ),
         ),
       ),
@@ -88,13 +106,15 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: StreetInterceptionModal(
-            targetWord: entry,
-            initialSeconds: 10,
-            distractorOptions: const ['rice stall', 'station', 'tomorrow'],
-            onEncounterResolved: (val) => resolved = val,
+      ProviderScope(
+        child: MaterialApp(
+          home: Scaffold(
+            body: StreetInterceptionModal(
+              targetWord: entry,
+              initialSeconds: 10,
+              distractorOptions: const ['rice stall', 'station', 'tomorrow'],
+              onEncounterResolved: (val) => resolved = val,
+            ),
           ),
         ),
       ),
