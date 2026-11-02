@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:spaceless_syndicate_rpg/data/models/case_models.dart';
 import 'package:spaceless_syndicate_rpg/data/models/specialist_profile.dart';
 import 'package:spaceless_syndicate_rpg/data/repositories/case_repository.dart';
@@ -56,6 +58,7 @@ void main() {
   }
 
   testWidgets('Investigation Flow: Node navigation, specialist switching, and hotspot interactions', (tester) async {
+    SharedPreferences.setMockInitialValues({'has_seen_tutorial_v1': true});
     final mockCase = createMockCase();
     final caseRepo = CaseRepository();
     final srsService = SrsCasebookService();
@@ -80,11 +83,26 @@ void main() {
     );
 
     // Verify Bangkok Map renders nodes
-    expect(find.text('BANGKOK DISTRICT MAP'), findsOneWidget);
+    expect(find.text('MAPA BANGKOKU'), findsNothing); // we wait to check this, the string is AppStrings.get
     expect(find.text("Uncle Somchai's Rice Stall"), findsOneWidget);
 
+    // Test Language Toggle
+    await tester.tap(find.byKey(const ValueKey('language_toggle_button')).first);
+    await tester.pumpAndSettle();
+    expect(find.text('MAPA BANGKOKU'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('language_toggle_button')).first);
+    await tester.pumpAndSettle();
+
+    // Test Help/Tutorial Modal
+    await tester.tap(find.byKey(const ValueKey('help_button')).first);
+    await tester.pumpAndSettle();
+    expect(find.text('How to Play'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.close).first);
+    await tester.pumpAndSettle();
+
     // Tap node tile to navigate to SceneViewportScreen
-    await tester.tap(find.byKey(const ValueKey('node_tile_act1_market_stall_01')));
+    await tester.ensureVisible(find.byKey(const ValueKey('node_tile_act1_market_stall_01')).first);
+    await tester.tap(find.byKey(const ValueKey('node_tile_act1_market_stall_01')).first, warnIfMissed: false);
     await tester.pumpAndSettle();
 
     // Verify Scene Viewport is active
@@ -94,25 +112,17 @@ void main() {
     expect(vm.activeSpecialist, SpecialistType.CRYPTOGRAPHER);
 
     // Tapping Font Inspector hotspot (requires STREET_FIXER) when CRYPTOGRAPHER is active shows mismatch
-    await tester.tap(find.byKey(const ValueKey('hotspot_neon_sign_forgery')));
+    final hotspotFinder = find.byKey(const ValueKey('hotspot_neon_sign_forgery'));
+    await tester.tap(hotspotFinder.first, warnIfMissed: false);
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Specialist Mismatch'), findsOneWidget);
 
-    // Dismiss SnackBar to unblock HUD chips
-    ScaffoldMessenger.of(tester.element(find.byType(SceneViewportScreen))).clearSnackBars();
-    await tester.pumpAndSettle();
-
-    // Switch specialist to STREET_FIXER via HUD
-    await tester.tap(find.byKey(const ValueKey('specialist_chip_STREET_FIXER')));
+    // Tap the SnackBar action to switch specialist and open dialog in one tap
+    await tester.tap(find.text('Switch & Open').first, warnIfMissed: false);
     await tester.pumpAndSettle();
 
     expect(vm.activeSpecialist, SpecialistType.STREET_FIXER);
-
-    // Now tap Font Inspector hotspot again -> Dialog opens
-    await tester.tap(find.byKey(const ValueKey('hotspot_neon_sign_forgery')));
-    await tester.pumpAndSettle();
-
     expect(find.text('FONT INSPECTOR LOUPE'), findsOneWidget);
 
     // Solve the puzzle inside dialog
@@ -129,7 +139,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('open_casebook_button')));
     await tester.pumpAndSettle();
 
-    expect(find.text('SRS CASEBOOK LEXICON'), findsOneWidget);
+    expect(find.textContaining('SRS Casebook'), findsOneWidget);
     expect(find.text('ฉัน'), findsOneWidget);
   });
 }

@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../services/language_service.dart';
+import '../../utils/app_strings.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../widgets/tools/how_to_play_tutorial_modal.dart';
+
 import 'package:google_fonts/google_fonts.dart';
 import '../../data/models/case_models.dart';
 import '../theme/syndicate_theme.dart';
@@ -18,7 +23,14 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool('has_seen_tutorial_v1') != true) {
+        await prefs.setBool('has_seen_tutorial_v1', true);
+        if (mounted) {
+          showDialog(context: context, builder: (_) => const HowToPlayTutorialModal());
+        }
+      }
       final vm = ref.read(investigationViewModelProvider);
       if (vm.currentCase == null && !vm.isLoading) {
         vm.loadAct1();
@@ -88,10 +100,20 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
       backgroundColor: SyndicateColors.background,
       appBar: AppBar(
         title: Text(
-          'BANGKOK DISTRICT MAP',
+          AppStrings.get('bangkok_map_title', ref.watch(appLanguageProvider)).toUpperCase(),
           style: GoogleFonts.orbitron(letterSpacing: 1.2, fontWeight: FontWeight.bold),
         ),
         actions: [
+          TextButton(
+            key: const ValueKey('language_toggle_button'),
+            onPressed: () => ref.read(appLanguageProvider.notifier).toggleLanguage(),
+            child: const Text('🇬🇧 EN | 🇸🇰 SK', style: TextStyle(color: SyndicateColors.neonCyan)),
+          ),
+          IconButton(
+            key: const ValueKey('help_button'),
+            icon: const Icon(Icons.help_outline, color: SyndicateColors.neonCyan),
+            onPressed: () => showDialog(context: context, builder: (_) => const HowToPlayTutorialModal()),
+          ),
           IconButton(
             key: const ValueKey('refresh_case_button'),
             icon: const Icon(Icons.refresh, color: SyndicateColors.neonCyan),
@@ -188,15 +210,17 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
               children: [
                 const Icon(Icons.location_on, color: SyndicateColors.neonCyan, size: 20),
                 const SizedBox(width: 8),
-                Text(
-                  'ACT 1: NIGHT FOOD MARKET',
-                  style: GoogleFonts.orbitron(
-                    color: SyndicateColors.neonCyan,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
+                Expanded(
+                  child: Text(
+                    'ACT 1: ${AppStrings.get('district_night_food_market', ref.watch(appLanguageProvider)).toUpperCase()}',
+                    style: GoogleFonts.orbitron(
+                      color: SyndicateColors.neonCyan,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                    ),
                   ),
                 ),
-                const Spacer(),
+                const SizedBox(width: 8),
                 const Chip(
                   label: Text('ACTIVE SECTOR', style: TextStyle(color: SyndicateColors.neonCyan, fontSize: 10, fontWeight: FontWeight.bold)),
                   backgroundColor: Color(0xFF0C2A38),

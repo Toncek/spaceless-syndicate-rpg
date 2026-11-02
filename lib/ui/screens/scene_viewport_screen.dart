@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../services/language_service.dart';
+import '../../utils/app_strings.dart';
+import '../widgets/tools/how_to_play_tutorial_modal.dart';
+
 import 'package:google_fonts/google_fonts.dart';
 import '../../data/models/case_models.dart';
 import '../../data/models/specialist_profile.dart';
@@ -23,29 +27,7 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool _isInterrogationActive = false;
 
-  void _onHotspotTapped(SceneHotspot hotspot) {
-    final vm = ref.read(investigationViewModelProvider);
-
-    if (vm.activeSpecialist != hotspot.requiredSpecialist) {
-      final messenger = ScaffoldMessenger.of(context);
-      messenger.hideCurrentSnackBar();
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            'Specialist Mismatch: Required ${hotspot.requiredSpecialist.displayName} (${hotspot.requiredSpecialist.primaryToolName}). Switch specialists in the HUD.',
-          ),
-          backgroundColor: SyndicateColors.alertCrimson,
-          duration: const Duration(seconds: 2),
-        ),
-      );
-      return;
-    }
-
-    // Set interrogation state for Spaceless Dialogues
-    if (hotspot.type == 'SPACELESS_DIALOGUE') {
-      _isInterrogationActive = true;
-    }
-
+    void _showToolModal(SceneHotspot hotspot, InvestigationViewModel vm) {
     showDialog(
       context: context,
       barrierDismissible: true,
@@ -62,6 +44,41 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
     ).then((_) {
       _isInterrogationActive = false;
     });
+  }
+
+  void _onHotspotTapped(SceneHotspot hotspot) {
+    final vm = ref.read(investigationViewModelProvider);
+
+    if (vm.activeSpecialist != hotspot.requiredSpecialist) {
+      final lang = ref.read(appLanguageProvider);
+      final messenger = ScaffoldMessenger.of(context);
+      messenger.hideCurrentSnackBar();
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            'Specialist Mismatch: Required ${hotspot.requiredSpecialist.displayName} (${hotspot.requiredSpecialist.primaryToolName}). Switch specialists in the HUD.',
+          ),
+          backgroundColor: SyndicateColors.alertCrimson,
+          duration: const Duration(seconds: 4),
+          action: SnackBarAction(
+            label: lang == 'sk' ? 'Prepnúť a otvoriť' : 'Switch & Open',
+            textColor: Colors.white,
+            onPressed: () {
+              vm.selectSpecialist(hotspot.requiredSpecialist);
+              _showToolModal(hotspot, vm);
+            },
+          ),
+        ),
+      );
+      return;
+    }
+
+    // Set interrogation state for Spaceless Dialogues
+    if (hotspot.type == 'SPACELESS_DIALOGUE') {
+      _isInterrogationActive = true;
+    }
+
+_showToolModal(hotspot, vm);
   }
 
   Widget _buildToolForHotspot(SceneHotspot hotspot, VoidCallback onSolved) {
@@ -191,6 +208,16 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
           style: GoogleFonts.orbitron(fontSize: 14, fontWeight: FontWeight.bold),
         ),
         actions: [
+          TextButton(
+            key: const ValueKey('language_toggle_button'),
+            onPressed: () => ref.read(appLanguageProvider.notifier).toggleLanguage(),
+            child: const Text('🇬🇧 EN | 🇸🇰 SK', style: TextStyle(color: SyndicateColors.neonCyan)),
+          ),
+          IconButton(
+            key: const ValueKey('help_button'),
+            icon: const Icon(Icons.help_outline, color: SyndicateColors.neonCyan),
+            onPressed: () => showDialog(context: context, builder: (_) => const HowToPlayTutorialModal()),
+          ),
           // TTS Audio Controls
           IconButton(
             key: const ValueKey('tts_normal_button'),
@@ -215,6 +242,26 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
       ),
       body: Stack(
         children: [
+          Positioned(
+            top: 16,
+            left: 16,
+            right: 16,
+            child: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: SyndicateColors.surface.withValues(alpha: 0.9),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: SyndicateColors.neonCyan),
+              ),
+              child: Text(
+                ref.watch(appLanguageProvider) == 'sk'
+                    ? 'Tip: Vyber špecialistu dole a ťukni na svietiaci bod v scéne'
+                    : 'Tip: Select a specialist at the bottom and tap a glowing hotspot to inspect clues',
+                style: const TextStyle(color: SyndicateColors.textPrimary, fontSize: 12),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ),
           // 2D Point-and-Click Viewport Backdrop & Hotspot Layer
           Positioned.fill(
             child: LayoutBuilder(
@@ -341,7 +388,7 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
         ],
       ),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
+        mainAxisSize: MainAxisSize.max,
         children: specialists.map((spec) {
           final isSelected = vm.activeSpecialist == spec;
           Color specColor;
@@ -357,12 +404,13 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
               break;
           }
 
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: ChoiceChip(
-              key: ValueKey('specialist_chip_${spec.name}'),
-              label: Text(
-                spec.displayName,
+          return Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: ChoiceChip(
+                key: ValueKey('specialist_chip_${spec.name}'),
+                label: Text(
+                  AppStrings.get('specialist_${spec.name.toLowerCase()}', ref.watch(appLanguageProvider)),
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
@@ -377,6 +425,7 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
                 if (val) vm.selectSpecialist(spec);
               },
             ),
+          ),
           );
         }).toList(),
       ),
