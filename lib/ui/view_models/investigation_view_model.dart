@@ -120,6 +120,10 @@ class InvestigationViewModel extends ChangeNotifier {
         caseFile = await caseRepository.loadAct1NightMarket();
       } else if (actNumber == 2) {
         caseFile = await caseRepository.loadAct2NeonTransit();
+      } else if (actNumber == 3) {
+        caseFile = await caseRepository.loadAct3BroadcastTower();
+      } else if (actNumber == 4) {
+        caseFile = await caseRepository.loadAct4WatMolilok();
       } else {
         throw Exception('Unknown act number: $actNumber');
       }
@@ -163,10 +167,8 @@ class InvestigationViewModel extends ChangeNotifier {
   void markHotspotSolved(String hotspotId) {
     _solvedHotspotIds.add(hotspotId);
     
-    if (_currentCase != null && _currentCase!.caseId == 'case_01_vanishing_ledger') {
-      if (_areAllCurrentCaseHotspotsSolved()) {
-        unlockAct(2);
-      }
+    if (_currentCase != null && _areAllCurrentCaseHotspotsSolved() && _currentCase!.act < 4) {
+      unlockAct(_currentCase!.act + 1);
     }
     
     notifyListeners();

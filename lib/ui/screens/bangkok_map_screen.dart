@@ -161,26 +161,29 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
                   ),
                   const SizedBox(height: 20),
 
-                  // District 1 (Active) & Scene Nodes
-                  _buildActiveDistrictCard(caseFile),
+                  // Districts
+                  _buildDistrictCard(
+                    actNumber: 1,
+                    name: 'NIGHT FOOD MARKET',
+                    description: 'Investigate local vendors, alleyway radio transmitters, and encrypted chat terminals.',
+                    lockReason: '',
+                  ),
                   const SizedBox(height: 16),
-
-                  // Locked Districts
-                  _buildLockedDistrictCard(
+                  _buildDistrictCard(
                     actNumber: 2,
                     name: 'NEON TRANSIT HUB',
                     description: 'MRT / BTS underground transfer lines & high-speed train manifests.',
                     lockReason: 'Requires Case 01 completion & Clearance Level 2',
                   ),
-                  const SizedBox(height: 12),
-                  _buildLockedDistrictCard(
+                  const SizedBox(height: 16),
+                  _buildDistrictCard(
                     actNumber: 3,
                     name: 'BROADCAST TOWER',
                     description: 'State communications relay & pirated radio frequencies.',
                     lockReason: 'Requires Act 2 completion',
                   ),
-                  const SizedBox(height: 12),
-                  _buildLockedDistrictCard(
+                  const SizedBox(height: 16),
+                  _buildDistrictCard(
                     actNumber: 4,
                     name: 'WAT MOLILOK SANCTUARY',
                     description: 'Ancient river temple holding classified Thai orthography archives.',
@@ -192,8 +195,40 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
     );
   }
 
-  Widget _buildActiveDistrictCard(CaseFile? caseFile) {
+  Widget _buildDistrictCard({
+    required int actNumber,
+    required String name,
+    required String description,
+    required String lockReason,
+  }) {
+    final vm = ref.watch(investigationViewModelProvider);
+    final caseFile = vm.currentCase;
+    final isUnlocked = vm.isActUnlocked(actNumber);
+    final isActive = caseFile?.act == actNumber;
+
+    if (!isUnlocked) {
+      return _buildLockedDistrictCard(
+        actNumber: actNumber,
+        name: name,
+        description: description,
+        lockReason: lockReason,
+      );
+    }
+
+    if (isActive) {
+      return _buildActiveDistrictCard(caseFile, actNumber, name, description);
+    }
+
+    return _buildUnlockedInactiveDistrictCard(actNumber, name, description);
+  }
+
+  Widget _buildActiveDistrictCard(CaseFile? caseFile, int actNumber, String name, String description) {
     final nodes = caseFile?.nodes ?? [];
+    
+    String displayName = name;
+    if (actNumber == 1) {
+      displayName = AppStrings.get('district_night_food_market', ref.watch(appLanguageProvider));
+    }
 
     return Container(
       decoration: BoxDecoration(
@@ -216,7 +251,7 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'ACT 1: ${AppStrings.get('district_night_food_market', ref.watch(appLanguageProvider)).toUpperCase()}',
+                    'ACT $actNumber: ${displayName.toUpperCase()}',
                     style: GoogleFonts.orbitron(
                       color: SyndicateColors.neonCyan,
                       fontWeight: FontWeight.bold,
@@ -238,9 +273,9 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Investigate local vendors, alleyway radio transmitters, and encrypted chat terminals:',
-                  style: TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
+                Text(
+                  description,
+                  style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
                 ),
                 const SizedBox(height: 12),
                 for (final node in nodes) ...[
@@ -254,10 +289,58 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
       ),
     );
   }
+  
+  Widget _buildUnlockedInactiveDistrictCard(int actNumber, String name, String description) {
+    String displayName = name;
+    if (actNumber == 1) {
+      displayName = AppStrings.get('district_night_food_market', ref.watch(appLanguageProvider));
+    }
+    
+    return InkWell(
+      onTap: () => ref.read(investigationViewModelProvider.notifier).loadAct(actNumber),
+      borderRadius: BorderRadius.circular(10),
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: SyndicateColors.surface,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: SyndicateColors.neonCyan.withValues(alpha: 0.5)),
+        ),
+        child: Row(
+          children: [
+            const Icon(Icons.map, color: SyndicateColors.neonCyan, size: 24),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'ACT $actNumber: ${displayName.toUpperCase()}',
+                    style: GoogleFonts.orbitron(color: SyndicateColors.textPrimary, fontWeight: FontWeight.bold, fontSize: 12),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    description,
+                    style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 11),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Tap to deploy to this sector',
+                    style: TextStyle(color: SyndicateColors.neonCyan, fontSize: 10, fontStyle: FontStyle.italic),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   Widget _buildSceneNodeTile(CaseNode node) {
     final vm = ref.watch(investigationViewModelProvider);
     final isCurrent = vm.currentNode?.sceneId == node.sceneId;
+    final lang = ref.watch(appLanguageProvider);
 
     return InkWell(
       key: ValueKey('node_tile_${node.sceneId}'),
@@ -286,7 +369,7 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    node.title,
+                    node.titleFor(lang),
                     style: TextStyle(
                       color: isCurrent ? SyndicateColors.neonCyan : SyndicateColors.textPrimary,
                       fontWeight: FontWeight.bold,

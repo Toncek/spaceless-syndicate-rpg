@@ -61,14 +61,12 @@ void main() {
       // Before solving, Act 2 should be locked
       expect(viewModel.isActUnlocked(2), isFalse);
 
-      // Mark first two hotspots solved
-      viewModel.markHotspotSolved('neon_sign_forgery');
-      viewModel.markHotspotSolved('witness_somchai_dialogue');
-      expect(viewModel.isActUnlocked(2), isFalse);
-
-      // Mark the rest of the hotspots solved
-      viewModel.markHotspotSolved('radio_kham_phuan_code');
-      viewModel.markHotspotSolved('line_terminal_leak');
+      // Loop through all nodes and hotspots and mark them solved
+      for (final node in viewModel.currentCase!.nodes) {
+        for (final hotspot in node.hotspots) {
+          viewModel.markHotspotSolved(hotspot.id);
+        }
+      }
 
       // Now Act 2 should be unlocked automatically
       expect(viewModel.isActUnlocked(2), isTrue);

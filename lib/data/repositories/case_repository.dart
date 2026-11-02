@@ -29,4 +29,14 @@ class CaseRepository {
   Future<CaseFile> loadAct2NeonTransit() async {
     return loadCase('assets/cases/act2_neon_transit.json');
   }
+
+  /// Helper to load Act 3 Broadcast Tower case.
+  Future<CaseFile> loadAct3BroadcastTower() async {
+    return loadCase('assets/cases/act3_broadcast_tower.json');
+  }
+
+  /// Helper to load Act 4 Wat Molilok case.
+  Future<CaseFile> loadAct4WatMolilok() async {
+    return loadCase('assets/cases/act4_wat_molilok.json');
+  }
 }
