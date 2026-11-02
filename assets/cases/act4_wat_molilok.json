@@ -1,0 +1,375 @@
+{
+  "caseId": "case_04_wat_molilok",
+  "act": 4,
+  "district": "WAT_MOLILOK_SANCTUARY",
+  "obecStage": 4,
+  "title": "The Sanctuary of Silent Marks",
+  "titleSk": "Svätyňa tichých znakov Wat Molilok",
+  "nodes": [
+    {
+      "sceneId": "act4_temple_gate_16",
+      "title": "Chapter 16: The Temple Donor Stele",
+      "titleSk": "Kapitola 16: Stéla darcov chrámu",
+      "backgroundAsset": "assets/scenes/wat_molilok_gate.webp",
+      "connectedNodes": [
+        "act4_abbot_vault_17"
+      ],
+      "hotspots": [
+        {
+          "id": "stele_dialogue",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "นักการเมืองบริจาคเงินที่วัดโมฬีโลก",
+          "validCutIndices": [
+            11,
+            17,
+            21
+          ],
+          "forbiddenVowelFrameCuts": [
+            7,
+            18,
+            27,
+            31
+          ],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "นักการเมือง",
+              "en": "politician",
+              "enph": "politician",
+              "sk": "politik",
+              "skph": "politik"
+            },
+            {
+              "id": "t2",
+              "th": "บริจาค",
+              "en": "donated",
+              "enph": "donated",
+              "sk": "daroval",
+              "skph": "daroval"
+            },
+            {
+              "id": "t3",
+              "th": "เงิน",
+              "en": "money",
+              "enph": "money",
+              "sk": "peniaze",
+              "skph": "peniaze"
+            },
+            {
+              "id": "t4",
+              "th": "ที่วัดโมฬีโลก",
+              "en": "at Wat Molilok",
+              "enph": "at Wat Molilok",
+              "sk": "v chráme Wat Molilok",
+              "skph": "v chráme Wat Molilok"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "act4_abbot_vault_17",
+      "title": "Chapter 17: The Silent Karant Ledger",
+      "titleSk": "Kapitola 17: Kniha tichých znakov",
+      "backgroundAsset": "assets/scenes/abbot_vault.webp",
+      "connectedNodes": [
+        "act4_temple_gate_16",
+        "act4_bell_tower_cell_18"
+      ],
+      "hotspots": [
+        {
+          "id": "ledger_dialogue",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "คนบริสุทธิ์ส่งหลักฐานทางโทรศัพท์",
+          "validCutIndices": [
+            11,
+            14,
+            21
+          ],
+          "forbiddenVowelFrameCuts": [
+            25
+          ],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "คนบริสุทธิ์",
+              "en": "innocent person",
+              "enph": "innocent person",
+              "sk": "nevinný človek",
+              "skph": "nevinný človek"
+            },
+            {
+              "id": "t2",
+              "th": "ส่ง",
+              "en": "sent",
+              "enph": "sent",
+              "sk": "poslal",
+              "skph": "poslal"
+            },
+            {
+              "id": "t3",
+              "th": "หลักฐาน",
+              "en": "evidence",
+              "enph": "evidence",
+              "sk": "dôkaz",
+              "skph": "dôkaz"
+            },
+            {
+              "id": "t4",
+              "th": "ทางโทรศัพท์",
+              "en": "by telephone",
+              "enph": "by telephone",
+              "sk": "cez telefón",
+              "skph": "cez telefón"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "act4_bell_tower_cell_18",
+      "title": "Chapter 18: The Hostage Beneath the Bell",
+      "titleSk": "Kapitola 18: Rukojemník pod zvonicou",
+      "backgroundAsset": "assets/scenes/bell_tower.webp",
+      "connectedNodes": [
+        "act4_abbot_vault_17",
+        "act4_river_pier_19"
+      ],
+      "hotspots": [
+        {
+          "id": "hostage_phuan",
+          "type": "KHAM_PHUAN_PUZZLE",
+          "requiredSpecialist": "PHONETIC_ANALYST",
+          "position": {
+            "x": 0.3,
+            "y": 0.5
+          },
+          "rawSlangPair": "ขานพยัง",
+          "decodedPair": "ขังพยาน",
+          "explanationEn": "Guards Kham Phuan code: imprison the witness",
+          "explanationSk": "Kód strážcov Kham Phuan: väzniť svedka"
+        },
+        {
+          "id": "hostage_dialogue",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.7,
+            "y": 0.5
+          },
+          "rawContinuousThai": "สส.บรรยินสั่งฆ่าสส.กอบกุลเมื่อปี๒๕๔๙",
+          "validCutIndices": [
+            9,
+            16,
+            25
+          ],
+          "forbiddenVowelFrameCuts": [
+            26
+          ],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "สส.บรรยิน",
+              "en": "MP Banyin",
+              "enph": "MP Banyin",
+              "sk": "poslanec Banyin",
+              "skph": "poslanec Banyin"
+            },
+            {
+              "id": "t2",
+              "th": "สั่งฆ่า",
+              "en": "ordered to kill",
+              "enph": "ordered to kill",
+              "sk": "nariadil zabiť",
+              "skph": "nariadil zabiť"
+            },
+            {
+              "id": "t3",
+              "th": "สส.กอบกุล",
+              "en": "MP Kobkul",
+              "enph": "MP Kobkul",
+              "sk": "poslankyňu Kobkul",
+              "skph": "poslankyňu Kobkul"
+            },
+            {
+              "id": "t4",
+              "th": "เมื่อปี๒๕๔๙",
+              "en": "in year 2549",
+              "enph": "in year 2549",
+              "sk": "v roku 2549",
+              "skph": "v roku 2549"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "act4_river_pier_19",
+      "title": "Chapter 19: Article 157 Showdown",
+      "titleSk": "Kapitola 19: Konfrontácia podľa § 157",
+      "backgroundAsset": "assets/scenes/river_pier.webp",
+      "connectedNodes": [
+        "act4_bell_tower_cell_18",
+        "act4_criminal_court_20"
+      ],
+      "hotspots": [
+        {
+          "id": "pier_font",
+          "type": "FONT_INSPECTOR_PUZZLE",
+          "requiredSpecialist": "STREET_FIXER",
+          "position": {
+            "x": 0.2,
+            "y": 0.5
+          },
+          "corruptedFontText": "บระเทศไทย",
+          "schoolFontReference": "ประเทศไทย",
+          "lookAlikeGroup": [
+            "บ",
+            "ป",
+            "ษ"
+          ],
+          "forgedCharIndex": 0
+        },
+        {
+          "id": "pier_phuan",
+          "type": "KHAM_PHUAN_PUZZLE",
+          "requiredSpecialist": "PHONETIC_ANALYST",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawSlangPair": "นาช้ำ",
+          "decodedPair": "น้ำชา"
+        },
+        {
+          "id": "pier_dialogue",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.8,
+            "y": 0.5
+          },
+          "rawContinuousThai": "เจ้าหน้าที่รัฐปฏิบัติหน้าที่โดยมิชอบตามมาตรา๑๕๗",
+          "validCutIndices": [
+            14,
+            28,
+            36
+          ],
+          "forbiddenVowelFrameCuts": [
+            1,
+            29
+          ],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "เจ้าหน้าที่รัฐ",
+              "en": "state official",
+              "enph": "state official",
+              "sk": "štátny úradník",
+              "skph": "štátny úradník"
+            },
+            {
+              "id": "t2",
+              "th": "ปฏิบัติหน้าที่",
+              "en": "performed duty",
+              "enph": "performed duty",
+              "sk": "vykonával funkciu",
+              "skph": "vykonával funkciu"
+            },
+            {
+              "id": "t3",
+              "th": "โดยมิชอบ",
+              "en": "unlawfully",
+              "enph": "unlawfully",
+              "sk": "nezákonne",
+              "skph": "nezákonne"
+            },
+            {
+              "id": "t4",
+              "th": "ตามมาตรา๑๕๗",
+              "en": "under Article 157",
+              "enph": "under Article 157",
+              "sk": "podľa § 157",
+              "skph": "podľa § 157"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "act4_criminal_court_20",
+      "title": "Chapter 20: The Final Verdict",
+      "titleSk": "Kapitola 20: Záverečný rozsudok",
+      "backgroundAsset": "assets/scenes/criminal_court.webp",
+      "connectedNodes": [
+        "act4_river_pier_19"
+      ],
+      "hotspots": [
+        {
+          "id": "verdict_dialogue",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "ความจริงเปิดเผยคนร้ายรับโทษประหารชีวิต",
+          "validCutIndices": [
+            8,
+            15,
+            21
+          ],
+          "forbiddenVowelFrameCuts": [
+            9,
+            12,
+            25
+          ],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "ความจริง",
+              "en": "the truth",
+              "enph": "the truth",
+              "sk": "pravda",
+              "skph": "pravda"
+            },
+            {
+              "id": "t2",
+              "th": "เปิดเผย",
+              "en": "is revealed",
+              "enph": "is revealed",
+              "sk": "je odhalená",
+              "skph": "je odhalená"
+            },
+            {
+              "id": "t3",
+              "th": "คนร้าย",
+              "en": "the criminals",
+              "enph": "the criminals",
+              "sk": "zločinci",
+              "skph": "zločinci"
+            },
+            {
+              "id": "t4",
+              "th": "รับโทษประหารชีวิต",
+              "en": "receive the death sentence",
+              "enph": "receive the death sentence",
+              "sk": "prijímajú trest smrti",
+              "skph": "prijímajú trest smrti"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
