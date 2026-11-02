@@ -5,6 +5,7 @@ class SyllableBreakdown {
   final String finalConsonant;
   final String toneMark;
   final String transcribedSyllable;
+  final String transcribedSyllableSk;
 
   const SyllableBreakdown({
     required this.rawSyllable,
@@ -13,6 +14,7 @@ class SyllableBreakdown {
     this.finalConsonant = '',
     this.toneMark = '',
     this.transcribedSyllable = '',
+    this.transcribedSyllableSk = '',
   });
 
   factory SyllableBreakdown.fromJson(Map<String, dynamic> json) {
@@ -23,6 +25,7 @@ class SyllableBreakdown {
       finalConsonant: (json['final_consonant'] ?? json['finalConsonant'] ?? '').toString(),
       toneMark: (json['tone_mark'] ?? json['toneMark'] ?? '').toString(),
       transcribedSyllable: (json['transcribed_syllable'] ?? json['transcribedSyllable'] ?? '').toString(),
+      transcribedSyllableSk: (json['transcribed_syllable_sk'] ?? json['transcribedSyllableSk'] ?? '').toString(),
     );
   }
 
@@ -34,7 +37,15 @@ class SyllableBreakdown {
       'final_consonant': finalConsonant,
       'tone_mark': toneMark,
       'transcribed_syllable': transcribedSyllable,
+      'transcribed_syllable_sk': transcribedSyllableSk,
     };
+  }
+
+  String transcriptionFor(String lang) {
+    if (lang == 'sk' && transcribedSyllableSk.isNotEmpty) {
+      return transcribedSyllableSk;
+    }
+    return transcribedSyllable;
   }
 
   /// Extracts the initial Thai consonant character from the descriptor.

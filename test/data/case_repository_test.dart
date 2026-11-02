@@ -21,10 +21,12 @@ void main() {
       expect(caseFile.caseId, 'case_01_vanishing_ledger');
       expect(caseFile.act, 1);
       expect(caseFile.nodes.length, 3);
+      expect(caseFile.titleSk, 'Miznúca Účtovná Kniha Ryže');
 
       final node1 = caseFile.nodes[0];
       expect(node1.sceneId, 'act1_market_stall_01');
       expect(node1.title, contains("Uncle Somchai's Rice Stall"));
+      expect(node1.titleSk, "Stánok s Ryžou Strýka Somchaia");
       expect(node1.hotspots.length, 2);
 
       // Verify Font Inspector hotspot
@@ -33,6 +35,7 @@ void main() {
       expect(fontHotspot.requiredSpecialist, SpecialistType.STREET_FIXER);
       expect(fontHotspot.corruptedFontText, 'ป้านข้าว');
       expect(fontHotspot.schoolFontReference, 'ร้านข้าว');
+      expect(fontHotspot.explanationSk, contains("V tomto bezhlavom neónovom písme"));
 
       // Verify Spaceless Dialogue hotspot
       final dialogueHotspot = node1.hotspots[1];
@@ -41,6 +44,12 @@ void main() {
       expect(dialogueHotspot.validCutIndices, [3, 6, 10]);
       expect(dialogueHotspot.forbiddenVowelFrameCuts, [1, 7, 11, 12]);
       expect(dialogueHotspot.tokens.length, 4);
+
+      // Verify SK translations in Tokens and Syllables
+      final token1 = dialogueHotspot.tokens[0];
+      expect(token1.sk, 'Ja / mňa');
+      expect(token1.skph, 'čan');
+      expect(token1.syllables[0].transcribedSyllableSk, 'čan');
 
       // Node 2: Alleyway Radio Box
       final node2 = caseFile.nodes[1];
