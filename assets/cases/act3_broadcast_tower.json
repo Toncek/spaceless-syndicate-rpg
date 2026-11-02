@@ -1,0 +1,311 @@
+{
+  "caseId": "case_03_broadcast_tower",
+  "act": 3,
+  "district": "BROADCAST_TOWER",
+  "obecStage": 3,
+  "title": "The Broadcast Tower Cover-Up",
+  "titleSk": "Kamufláž vo Vysielacej veži",
+  "nodes": [
+    {
+      "sceneId": "act3_relay_antenna_11",
+      "title": "Chapter 11: Bullets in the Cement",
+      "titleSk": "Kapitola 11: Zbrane v cemente",
+      "backgroundAsset": "assets/scenes/act3_relay_antenna_11.webp",
+      "connectedNodes": [
+        "act3_live_studio_12"
+      ],
+      "hotspots": [
+        {
+          "id": "kp_11",
+          "type": "KHAM_PHUAN_PUZZLE",
+          "requiredSpecialist": "PHONETIC_ANALYST",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawSlangPair": "ปูนในปืน",
+          "decodedPair": "ปืนในปูน",
+          "explanationEn": "Rifles hidden inside cement trucks",
+          "explanationSk": "Pušky ukryté v cisternách s cementom"
+        },
+        {
+          "id": "sd_11",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "ทหารบกถือปืนแบกปูนไปโบกตึก",
+          "validCutIndices": [6, 12, 18],
+          "forbiddenVowelFrameCuts": [13, 19, 21],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "ทหารบก",
+              "en": "army soldier",
+              "sk": "pozemný vojak"
+            },
+            {
+              "id": "t2",
+              "th": "ถือปืน",
+              "en": "holds a gun",
+              "sk": "drží zbraň"
+            },
+            {
+              "id": "t3",
+              "th": "แบกปูน",
+              "en": "carries cement",
+              "sk": "nesie cement"
+            },
+            {
+              "id": "t4",
+              "th": "ไปโบกตึก",
+              "en": "to plaster the building",
+              "sk": "omietnuť budovu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "act3_live_studio_12",
+      "title": "Chapter 12: Live On Air Confession",
+      "titleSk": "Kapitola 12: Priznanie v priamom prenose",
+      "backgroundAsset": "assets/scenes/act3_live_studio_12.webp",
+      "connectedNodes": [
+        "act3_forensic_lab_13"
+      ],
+      "hotspots": [
+        {
+          "id": "sd_12",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "อดีตสส.ยิงตำรวจตาย",
+          "validCutIndices": [7, 10, 15],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "อดีตสส.",
+              "en": "former MP",
+              "sk": "bývalý poslanec"
+            },
+            {
+              "id": "t2",
+              "th": "ยิง",
+              "en": "shot",
+              "sk": "zastrelil"
+            },
+            {
+              "id": "t3",
+              "th": "ตำรวจ",
+              "en": "police officer",
+              "sk": "policajta"
+            },
+            {
+              "id": "t4",
+              "th": "ตาย",
+              "en": "dead",
+              "sk": "na smrť"
+            }
+          ]
+        },
+        {
+          "id": "kp_12",
+          "type": "KHAM_PHUAN_PUZZLE",
+          "requiredSpecialist": "PHONETIC_ANALYST",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawSlangPair": "เสือใส่เสื้อ",
+          "decodedPair": "เสื้อใต้เสื่อ",
+          "explanationEn": "Tone minimal triad: เสือ (tiger, rising), เสื่อ (mat, low), เสื้อ (vest, falling)",
+          "explanationSk": "Tónová trojica: เสือ (tiger), เสื่อ (rohož), เสื้อ (vesta)"
+        }
+      ]
+    },
+    {
+      "sceneId": "act3_forensic_lab_13",
+      "title": "Chapter 13: The Expired Cocaine Sample",
+      "titleSk": "Kapitola 13: Premlčaná vzorka",
+      "backgroundAsset": "assets/scenes/act3_forensic_lab_13.webp",
+      "connectedNodes": [
+        "act3_interpol_desk_14"
+      ],
+      "hotspots": [
+        {
+          "id": "fi_13",
+          "type": "FONT_INSPECTOR_PUZZLE",
+          "requiredSpecialist": "STREET_FIXER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "corruptedFontText": "ยาบิษ",
+          "schoolFontReference": "ยาพิษ",
+          "lookAlikeGroup": [
+            "บ",
+            "ป",
+            "ษ"
+          ],
+          "forgedCharIndex": 2
+        },
+        {
+          "id": "sd_13",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "หมอซ่อนผลตรวจเลือดสีขาว",
+          "validCutIndices": [3, 7, 18],
+          "forbiddenVowelFrameCuts": [15],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "หมอ",
+              "en": "doctor",
+              "sk": "lekár"
+            },
+            {
+              "id": "t2",
+              "th": "ซ่อน",
+              "en": "hid",
+              "sk": "ukryl"
+            },
+            {
+              "id": "t3",
+              "th": "ผลตรวจเลือด",
+              "en": "blood test result",
+              "sk": "výsledok krvného testu"
+            },
+            {
+              "id": "t4",
+              "th": "สีขาว",
+              "en": "white powder",
+              "sk": "biela farba"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "act3_interpol_desk_14",
+      "title": "Chapter 14: The Vanishing Red Notice",
+      "titleSk": "Kapitola 14: Miznúci obežník Interpolu",
+      "backgroundAsset": "assets/scenes/act3_interpol_desk_14.webp",
+      "connectedNodes": [
+        "act3_prosecutor_office_15"
+      ],
+      "hotspots": [
+        {
+          "id": "kp_14",
+          "type": "KHAM_PHUAN_PUZZLE",
+          "requiredSpecialist": "PHONETIC_ANALYST",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawSlangPair": "บินไห",
+          "decodedPair": "ใบหนี"
+        },
+        {
+          "id": "sd_14",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "ผู้ใหญ่สั่งให้ลบหมายจับไปไกล",
+          "validCutIndices": [7, 14, 23],
+          "forbiddenVowelFrameCuts": [4, 12, 24, 26],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "ผู้ใหญ่",
+              "en": "VIP official",
+              "sk": "vysoký funkcionár"
+            },
+            {
+              "id": "t2",
+              "th": "สั่งให้",
+              "en": "ordered to",
+              "sk": "nariadil"
+            },
+            {
+              "id": "t3",
+              "th": "ลบหมายจับ",
+              "en": "delete arrest warrant",
+              "sk": "vymazať zatykač"
+            },
+            {
+              "id": "t4",
+              "th": "ไปไกล",
+              "en": "flee far away",
+              "sk": "utiecť ďaleko"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "act3_prosecutor_office_15",
+      "title": "Chapter 15: The Prosecutor's Drop Order",
+      "titleSk": "Kapitola 15: Zrušenie obžaloby",
+      "backgroundAsset": "assets/scenes/act3_prosecutor_office_15.webp",
+      "connectedNodes": [],
+      "hotspots": [
+        {
+          "id": "sd_15",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "หยุดคดีหรือพี่ชายตาย",
+          "validCutIndices": [4, 7, 11, 17],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "หยุด",
+              "en": "stop",
+              "sk": "zastav"
+            },
+            {
+              "id": "t2",
+              "th": "คดี",
+              "en": "the case",
+              "sk": "prípad"
+            },
+            {
+              "id": "t3",
+              "th": "หรือ",
+              "en": "or else",
+              "sk": "inak"
+            },
+            {
+              "id": "t4",
+              "th": "พี่ชาย",
+              "en": "older brother",
+              "sk": "starší brat"
+            },
+            {
+              "id": "t5",
+              "th": "ตาย",
+              "en": "dies",
+              "sk": "zomrie"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
