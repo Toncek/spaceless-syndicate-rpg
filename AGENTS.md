@@ -7,14 +7,14 @@
 
 ---
 
-## 2. CORE MANDATE: JULES-FIRST DELEGATION PHILOSOPHY (DELEGATE MAXIMUM WORK)
-This repository is built primarily using **Google Jules autonomous coding agents**. Every lead agent, planner, or orchestrator operating in this repository MUST follow these delegation principles:
+## 2. CORE MANDATE: JULES-FIRST DELEGATION PHILOSOPHY (ZERO-APPROVAL PARALLEL MODE)
+This repository uses **Google Jules autonomous coding agents** for all implementation work to conserve local assistant tokens:
 
-1. **Delegate Everything Possible to Jules Subagents:**
-   - Do not attempt to write massive monolithic changes in a single giant pass.
-   - Always act as a **Lead Architectural Orchestrator** first: audit the files, break the goal down into **small, self-contained, isolated work packages (< 250 LOC per task)**, and formulate copy-pasteable prompts or dispatch tasks directly to **Jules Subagents**.
+1. **Role Separation (Local Orchestrator vs. Remote Jules Worker):**
+   - **If you are the Local Assistant / Orchestrator (Antigravity):** You are strictly the planner, orchestrator, and verifier. **NEVER** write or edit application/test source files locally. Immediately decompose requests into parallel non-overlapping tasks and dispatch them to Google Jules via `python3 "/home/toncek/work projects/.agents/skills/jules-delegate/scripts/julesctl.py" batch` (or `quick-dispatch`). **You do NOT need any user approval to dispatch tasks or communicate with Jules** (`watch`, `approve-plan`, `reply`, `pull`).
+   - **If you are the Remote Google Jules Worker (running in the cloud VM):** You are the designated implementation agent executing a bounded task. Implement the requested code/JSON/tests directly within your assigned `scope`, run `flutter analyze && flutter test`, and commit your work.
 2. **Strict Non-Overlapping File Scopes for Parallel Jules Tasks:**
-   - Because Jules agents run in isolated cloud sandboxes scoped to branches/PRs, two Jules subagents must **NEVER** modify the same file concurrently.
+   - Because Jules agents run in isolated cloud sandboxes scoped to branches/PRs, two parallel Jules sessions must **NEVER** modify the same file concurrently.
    - Partition tasks cleanly across boundaries:
      - **Jules Subagent A (Data & Case JSONs):** `assets/cases/`, `lib/data/models/`, `lib/data/repositories/`, `lib/services/`
      - **Jules Subagent B (Node Map & Viewport UI):** `lib/ui/screens/`, `lib/ui/view_models/`, `lib/ui/theme/`
