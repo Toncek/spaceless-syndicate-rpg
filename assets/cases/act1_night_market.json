@@ -4,15 +4,15 @@
   "district": "NIGHT_FOOD_MARKET",
   "obecStage": 1,
   "title": "The Vanishing Rice Ledger",
-  "titleSk": "Miznúca Účtovná Kniha Ryže",
+  "titleSk": "Zmiznutý záznam o ryži",
   "nodes": [
     {
       "sceneId": "act1_market_stall_01",
-      "title": "Uncle Somchai's Rice Stall",
-      "titleSk": "Stánok s Ryžou Strýka Somchaia",
+      "title": "Chapter 1: Uncle Somchai's Rice Stall",
+      "titleSk": "Kapitola 1: Stánok s ryžou strýka Somchaia",
       "backgroundAsset": "assets/scenes/market_rice_stall.webp",
       "connectedNodes": [
-        "act1_alley_radio_box"
+        "act1_garage_gate_02"
       ],
       "hotspots": [
         {
@@ -149,13 +149,128 @@
       ]
     },
     {
+      "sceneId": "act1_garage_gate_02",
+      "title": "Chapter 2: The Chauffeur's Confession",
+      "titleSk": "Kapitola 2: Šoférovo priznanie",
+      "connectedNodes": [
+        "act1_vip_banquet_03"
+      ],
+      "hotspots": [
+        {
+          "id": "chauffeur_dialogue",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "ตาดีดูรถโต",
+          "validCutIndices": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "forbiddenVowelFrameCuts": [
+            9
+          ],
+          "tokens": [
+            {
+              "id": "w_act1_09",
+              "th": "ตา",
+              "en": "grandfather",
+              "sk": "starý otec"
+            },
+            {
+              "id": "w_act1_10",
+              "th": "ดี",
+              "en": "good",
+              "sk": "dobrý"
+            },
+            {
+              "id": "w_act1_11",
+              "th": "ดู",
+              "en": "watch/guard",
+              "sk": "strážiť"
+            },
+            {
+              "id": "w_act1_12",
+              "th": "รถ",
+              "en": "car",
+              "sk": "auto"
+            },
+            {
+              "id": "w_act1_13",
+              "th": "โต",
+              "en": "big",
+              "sk": "veľký"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "act1_vip_banquet_03",
+      "title": "Chapter 3: The Banquet of 24 Badges",
+      "titleSk": "Kapitola 3: Banket 24 odznakov",
+      "connectedNodes": [
+        "act1_alley_radio_box"
+      ],
+      "hotspots": [
+        {
+          "id": "banquet_dialogue",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "ตำรวจปิดปากพยาน",
+          "validCutIndices": [
+            5,
+            8,
+            11
+          ],
+          "forbiddenVowelFrameCuts": [
+            1,
+            6
+          ],
+          "tokens": [
+            {
+              "id": "w_act1_14",
+              "th": "ตำรวจ",
+              "en": "police",
+              "sk": "polícia"
+            },
+            {
+              "id": "w_act1_15",
+              "th": "ปิด",
+              "en": "close",
+              "sk": "zatvoriť"
+            },
+            {
+              "id": "w_act1_16",
+              "th": "ปาก",
+              "en": "mouth",
+              "sk": "ústa"
+            },
+            {
+              "id": "w_act1_17",
+              "th": "พยาน",
+              "en": "witness",
+              "sk": "svedok"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "sceneId": "act1_alley_radio_box",
-      "title": "Alleyway Radio Box",
-      "titleSk": "Rádiová Búdka v Uličke",
+      "title": "Chapter 4: The Khlong Server Recovery",
+      "titleSk": "Kapitola 4: Server v kanáli",
       "backgroundAsset": "assets/scenes/alley_radio_box.webp",
       "connectedNodes": [
-        "act1_market_stall_01",
-        "act1_smuggler_terminal"
+        "act1_canal_dock_05"
       ],
       "hotspots": [
         {
@@ -163,43 +278,81 @@
           "type": "KHAM_PHUAN_PUZZLE",
           "requiredSpecialist": "PHONETIC_ANALYST",
           "position": {
-            "x": 0.50,
+            "x": 0.5,
             "y": 0.45
           },
           "rawSlangPair": "นาช้ำ",
           "decodedPair": "น้ำชา",
           "explanationEn": "Spoonerism slang swapping vowel mantles: นาช้ำ (bruised field) inverted decodes to น้ำชา (tea / bribe payoff money).",
           "explanationSk": "Spoonerizmus slang, ktorý vymieňa samohlásky: นาช้ำ (otlčené pole) sa invertovane dekóduje na น้ำชา (čaj / peniaze na úplatok)."
+        },
+        {
+          "id": "server_dialogue",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "บอสจ่ายค่าน้ำชาวันนี้",
+          "validCutIndices": [
+            3,
+            7,
+            15
+          ],
+          "forbiddenVowelFrameCuts": [],
+          "tokens": [
+            {
+              "id": "w_act1_18",
+              "th": "บอส",
+              "en": "Boss",
+              "sk": "Boss"
+            },
+            {
+              "id": "w_act1_19",
+              "th": "จ่าย",
+              "en": "pay",
+              "sk": "zaplatil"
+            },
+            {
+              "id": "w_act1_20",
+              "th": "ค่าน้ำชา",
+              "en": "tea money bribe",
+              "sk": "úplatok čajové"
+            },
+            {
+              "id": "w_act1_21",
+              "th": "วันนี้",
+              "en": "today",
+              "sk": "dnes"
+            }
+          ]
         }
       ]
     },
     {
-      "sceneId": "act1_smuggler_terminal",
-      "title": "Smuggler's LINE Chat Terminal",
-      "titleSk": "Pašerákov Terminál LINE Chatu",
+      "sceneId": "act1_canal_dock_05",
+      "title": "Chapter 5: The Smuggler's LINE Terminal",
+      "titleSk": "Kapitola 5: Terminál pašerákov a spis 2549",
       "backgroundAsset": "assets/scenes/smuggler_terminal.webp",
-      "connectedNodes": [
-        "act1_alley_radio_box"
-      ],
+      "connectedNodes": [],
       "hotspots": [
         {
           "id": "line_terminal_leak",
           "type": "LINE_CHAT_TERMINAL",
           "requiredSpecialist": "STREET_FIXER",
           "position": {
-            "x": 0.40,
-            "y": 0.60
+            "x": 0.4,
+            "y": 0.6
           },
-          "rawContinuousThai": "เขาส่งของคืนนี้",
+          "rawContinuousThai": "อู่บางกอกซ่อมรถเมื่อวาน",
           "validCutIndices": [
-            3,
-            6,
-            10
+            9,
+            13,
+            15
           ],
           "forbiddenVowelFrameCuts": [
-            1,
-            7,
-            11
+            16
           ],
           "tokens": [
             {
@@ -292,6 +445,23 @@
               ]
             }
           ]
+        },
+        {
+          "id": "dock_font_puzzle",
+          "type": "FONT_INSPECTOR_PUZZLE",
+          "requiredSpecialist": "STREET_FIXER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "corruptedFontText": "อู่ปางกอก",
+          "schoolFontReference": "อู่บางกอก",
+          "lookAlikeGroup": [
+            "บ",
+            "ป",
+            "ษ"
+          ],
+          "forgedCharIndex": 3
         }
       ]
     }

@@ -15,18 +15,18 @@ void main() {
       jsonContent = file.readAsStringSync();
     });
 
-    test('Loads Act 1 Night Market with 3 connected nodes', () {
+    test('Loads Act 1 Night Market with 5 connected nodes', () {
       final caseFile = repository.loadFromString(jsonContent);
 
       expect(caseFile.caseId, 'case_01_vanishing_ledger');
       expect(caseFile.act, 1);
-      expect(caseFile.nodes.length, 3);
-      expect(caseFile.titleSk, 'Miznúca Účtovná Kniha Ryže');
+      expect(caseFile.nodes.length, 5);
+      expect(caseFile.titleSk, 'Zmiznutý záznam o ryži');
 
       final node1 = caseFile.nodes[0];
       expect(node1.sceneId, 'act1_market_stall_01');
-      expect(node1.title, contains("Uncle Somchai's Rice Stall"));
-      expect(node1.titleSk, "Stánok s Ryžou Strýka Somchaia");
+      expect(node1.title, contains("Chapter 1: Uncle Somchai's Rice Stall"));
+      expect(node1.titleSk, "Kapitola 1: Stánok s ryžou strýka Somchaia");
       expect(node1.hotspots.length, 2);
 
       // Verify Font Inspector hotspot
@@ -51,17 +51,17 @@ void main() {
       expect(token1.skph, 'čan');
       expect(token1.syllables[0].transcribedSyllableSk, 'čan');
 
-      // Node 2: Alleyway Radio Box
-      final node2 = caseFile.nodes[1];
-      expect(node2.sceneId, 'act1_alley_radio_box');
-      expect(node2.hotspots.first.type, 'KHAM_PHUAN_PUZZLE');
-      expect(node2.hotspots.first.rawSlangPair, 'นาช้ำ');
-      expect(node2.hotspots.first.decodedPair, 'น้ำชา');
+      // Node 4 (previously Node 2): Alleyway Radio Box
+      final node4 = caseFile.nodes[3];
+      expect(node4.sceneId, 'act1_alley_radio_box');
+      expect(node4.hotspots.first.type, 'KHAM_PHUAN_PUZZLE');
+      expect(node4.hotspots.first.rawSlangPair, 'นาช้ำ');
+      expect(node4.hotspots.first.decodedPair, 'น้ำชา');
 
-      // Node 3: Smuggler Terminal
-      final node3 = caseFile.nodes[2];
-      expect(node3.sceneId, 'act1_smuggler_terminal');
-      expect(node3.hotspots.first.rawContinuousThai, 'เขาส่งของคืนนี้');
+      // Node 5 (previously Node 3): Smuggler Terminal
+      final node5 = caseFile.nodes[4];
+      expect(node5.sceneId, 'act1_canal_dock_05');
+      expect(node5.hotspots.first.rawContinuousThai, 'อู่บางกอกซ่อมรถเมื่อวาน');
     });
 
     test('SyllableBreakdown linguistic helpers', () {
