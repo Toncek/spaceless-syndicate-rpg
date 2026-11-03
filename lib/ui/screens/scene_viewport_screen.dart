@@ -75,6 +75,7 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
     final lang = ref.watch(appLanguageProvider);
     
     if (vm.activeSpecialist != hotspot.requiredSpecialist) {
+      final specName = AppStrings.get('specialist_${hotspot.requiredSpecialist.name.toLowerCase()}', lang);
       return Container(
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
@@ -88,7 +89,7 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
             const Icon(Icons.lock, color: SyndicateColors.alertCrimson, size: 40),
             const SizedBox(height: 12),
             Text(
-              'Requires ${hotspot.requiredSpecialist.displayName}',
+              AppStrings.format('requires_specialist', lang, [specName]),
               style: const TextStyle(color: SyndicateColors.alertCrimson, fontSize: 16, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
@@ -196,8 +197,11 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          runSpacing: 4,
           children: [
             TextButton.icon(
               key: const ValueKey('btn_back_to_scene'),
@@ -209,7 +213,7 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
                   FocusScope.of(context).unfocus();
                 }
               },
-              icon: const Icon(Icons.arrow_back, color: SyndicateColors.neonCyan),
+              icon: const Icon(Icons.arrow_back, color: SyndicateColors.neonCyan, size: 16),
               label: Text(
                 AppStrings.get('btn_back_to_scene', lang),
                 style: const TextStyle(color: SyndicateColors.neonCyan),
@@ -222,7 +226,7 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
                   vm.ttsService.playForensicSlow(textToSpeak);
                 }
               },
-              icon: const Icon(Icons.slow_motion_video, color: SyndicateColors.neonAmber),
+              icon: const Icon(Icons.slow_motion_video, color: SyndicateColors.neonAmber, size: 16),
               label: Text(
                 AppStrings.get('btn_listen_slow', lang),
                 style: const TextStyle(color: SyndicateColors.neonAmber),
@@ -280,43 +284,65 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
+          padding: EdgeInsets.zero,
+          constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: Text(
-          node.title.toUpperCase(),
-          style: GoogleFonts.orbitron(fontSize: 14, fontWeight: FontWeight.bold),
+        titleSpacing: 0,
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            node.titleFor(ref.watch(appLanguageProvider)).toUpperCase(),
+            maxLines: 1,
+            style: GoogleFonts.orbitron(fontSize: 13, fontWeight: FontWeight.bold),
+          ),
         ),
         actions: [
           TextButton(
             key: const ValueKey('language_toggle_button'),
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              minimumSize: const Size(40, 36),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
             onPressed: () => ref.read(appLanguageProvider.notifier).toggleLanguage(),
-            child: const Text('🇬🇧 EN | 🇸🇰 SK', style: TextStyle(color: SyndicateColors.neonCyan)),
+            child: const Text('EN|SK', style: TextStyle(color: SyndicateColors.neonCyan, fontSize: 11, fontWeight: FontWeight.bold)),
           ),
           IconButton(
             key: const ValueKey('help_button'),
-            icon: const Icon(Icons.help_outline, color: SyndicateColors.neonCyan),
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 32, minHeight: 36),
+            icon: const Icon(Icons.help_outline, color: SyndicateColors.neonCyan, size: 20),
             onPressed: () => showDialog(context: context, builder: (_) => const HowToPlayTutorialModal()),
           ),
           // TTS Audio Controls
           IconButton(
             key: const ValueKey('tts_normal_button'),
-            icon: const Icon(Icons.volume_up, color: SyndicateColors.neonCyan),
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 32, minHeight: 36),
+            icon: const Icon(Icons.volume_up, color: SyndicateColors.neonCyan, size: 20),
             tooltip: 'Play Thai Audio (0.9x)',
             onPressed: () => _playTts(false),
           ),
           IconButton(
             key: const ValueKey('tts_slow_button'),
-            icon: const Icon(Icons.slow_motion_video, color: SyndicateColors.neonAmber),
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 32, minHeight: 36),
+            icon: const Icon(Icons.slow_motion_video, color: SyndicateColors.neonAmber, size: 20),
             tooltip: 'Forensic Slow Playback (0.55x)',
             onPressed: () => _playTts(true),
           ),
           // SRS Casebook Drawer Button
           IconButton(
             key: const ValueKey('open_casebook_button'),
-            icon: const Icon(Icons.menu_book, color: SyndicateColors.neonCyan),
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 32, minHeight: 36),
+            icon: const Icon(Icons.menu_book, color: SyndicateColors.neonCyan, size: 20),
             tooltip: 'Open SRS Casebook',
             onPressed: () => _scaffoldKey.currentState?.openEndDrawer(),
           ),
+          const SizedBox(width: 4),
         ],
       ),
       body: Column(
@@ -641,9 +667,10 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
 
   Widget _buildSpecialistSwitcherHUD(InvestigationViewModel vm) {
     const specialists = SpecialistType.values;
+    final lang = ref.watch(appLanguageProvider);
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
       decoration: BoxDecoration(
         color: SyndicateColors.surface.withValues(alpha: 0.95),
         borderRadius: BorderRadius.circular(12),
@@ -671,35 +698,43 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
 
           return Expanded(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 2),
               child: ChoiceChip(
                 key: ValueKey('specialist_chip_${spec.name}'),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                visualDensity: VisualDensity.compact,
                 avatar: ClipOval(
                   child: Image.asset(
                     'assets/specialists/${spec.name.toLowerCase()}.webp',
-                    width: 18,
-                    height: 18,
+                    width: 16,
+                    height: 16,
                     fit: BoxFit.cover,
                     errorBuilder: (_, _, _) => const SizedBox.shrink(),
                   ),
                 ),
-                label: Text(
-                  AppStrings.get('specialist_${spec.name.toLowerCase()}', ref.watch(appLanguageProvider)),
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.bold,
-                  color: isSelected ? Colors.black : specColor,
+                label: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    AppStrings.get('specialist_pill_${spec.name.toLowerCase()}', lang),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                      color: isSelected ? Colors.black : specColor,
+                    ),
+                  ),
                 ),
+                selected: isSelected,
+                selectedColor: specColor,
+                backgroundColor: SyndicateColors.background,
+                side: BorderSide(color: specColor),
+                onSelected: (val) {
+                  if (val) vm.selectSpecialist(spec);
+                },
               ),
-              selected: isSelected,
-              selectedColor: specColor,
-              backgroundColor: SyndicateColors.background,
-              side: BorderSide(color: specColor),
-              onSelected: (val) {
-                if (val) vm.selectSpecialist(spec);
-              },
             ),
-          ),
           );
         }).toList(),
       ),

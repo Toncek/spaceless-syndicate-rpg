@@ -6,6 +6,7 @@ import 'package:spaceless_syndicate_rpg/data/models/syllable_breakdown.dart';
 import 'package:spaceless_syndicate_rpg/ui/widgets/tools/font_inspector_loupe_widget.dart';
 import 'package:spaceless_syndicate_rpg/ui/widgets/tools/kham_phuan_oscilloscope_widget.dart';
 import 'package:spaceless_syndicate_rpg/ui/widgets/tools/syllable_xray_compass_widget.dart';
+import 'package:spaceless_syndicate_rpg/services/language_service.dart';
 import 'package:spaceless_syndicate_rpg/ui/widgets/tools/syntactic_laser_cutter_widget.dart';
 import 'package:spaceless_syndicate_rpg/ui/widgets/tools/thai_language_drill_widget.dart';
 
@@ -136,6 +137,51 @@ void main() {
     expect(solved, true);
     expect(find.byKey(const ValueKey('forgery_explanation_box')), findsOneWidget);
     expect(find.textContaining('forger swapped ร with ป'), findsOneWidget);
+  });
+
+  testWidgets('FontInspectorLoupeWidget renders correctly in Slovak on narrow 320x640 screen without overflow', (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.view.resetPhysicalSize());
+    bool solved = false;
+
+    final container = ProviderContainer();
+    container.read(appLanguageProvider.notifier).setLanguage('sk');
+    addTearDown(container.dispose);
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          home: Scaffold(
+            body: FontInspectorLoupeWidget(
+              corruptedFontText: 'ป้านข้าว',
+              schoolFontReference: 'ร้านข้าว',
+              lookAlikeGroup: const ['ร', 'ป', 'บ'],
+              forgedCharIndex: 0,
+              explanationEn: 'In this headless neon font, the forger swapped ร with ป.',
+              explanationSk: 'V tomto bezhlavom neónovom fonte falšovateľ vymenil ร za ป.',
+              onSolved: (val) => solved = val,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Verify localized Slovak labels
+    expect(find.text('PODOZRIVÝ NEÓNOVÝ NÁPIS'), findsOneWidget);
+    expect(find.text('REFERENČNÉ ŠKOLSKÉ PÍSMO'), findsOneWidget);
+    expect(find.textContaining('Porovnajte komerčný neónový nápis'), findsOneWidget);
+
+    // Tap forged character
+    await tester.tap(find.byKey(const ValueKey('corrupted_char_0')));
+    await tester.pumpAndSettle();
+
+    expect(solved, true);
+    expect(find.text('ZISTENÁ ŠTRUKTURÁLNA ANOMÁLIA:'), findsOneWidget);
+    expect(find.textContaining('V tomto bezhlavom neónovom fonte'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('KhamPhuanOscilloscopeWidget swaps mantles and decodes slang', (tester) async {

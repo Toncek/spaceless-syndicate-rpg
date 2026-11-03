@@ -71,7 +71,11 @@ void main() {
       // Node 5 (previously Node 3): Smuggler Terminal
       final node5 = caseFile.nodes[4];
       expect(node5.sceneId, 'act1_canal_dock_05');
+      expect(node5.titleFor('sk'), 'Kapitola 5: Terminál pašerákov a spis 2549');
       expect(node5.hotspots.first.rawContinuousThai, 'เขาส่งของคืนนี้');
+      final dockFontHotspot = node5.hotspots.last;
+      expect(dockFontHotspot.explanationFor('sk'), contains('V tomto bezhlavom neónovom písme'));
+      expect(dockFontHotspot.explanationFor('en'), contains('In this headless neon font'));
     });
 
     test('SyllableBreakdown linguistic helpers', () {

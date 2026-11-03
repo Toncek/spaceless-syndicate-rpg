@@ -480,7 +480,9 @@
             "ป",
             "ษ"
           ],
-          "forgedCharIndex": 3
+          "forgedCharIndex": 3,
+          "explanationEn": "In this headless neon font, the forger swapped บ (b - mid class) with ป (p - mid class, long upward tail).",
+          "explanationSk": "V tomto bezhlavom neónovom písme falšovateľ vymenil บ (b - stredná trieda) za ป (p - stredná trieda, dlhý chvost nahor)."
         }
       ]
     }

@@ -485,7 +485,7 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '📖 ${node.hotspots.length} forensic clue minigame(s)',
+                    '📖 ${node.hotspots.length} ${AppStrings.get('forensic_clue_minigames', lang)}',
                     style: const TextStyle(color: SyndicateColors.neonAmber, fontSize: 11, fontWeight: FontWeight.w600),
                   ),
                 ],

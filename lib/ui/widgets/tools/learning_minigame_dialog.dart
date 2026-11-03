@@ -59,6 +59,8 @@ class _LearningMinigameDialogState extends ConsumerState<LearningMinigameDialog>
       content = _buildStage3Sentence(tokens);
     }
 
+    final lang = ref.watch(appLanguageProvider);
+
     return Dialog(
       backgroundColor: SyndicateColors.background,
       shape: RoundedRectangleBorder(
@@ -66,19 +68,22 @@ class _LearningMinigameDialogState extends ConsumerState<LearningMinigameDialog>
         side: const BorderSide(color: SyndicateColors.neonCyan, width: 2),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(24.0),
+        padding: const EdgeInsets.all(20.0),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              '🎓 PRACTICE & LEARN',
-              style: GoogleFonts.orbitron(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: SyndicateColors.neonCyan,
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                '🎓 ${AppStrings.get('practice_learn_title', lang)}',
+                style: GoogleFonts.orbitron(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: SyndicateColors.neonCyan,
+                ),
+                textAlign: TextAlign.center,
               ),
-              textAlign: TextAlign.center,
             ),
             const SizedBox(height: 20),
             content,
@@ -114,30 +119,61 @@ class _LearningMinigameDialogState extends ConsumerState<LearningMinigameDialog>
         ),
         const SizedBox(height: 24),
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             if (_wordIndex > 0)
-              TextButton.icon(
-                onPressed: () => setState(() => _wordIndex--),
-                icon: const Icon(Icons.arrow_back, color: SyndicateColors.neonCyan),
-                label: Text(AppStrings.get('btn_prev_word', lang), style: const TextStyle(color: SyndicateColors.neonCyan)),
+              Expanded(
+                child: TextButton.icon(
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                  ),
+                  onPressed: () => setState(() => _wordIndex--),
+                  icon: const Icon(Icons.arrow_back, color: SyndicateColors.neonCyan, size: 16),
+                  label: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      AppStrings.get('btn_prev_word', lang),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: SyndicateColors.neonCyan),
+                    ),
+                  ),
+                ),
               )
             else
-              const SizedBox.shrink(),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: SyndicateColors.neonCyan, foregroundColor: Colors.black),
-              onPressed: () {
-                if (_wordIndex < tokens.length - 1) {
-                  setState(() => _wordIndex++);
-                } else {
-                  setState(() {
-                    _stage = 1;
-                    _wordIndex = 0;
-                  });
-                }
-              },
-              child: Text(
-                _wordIndex < tokens.length - 1 ? AppStrings.get('btn_next_word', lang) : 'Next Stage',
+              const Spacer(),
+            const SizedBox(width: 8),
+            Expanded(
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                  backgroundColor: SyndicateColors.neonCyan,
+                  foregroundColor: Colors.black,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                onPressed: () {
+                  if (_wordIndex < tokens.length - 1) {
+                    setState(() => _wordIndex++);
+                  } else {
+                    setState(() {
+                      _stage = 1;
+                      _wordIndex = 0;
+                    });
+                  }
+                },
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    _wordIndex < tokens.length - 1
+                        ? AppStrings.get('btn_next_word', lang)
+                        : (lang == 'sk' ? 'Ďalšia fáza' : 'Next Stage'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ),
               ),
             ),
           ],

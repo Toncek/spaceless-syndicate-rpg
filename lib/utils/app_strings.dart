@@ -50,10 +50,52 @@ class AppStrings {
       'sk': 'Kryptograf',
     },
 
-    // Forensic Tools
+    // Compact Specialist HUD Pill Names
+    'specialist_pill_street_fixer': {
+      'en': 'Street Fixer',
+      'sk': 'Pouličný',
+    },
+    'specialist_pill_phonetic_analyst': {
+      'en': 'Phonetic',
+      'sk': 'Fonetik',
+    },
+    'specialist_pill_cryptographer': {
+      'en': 'Cryptographer',
+      'sk': 'Kryptograf',
+    },
+
+    // Forensic Tools & Labels
     'tool_font_inspector': {
       'en': 'FONT INSPECTOR LOUPE',
       'sk': 'Lupa Inšpektora Písiem',
+    },
+    'label_suspect_neon_script': {
+      'en': 'SUSPECT NEON SCRIPT',
+      'sk': 'PODOZRIVÝ NEÓNOVÝ NÁPIS',
+    },
+    'label_obec_reference_script': {
+      'en': 'OBEC REFERENCE SCRIPT',
+      'sk': 'REFERENČNÉ ŠKOLSKÉ PÍSMO',
+    },
+    'label_structural_anomaly_detected': {
+      'en': 'STRUCTURAL ANOMALY DETECTED:',
+      'sk': 'ZISTENÁ ŠTRUKTURÁLNA ANOMÁLIA:',
+    },
+    'font_inspector_instruction': {
+      'en': 'Street Fixer Forensic Tool: Compare commercial neon script with looped school standards. Tap the forged glyph.',
+      'sk': 'Porovnajte komerčný neónový nápis so slučkovým školským štandardom. Ťuknite na sfalšovaný znak.',
+    },
+    'forensic_clue_minigames': {
+      'en': 'forensic clue minigame(s)',
+      'sk': 'forenzné minihry',
+    },
+    'practice_learn_title': {
+      'en': 'PRACTICE & LEARN',
+      'sk': 'TRÉNING A UČENIE',
+    },
+    'requires_specialist': {
+      'en': 'Requires {0}',
+      'sk': 'Vyžaduje: {0}',
     },
     'tool_acoustic_oscilloscope': {
       'en': 'Acoustic Oscilloscope',
@@ -173,5 +215,13 @@ class AppStrings {
     final localizedMap = _strings[key];
     if (localizedMap == null) return key;
     return localizedMap[lang] ?? localizedMap['en'] ?? key;
+  }
+
+  static String format(String key, String lang, List<String> args) {
+    var str = get(key, lang);
+    for (int i = 0; i < args.length; i++) {
+      str = str.replaceAll('{$i}', args[i]);
+    }
+    return str;
   }
 }

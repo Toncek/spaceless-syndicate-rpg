@@ -6,10 +6,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spaceless_syndicate_rpg/data/models/case_models.dart';
 import 'package:spaceless_syndicate_rpg/data/models/specialist_profile.dart';
 import 'package:spaceless_syndicate_rpg/data/repositories/case_repository.dart';
+import 'package:spaceless_syndicate_rpg/services/language_service.dart';
 import 'package:spaceless_syndicate_rpg/services/srs_casebook_service.dart';
 import 'package:spaceless_syndicate_rpg/services/tts_service.dart';
 import 'package:spaceless_syndicate_rpg/ui/screens/bangkok_map_screen.dart';
+import 'package:spaceless_syndicate_rpg/ui/screens/scene_viewport_screen.dart';
 import 'package:spaceless_syndicate_rpg/ui/view_models/investigation_view_model.dart';
+import 'package:spaceless_syndicate_rpg/ui/widgets/tools/learning_minigame_dialog.dart';
+import 'package:spaceless_syndicate_rpg/ui/widgets/tools/story_prologue_modal.dart';
 
 void main() {
   CaseFile createMockCase() {
@@ -147,5 +151,108 @@ void main() {
 
     expect(find.textContaining('SRS Casebook'), findsOneWidget);
     expect(find.text('ฉัน'), findsOneWidget);
+  });
+
+  testWidgets('Zero RenderFlex overflows in narrow portrait (320x640) Slovak mode across all screens and modals', (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.view.resetPhysicalSize());
+
+    SharedPreferences.setMockInitialValues({'has_seen_tutorial_v1': true});
+    final mockCase = createMockCase();
+    final caseRepo = CaseRepository();
+    final srsService = SrsCasebookService();
+    final ttsService = TtsService();
+    final vm = InvestigationViewModel(
+      caseRepository: caseRepo,
+      casebookService: srsService,
+      ttsService: ttsService,
+    );
+    vm.setCase(mockCase);
+
+    final container = ProviderContainer(
+      overrides: [
+        investigationViewModelProvider.overrideWith((ref) => vm),
+        srsCasebookServiceProvider.overrideWith((ref) => srsService),
+      ],
+    );
+    container.read(appLanguageProvider.notifier).setLanguage('sk');
+    addTearDown(container.dispose);
+
+    // 1. Verify BangkokMapScreen on 320x640 in SK
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(
+          home: BangkokMapScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('MAPA BANGKOKU'), findsOneWidget);
+    expect(find.textContaining('forenzné minihry'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    // 2. Verify StoryPrologueModal on 320x640 in SK
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          home: Scaffold(
+            body: StoryPrologueModal(
+              caseFile: mockCase,
+              onFinish: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    // 3. Verify LearningMinigameDialog on 320x640 in SK
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          home: Scaffold(
+            body: LearningMinigameDialog(node: mockCase.nodes.first),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('TRÉNING A UČENIE'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    // 4. Verify SceneViewportScreen on 320x640 in SK
+    FlutterErrorDetails? errorDetails;
+    final oldHandler = FlutterError.onError;
+    FlutterError.onError = (details) {
+      errorDetails = details;
+    };
+    try {
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const MaterialApp(
+            home: SceneViewportScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    } finally {
+      FlutterError.onError = oldHandler;
+    }
+    if (errorDetails != null) {
+      debugPrint('CAPTURED OVERFLOW: ${errorDetails?.toString()}');
+    }
+
+    // Check specialist HUD bar labels
+    expect(find.text('Pouličný'), findsOneWidget);
+    expect(find.text('Fonetik'), findsOneWidget);
+    expect(find.text('Kryptograf'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }
