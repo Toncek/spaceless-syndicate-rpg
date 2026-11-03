@@ -103,9 +103,22 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
     return Scaffold(
       backgroundColor: SyndicateColors.background,
       appBar: AppBar(
-        title: Text(
-          AppStrings.get('bangkok_map_title', ref.watch(appLanguageProvider)).toUpperCase(),
-          style: GoogleFonts.orbitron(letterSpacing: 1.2, fontWeight: FontWeight.bold),
+        title: Row(
+          children: [
+            Image.asset(
+              'assets/icon/app_icon.png',
+              width: 24,
+              height: 24,
+              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                AppStrings.get('bangkok_map_title', ref.watch(appLanguageProvider)).toUpperCase(),
+                style: GoogleFonts.orbitron(letterSpacing: 1.2, fontWeight: FontWeight.bold),
+              ),
+            ),
+          ],
         ),
         actions: [
           TextButton(
@@ -239,11 +252,21 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          ClipRRect(
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(11)),
+            child: Image.asset(
+              'assets/scenes/district_act$actNumber.webp',
+              height: 80,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+            ),
+          ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: const BoxDecoration(
               color: SyndicateColors.surfaceVariant,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(11)),
+              borderRadius: BorderRadius.zero,
             ),
             child: Row(
               children: [
@@ -300,20 +323,35 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
       onTap: () => ref.read(investigationViewModelProvider.notifier).loadAct(actNumber),
       borderRadius: BorderRadius.circular(10),
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding: EdgeInsets.zero,
         decoration: BoxDecoration(
           color: SyndicateColors.surface,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: SyndicateColors.neonCyan.withValues(alpha: 0.5)),
         ),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Icon(Icons.map, color: SyndicateColors.neonCyan, size: 24),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+            ClipRRect(
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(9)),
+              child: Image.asset(
+                'assets/scenes/district_act$actNumber.webp',
+                height: 80,
+                width: double.infinity,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(14),
+              child: Row(
                 children: [
+                  const Icon(Icons.map, color: SyndicateColors.neonCyan, size: 24),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                   Text(
                     'ACT $actNumber: ${displayName.toUpperCase()}',
                     style: GoogleFonts.orbitron(color: SyndicateColors.textPrimary, fontWeight: FontWeight.bold, fontSize: 12),
@@ -324,9 +362,12 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
                     style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 11),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
-                    'Tap to deploy to this sector',
-                    style: TextStyle(color: SyndicateColors.neonCyan, fontSize: 10, fontStyle: FontStyle.italic),
+                        const Text(
+                          'Tap to deploy to this sector',
+                          style: TextStyle(color: SyndicateColors.neonCyan, fontSize: 10, fontStyle: FontStyle.italic),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -358,10 +399,15 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
         ),
         child: Row(
           children: [
-            Icon(
-              isCurrent ? Icons.gps_fixed : Icons.circle_outlined,
-              color: isCurrent ? SyndicateColors.neonCyan : SyndicateColors.textMuted,
-              size: 20,
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: Image.asset(
+                node.backgroundAsset,
+                width: 44,
+                height: 44,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(

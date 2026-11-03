@@ -269,39 +269,33 @@ _showToolModal(hotspot, vm);
                 return Stack(
                   children: [
                     // Scene stylized cyber-noir backdrop
-                    Container(
-                      width: constraints.maxWidth,
-                      height: constraints.maxHeight,
-                      decoration: BoxDecoration(
-                        gradient: RadialGradient(
-                          center: Alignment.center,
-                          radius: 1.2,
-                          colors: [
-                            SyndicateColors.surface,
-                            SyndicateColors.background,
-                          ],
-                        ),
+                    Positioned.fill(
+                      child: Image.asset(
+                        node.backgroundAsset,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => const SizedBox.shrink(),
                       ),
-                      child: Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.location_city,
-                              size: 80,
-                              color: SyndicateColors.surfaceBorder.withValues(alpha: 0.4),
+                    ),
+                    Container(color: Colors.black.withValues(alpha: 0.35)),
+                    Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.location_city,
+                            size: 80,
+                            color: SyndicateColors.surfaceBorder.withValues(alpha: 0.4),
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            node.title,
+                            style: const TextStyle(
+                              color: SyndicateColors.textMuted,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
                             ),
-                            const SizedBox(height: 10),
-                            Text(
-                              node.title,
-                              style: const TextStyle(
-                                color: SyndicateColors.textMuted,
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
 
@@ -410,6 +404,15 @@ _showToolModal(hotspot, vm);
               padding: const EdgeInsets.symmetric(horizontal: 4),
               child: ChoiceChip(
                 key: ValueKey('specialist_chip_${spec.name}'),
+                avatar: ClipOval(
+                  child: Image.asset(
+                    'assets/specialists/${spec.name.toLowerCase()}.webp',
+                    width: 18,
+                    height: 18,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                  ),
+                ),
                 label: Text(
                   AppStrings.get('specialist_${spec.name.toLowerCase()}', ref.watch(appLanguageProvider)),
                 style: TextStyle(

@@ -213,6 +213,14 @@ class _HowToPlayTutorialModalState extends ConsumerState<HowToPlayTutorialModal>
               '- Phonetic Analyst uses Kham Phuan Oscilloscope to break slang puzzles.\n'
               '- Cryptographer uses Syntactic Laser Cutter to parse sentence structure.'),
       icon: Icons.group_outlined,
+      customWidget: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          Flexible(child: ClipOval(child: Image.asset('assets/specialists/street_fixer.webp', height: 48, width: 48, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox.shrink()))),
+          Flexible(child: ClipOval(child: Image.asset('assets/specialists/phonetic_analyst.webp', height: 48, width: 48, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox.shrink()))),
+          Flexible(child: ClipOval(child: Image.asset('assets/specialists/cryptographer.webp', height: 48, width: 48, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox.shrink()))),
+        ],
+      ),
     );
   }
 
@@ -243,7 +251,7 @@ class _HowToPlayTutorialModalState extends ConsumerState<HowToPlayTutorialModal>
     );
   }
 
-  Widget _buildSlide({required String title, required String body, required IconData icon}) {
+  Widget _buildSlide({required String title, required String body, required IconData icon, Widget? customWidget}) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -261,6 +269,10 @@ class _HowToPlayTutorialModalState extends ConsumerState<HowToPlayTutorialModal>
               color: SyndicateColors.textPrimary,
             ),
           ),
+          if (customWidget != null) ...[
+            const SizedBox(height: 16),
+            customWidget,
+          ],
           const SizedBox(height: 16),
           Text(
             body,
