@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../theme/syndicate_theme.dart';
 import '../../../data/models/case_models.dart';
 import 'syntactic_laser_cutter_widget.dart';
+import '../../view_models/investigation_view_model.dart';
 
-class LineChatTerminalWidget extends StatefulWidget {
+class LineChatTerminalWidget extends ConsumerStatefulWidget {
   final String contactName;
   final String status;
   final String rawContinuousThai;
@@ -24,12 +26,12 @@ class LineChatTerminalWidget extends StatefulWidget {
   }) ;
 
   @override
-  State<LineChatTerminalWidget> createState() => _LineChatTerminalWidgetState();
+  ConsumerState<LineChatTerminalWidget> createState() => _LineChatTerminalWidgetState();
 }
 
-class _LineChatTerminalWidgetState extends State<LineChatTerminalWidget> {
+class _LineChatTerminalWidgetState extends ConsumerState<LineChatTerminalWidget> {
   bool _isDecrypted = false;
-  bool _showLaserCutter = false;
+  bool _showLaserCutter = true;
 
   void _handleSolved(bool solved) {
     if (solved) {
@@ -107,10 +109,14 @@ class _LineChatTerminalWidgetState extends State<LineChatTerminalWidget> {
             child: Container(
               color: SyndicateColors.background,
               padding: const EdgeInsets.all(16),
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
                     // Incoming message (the suspicious one)
                     Align(
                       alignment: Alignment.centerLeft,
@@ -144,12 +150,26 @@ class _LineChatTerminalWidgetState extends State<LineChatTerminalWidget> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                widget.rawContinuousThai,
-                                style: SyndicateTheme.thaiStyle(
-                                  fontSize: 18,
-                                  color: SyndicateColors.textPrimary,
-                                ),
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    IconButton(
+                                      key: const ValueKey('tts_play_button'),
+                                      icon: const Icon(Icons.volume_up, color: SyndicateColors.neonCyan, size: 20),
+                                      onPressed: () {
+                                        ref.read(ttsServiceProvider).playNormal(widget.rawContinuousThai);
+                                      },
+                                    ),
+                                    Expanded(
+                                      child: Text(
+                                        widget.rawContinuousThai,
+                                        style: SyndicateTheme.thaiStyle(
+                                          fontSize: 18,
+                                          color: SyndicateColors.textPrimary,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                               ),
                               if (_isDecrypted) ...[
                                 const SizedBox(height: 8),
@@ -178,17 +198,23 @@ class _LineChatTerminalWidgetState extends State<LineChatTerminalWidget> {
                     ),
                     const SizedBox(height: 24),
                     
-                    // Laser Cutter integration
-                    if (_showLaserCutter && !_isDecrypted)
-                      SyntacticLaserCutterWidget(
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  // Laser Cutter integration
+                  if (_showLaserCutter && !_isDecrypted)
+                    Expanded(
+                      child: SyntacticLaserCutterWidget(
                         rawContinuousThai: widget.rawContinuousThai,
                         validCutIndices: widget.validCutIndices,
                         forbiddenVowelFrameCuts: widget.forbiddenVowelFrameCuts,
                         tokens: widget.tokens,
                         onSolved: _handleSolved,
                       ),
-                  ],
-                ),
+                    ),
+                ],
               ),
             ),
           ),

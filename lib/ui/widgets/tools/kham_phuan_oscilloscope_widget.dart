@@ -36,6 +36,13 @@ class _KhamPhuanOscilloscopeWidgetState extends ConsumerState<KhamPhuanOscillosc
     });
   }
 
+  void _undoSwap() {
+    if (!_isSwapped) return;
+    setState(() {
+      _isSwapped = false;
+    });
+  }
+
   (String, String, String, String) _getDecomposedSyllables() {
     final raw = widget.rawSlangPair.trim();
     if (raw.isEmpty) return ('', '', '', '');
@@ -139,12 +146,33 @@ class _KhamPhuanOscilloscopeWidgetState extends ConsumerState<KhamPhuanOscillosc
                   ],
                 ),
               ),
-              if (_isSwapped)
-                const Chip(
-                  avatar: Icon(Icons.radio, color: SyndicateColors.successEmerald, size: 18),
-                  label: Text('SLANG DECODED', style: TextStyle(color: SyndicateColors.successEmerald, fontWeight: FontWeight.bold)),
-                  backgroundColor: Color(0xFF064E3B),
-                ),
+              Wrap(
+                spacing: 4,
+                children: [
+                  IconButton(
+                    key: const ValueKey('tts_play_button'),
+                    icon: const Icon(Icons.volume_up, color: SyndicateColors.neonCyan, size: 20),
+                    tooltip: 'Play Thai Audio',
+                    onPressed: () {
+                      if (widget.onPlayFrequency != null) {
+                        widget.onPlayFrequency!(_isSwapped ? widget.decodedPair : widget.rawSlangPair);
+                      }
+                    },
+                  ),
+                  IconButton(
+                    key: const ValueKey('undo_swap_button'),
+                    icon: const Icon(Icons.undo, color: SyndicateColors.neonAmber, size: 20),
+                    tooltip: 'Undo Mantle Swap',
+                    onPressed: !_isSwapped ? null : _undoSwap,
+                  ),
+                  if (_isSwapped)
+                    const Chip(
+                      avatar: Icon(Icons.radio, color: SyndicateColors.successEmerald, size: 18),
+                      label: Text('DECODED', style: TextStyle(color: SyndicateColors.successEmerald, fontWeight: FontWeight.bold)),
+                      backgroundColor: Color(0xFF064E3B),
+                    ),
+                ],
+              ),
             ],
           ),
           const SizedBox(height: 8),

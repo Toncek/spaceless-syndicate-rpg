@@ -33,10 +33,10 @@ void main() {
       expect(find.text('Ghost-Broker'), findsOneWidget);
       expect(find.text('Offline'), findsOneWidget);
       expect(find.text('เขาส่งของคืนนี้'), findsOneWidget);
-      expect(find.byType(SyntacticLaserCutterWidget), findsNothing);
+      expect(find.byType(SyntacticLaserCutterWidget), findsOneWidget);
     });
 
-    testWidgets('tapping message reveals decryptor', (WidgetTester tester) async {
+    testWidgets('cutter is auto-opened', (WidgetTester tester) async {
       await tester.pumpWidget(ProviderScope(
         child: MaterialApp(
           home: Scaffold(
@@ -50,11 +50,6 @@ void main() {
           ),
         ),
       ));
-
-      expect(find.byType(SyntacticLaserCutterWidget), findsNothing);
-
-      await tester.tap(find.text('เขาส่งของคืนนี้'));
-      await tester.pumpAndSettle();
 
       expect(find.byType(SyntacticLaserCutterWidget), findsOneWidget);
     });

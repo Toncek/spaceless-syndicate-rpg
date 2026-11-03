@@ -70,7 +70,13 @@
             }
           ]
         }
-      ]
+      ],
+      "introductionEn": "Incense smoke curls around the stone stele. Ancient names are carved alongside the modern donors of the syndicate.",
+      "introductionSk": "Dym z vonných tyčiniek sa vinie okolo kamennej stély. Starobylé mená sú vyryté popri moderných darcoch syndikátu.",
+      "fieldNotesEn": "The spaceless Thai string on the stele masks a recent political donation that matches the missing funds.",
+      "fieldNotesSk": "Thajský reťazec bez medzier na stéle maskuje nedávny politický dar, ktorý sa zhoduje s chýbajúcimi prostriedkami.",
+      "cliffhangerEn": "The money trail leads directly into the abbot's private vault.",
+      "cliffhangerSk": "Stopa peňazí vedie priamo do súkromného trezoru opáta."
     },
     {
       "sceneId": "act4_abbot_vault_17",
@@ -134,7 +140,13 @@
             }
           ]
         }
-      ]
+      ],
+      "introductionEn": "A dimly lit vault beneath the temple. Stacks of ledgers hold secrets that have been silent for years.",
+      "introductionSk": "Sporo osvetlený trezor pod chrámom. Hromady účtovných kníh skrývajú tajomstvá, ktoré boli roky zamlčané.",
+      "fieldNotesEn": "A hidden message within the ledger uses silent Karant markers to obscure the sender of critical evidence.",
+      "fieldNotesSk": "Skrytá správa v účtovnej knihe používa tiché značky Karant na zatajenie odosielateľa kľúčového dôkazu.",
+      "cliffhangerEn": "The evidence is secured, but a muffled cry echoes from the bell tower.",
+      "cliffhangerSk": "Dôkazy sú v bezpečí, ale zo zvonice sa ozýva tlmený výkrik."
     },
     {
       "sceneId": "act4_bell_tower_cell_18",
@@ -211,7 +223,13 @@
             }
           ]
         }
-      ]
+      ],
+      "introductionEn": "The great bronze bell hangs heavy. Beneath it, a hostage cowers in the shadows.",
+      "introductionSk": "Veľký bronzový zvon ťažko visí. Pod ním sa v tieni krčí rukojemník.",
+      "fieldNotesEn": "Guards are using Kham Phuan to communicate holding orders. The hostage's dialogue confirms an assassination order from 2549.",
+      "fieldNotesSk": "Strážcovia používajú Kham Phuan na komunikáciu príkazov na zadržanie. Dialóg rukojemníka potvrdzuje príkaz na atentát z roku 2549.",
+      "cliffhangerEn": "The hostage is free, but the mastermind is escaping by the river.",
+      "cliffhangerSk": "Rukojemník je voľný, ale hlavný organizátor uteká po rieke."
     },
     {
       "sceneId": "act4_river_pier_19",
@@ -304,7 +322,13 @@
             }
           ]
         }
-      ]
+      ],
+      "introductionEn": "The wooden pier groans under the rushing current. A standoff at the water's edge.",
+      "introductionSk": "Drevené mólo vŕzga pod náporom prúdu. Konfrontácia na brehu vody.",
+      "fieldNotesEn": "The forged signage at the pier uses a look-alike character. The intercepted Kham Phuan reveals the target is a state official violating Article 157.",
+      "fieldNotesSk": "Sfalšované značenie na móle používa podobný znak. Zachytený Kham Phuan odhaľuje, že cieľom je štátny úradník porušujúci § 157.",
+      "cliffhangerEn": "The arrest is made, but justice will only be served in the courtroom.",
+      "cliffhangerSk": "Zatknutie je vykonané, ale spravodlivosť bude nastolená až v súdnej sieni."
     },
     {
       "sceneId": "act4_criminal_court_20",
@@ -369,7 +393,13 @@
             }
           ]
         }
-      ]
+      ],
+      "introductionEn": "The sterile, imposing halls of the Criminal Court. The final verdict is ready to be delivered.",
+      "introductionSk": "Sterilné, impozantné sály Trestného súdu. Záverečný rozsudok je pripravený na vynesenie.",
+      "fieldNotesEn": "The final spaceless decryption reveals the ultimate truth: the criminals receive the death sentence.",
+      "fieldNotesSk": "Záverečné dešifrovanie bez medzier odhaľuje konečnú pravdu: zločinci dostanú trest smrti.",
+      "cliffhangerEn": "The gavel falls. The Spaceless Syndicate is broken, but in Bangkok, shadows always return.",
+      "cliffhangerSk": "Kladivko udrie. Syndikát je rozbitý, ale v Bangkoku sa tiene vždy vrátia."
     }
   ]
 }

@@ -18,24 +18,24 @@ class TtsService {
     }
   }
 
-  /// Normal Thai speech rate (0.9x)
+  /// Normal Thai speech rate (0.7x)
   Future<void> playNormal(String text) async {
     try {
       await _init();
       await _tts.stop();
-      await _tts.setSpeechRate(0.9);
+      await _tts.setSpeechRate(0.7);
       await _tts.speak(text);
     } catch (e) {
       debugPrint('TTS playNormal error: $e');
     }
   }
 
-  /// Forensic slow Thai speech rate (0.55x) for tonal and syllable inspection
+  /// Forensic slow Thai speech rate (0.35x) for tonal and syllable inspection
   Future<void> playForensicSlow(String text) async {
     try {
       await _init();
       await _tts.stop();
-      await _tts.setSpeechRate(0.55);
+      await _tts.setSpeechRate(0.35);
       await _tts.speak(text);
     } catch (e) {
       debugPrint('TTS playForensicSlow error: $e');

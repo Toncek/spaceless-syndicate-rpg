@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:spaceless_syndicate_rpg/data/models/specialist_profile.dart';
@@ -23,6 +24,15 @@ void main() {
       expect(caseFile.obecStage, 2);
       expect(caseFile.title, 'The Neon Transit Hub Conspiracy');
       expect(caseFile.titleSk, 'Konšpirácia v Neónovom dopravnom uzle');
+      // Verify raw JSON directly for unmapped fields (storyIntro, storyOutro, linguisticTip)
+      final rawMap = jsonDecode(jsonContent) as Map<String, dynamic>;
+      expect(rawMap.containsKey('storyIntro'), isTrue);
+      expect(rawMap.containsKey('storyOutro'), isTrue);
+      expect(rawMap.containsKey('linguisticTip'), isTrue);
+      expect(rawMap['storyIntro'], isNotEmpty);
+      expect(rawMap['storyOutro'], isNotEmpty);
+      expect(rawMap['linguisticTip'], isNotEmpty);
+
       expect(caseFile.nodes.length, 5);
 
       // Node 1: Chapter 6

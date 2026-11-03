@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../utils/app_strings.dart';
 import '../../../services/language_service.dart';
 import '../../theme/syndicate_theme.dart';
+import '../../view_models/investigation_view_model.dart';
 
 class FontInspectorLoupeWidget extends ConsumerStatefulWidget {
   final String corruptedFontText;
@@ -37,6 +38,13 @@ class _FontInspectorLoupeWidgetState extends ConsumerState<FontInspectorLoupeWid
         _isForgeryRevealed = true;
         widget.onSolved?.call(true);
       }
+    });
+  }
+
+  void _undoInspection() {
+    if (_isForgeryRevealed) return;
+    setState(() {
+      _inspectedIndex = null;
     });
   }
 
@@ -83,12 +91,31 @@ class _FontInspectorLoupeWidgetState extends ConsumerState<FontInspectorLoupeWid
                   ],
                 ),
               ),
-              if (_isForgeryRevealed)
-                const Chip(
-                  avatar: Icon(Icons.verified, color: SyndicateColors.successEmerald, size: 18),
-                  label: Text('FORGERY EXPOSED', style: TextStyle(color: SyndicateColors.successEmerald, fontWeight: FontWeight.bold)),
-                  backgroundColor: Color(0xFF064E3B),
-                ),
+              Wrap(
+                spacing: 4,
+                children: [
+                  IconButton(
+                    key: const ValueKey('tts_play_button'),
+                    icon: const Icon(Icons.volume_up, color: SyndicateColors.neonCyan, size: 20),
+                    tooltip: 'Play Thai Audio',
+                    onPressed: () {
+                      ref.read(ttsServiceProvider).playNormal(widget.schoolFontReference);
+                    },
+                  ),
+                  IconButton(
+                    key: const ValueKey('undo_inspect_button'),
+                    icon: const Icon(Icons.undo, color: SyndicateColors.neonAmber, size: 20),
+                    tooltip: 'Undo last inspection',
+                    onPressed: _inspectedIndex == null ? null : _undoInspection,
+                  ),
+                  if (_isForgeryRevealed)
+                    const Chip(
+                      avatar: Icon(Icons.verified, color: SyndicateColors.successEmerald, size: 18),
+                      label: Text('EXPOSED', style: TextStyle(color: SyndicateColors.successEmerald, fontWeight: FontWeight.bold)),
+                      backgroundColor: Color(0xFF064E3B),
+                    ),
+                ],
+              ),
             ],
           ),
           const SizedBox(height: 8),

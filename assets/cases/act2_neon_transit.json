@@ -5,6 +5,12 @@
   "obecStage": 2,
   "title": "The Neon Transit Hub Conspiracy",
   "titleSk": "Konšpirácia v Neónovom dopravnom uzle",
+  "storyIntro": "Act 2 Intro: The transit hub buzzes with illicit activity.",
+  "storyIntroSk": "Act 2 Intro SK: Dopravný uzol bzučí nezákonnou činnosťou.",
+  "storyOutro": "Act 2 Outro: The phantom cargo is intercepted.",
+  "storyOutroSk": "Act 2 Outro SK: Fantómový náklad je zachytený.",
+  "linguisticTip": "Act 2 Tip: Distinguish high and low class consonants to crack the code.",
+  "linguisticTipSk": "Act 2 Tip SK: Rozlišujte spoluhlásky vysokej a nízkej triedy, aby ste rozlúštili kód.",
   "nodes": [
     {
       "sceneId": "act2_station_concourse",

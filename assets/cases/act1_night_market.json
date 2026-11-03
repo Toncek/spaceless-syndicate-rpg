@@ -5,6 +5,12 @@
   "obecStage": 1,
   "title": "The Vanishing Rice Ledger",
   "titleSk": "Zmiznutý záznam o ryži",
+  "storyIntro": "Act 1 Intro: The neon lights of the night market hide many secrets.",
+  "storyIntroSk": "Act 1 Intro SK: Neónové svetlá nočného trhu skrývajú mnohé tajomstvá.",
+  "storyOutro": "Act 1 Outro: The rice ledger was found, but the trail continues.",
+  "storyOutroSk": "Act 1 Outro SK: Záznam o ryži sa našiel, ale stopa pokračuje.",
+  "linguisticTip": "Act 1 Tip: Pay attention to mid-class consonants and long vowels.",
+  "linguisticTipSk": "Act 1 Tip SK: Dávajte pozor na spoluhlásky strednej triedy a dlhé samohlásky.",
   "nodes": [
     {
       "sceneId": "act1_market_stall_01",
@@ -179,31 +185,36 @@
               "id": "w_act1_09",
               "th": "ตา",
               "en": "grandfather",
-              "sk": "starý otec"
+              "sk": "starý otec",
+              "posTag": "SUBJECT"
             },
             {
               "id": "w_act1_10",
               "th": "ดี",
               "en": "good",
-              "sk": "dobrý"
+              "sk": "dobrý",
+              "posTag": "MODIFIER"
             },
             {
               "id": "w_act1_11",
               "th": "ดู",
               "en": "watch/guard",
-              "sk": "strážiť"
+              "sk": "strážiť",
+              "posTag": "VERB"
             },
             {
               "id": "w_act1_12",
               "th": "รถ",
               "en": "car",
-              "sk": "auto"
+              "sk": "auto",
+              "posTag": "OBJECT"
             },
             {
               "id": "w_act1_13",
               "th": "โต",
               "en": "big",
-              "sk": "veľký"
+              "sk": "veľký",
+              "posTag": "MODIFIER"
             }
           ]
         }
@@ -240,25 +251,29 @@
               "id": "w_act1_14",
               "th": "ตำรวจ",
               "en": "police",
-              "sk": "polícia"
+              "sk": "polícia",
+              "posTag": "SUBJECT"
             },
             {
               "id": "w_act1_15",
               "th": "ปิด",
               "en": "close",
-              "sk": "zatvoriť"
+              "sk": "zatvoriť",
+              "posTag": "VERB"
             },
             {
               "id": "w_act1_16",
               "th": "ปาก",
               "en": "mouth",
-              "sk": "ústa"
+              "sk": "ústa",
+              "posTag": "OBJECT"
             },
             {
               "id": "w_act1_17",
               "th": "พยาน",
               "en": "witness",
-              "sk": "svedok"
+              "sk": "svedok",
+              "posTag": "OBJECT"
             }
           ]
         }
@@ -306,25 +321,29 @@
               "id": "w_act1_18",
               "th": "บอส",
               "en": "Boss",
-              "sk": "Boss"
+              "sk": "Boss",
+              "posTag": "SUBJECT"
             },
             {
               "id": "w_act1_19",
               "th": "จ่าย",
               "en": "pay",
-              "sk": "zaplatil"
+              "sk": "zaplatil",
+              "posTag": "VERB"
             },
             {
               "id": "w_act1_20",
               "th": "ค่าน้ำชา",
               "en": "tea money bribe",
-              "sk": "úplatok čajové"
+              "sk": "úplatok čajové",
+              "posTag": "OBJECT"
             },
             {
               "id": "w_act1_21",
               "th": "วันนี้",
               "en": "today",
-              "sk": "dnes"
+              "sk": "dnes",
+              "posTag": "TIME_PARTICLE"
             }
           ]
         }
@@ -345,14 +364,14 @@
             "x": 0.4,
             "y": 0.6
           },
-          "rawContinuousThai": "อู่บางกอกซ่อมรถเมื่อวาน",
+          "rawContinuousThai": "เขาส่งของคืนนี้",
           "validCutIndices": [
-            9,
-            13,
-            15
+            3,
+            6,
+            9
           ],
           "forbiddenVowelFrameCuts": [
-            16
+            1
           ],
           "tokens": [
             {

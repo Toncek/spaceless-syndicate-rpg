@@ -4,6 +4,7 @@ import '../../../utils/app_strings.dart';
 import '../../../services/language_service.dart';
 import '../../theme/syndicate_theme.dart';
 import '../../../data/models/case_models.dart';
+import '../../view_models/investigation_view_model.dart';
 
 class SyntacticLaserCutterWidget extends ConsumerStatefulWidget {
   final String rawContinuousThai;
@@ -50,14 +51,27 @@ class _SyntacticLaserCutterWidgetState extends ConsumerState<SyntacticLaserCutte
         _placedCuts.add(index);
       }
 
-      // Check if all valid cuts are placed and no extra invalid cuts
-      final validSet = widget.validCutIndices.toSet();
-      if (_placedCuts.length == validSet.length && _placedCuts.containsAll(validSet)) {
-        _cutsComplete = true;
-      } else {
-        _cutsComplete = false;
-      }
+      _updateCutsComplete();
     });
+  }
+
+  void _undoLastCut() {
+    if (_puzzleSolved || _placedCuts.isEmpty) return;
+
+    setState(() {
+      _ruptureAlert = null;
+      _placedCuts.remove(_placedCuts.last);
+      _updateCutsComplete();
+    });
+  }
+
+  void _updateCutsComplete() {
+    final validSet = widget.validCutIndices.toSet();
+    if (_placedCuts.length == validSet.length && _placedCuts.containsAll(validSet)) {
+      _cutsComplete = true;
+    } else {
+      _cutsComplete = false;
+    }
   }
 
   void _onAssignRole(int tokenIndex, String role) {
@@ -160,9 +174,23 @@ class _SyntacticLaserCutterWidgetState extends ConsumerState<SyntacticLaserCutte
                   ],
                 ),
               ),
-              Row(
-                mainAxisSize: MainAxisSize.min,
+              Wrap(
+                spacing: 4,
                 children: [
+                  IconButton(
+                    key: const ValueKey('tts_play_button'),
+                    icon: const Icon(Icons.volume_up, color: SyndicateColors.neonCyan, size: 20),
+                    tooltip: 'Play Thai Audio',
+                    onPressed: () {
+                      ref.read(ttsServiceProvider).playNormal(widget.rawContinuousThai);
+                    },
+                  ),
+                  IconButton(
+                    key: const ValueKey('undo_cut_button'),
+                    icon: const Icon(Icons.undo, color: SyndicateColors.neonAmber, size: 20),
+                    tooltip: 'Undo last laser cut',
+                    onPressed: _placedCuts.isEmpty ? null : _undoLastCut,
+                  ),
                   if (widget.onConsultCasebook != null)
                     IconButton(
                       key: const ValueKey('consult_casebook_cutter_button'),
@@ -173,7 +201,7 @@ class _SyntacticLaserCutterWidgetState extends ConsumerState<SyntacticLaserCutte
                   if (_puzzleSolved)
                     const Chip(
                       avatar: Icon(Icons.check_circle, color: SyndicateColors.successEmerald, size: 18),
-                      label: Text('SYNTAX VERIFIED', style: TextStyle(color: SyndicateColors.successEmerald, fontWeight: FontWeight.bold)),
+                      label: Text('VERIFIED', style: TextStyle(color: SyndicateColors.successEmerald, fontWeight: FontWeight.bold)),
                       backgroundColor: Color(0xFF064E3B),
                     ),
                 ],

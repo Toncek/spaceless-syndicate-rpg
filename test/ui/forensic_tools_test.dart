@@ -7,6 +7,7 @@ import 'package:spaceless_syndicate_rpg/ui/widgets/tools/font_inspector_loupe_wi
 import 'package:spaceless_syndicate_rpg/ui/widgets/tools/kham_phuan_oscilloscope_widget.dart';
 import 'package:spaceless_syndicate_rpg/ui/widgets/tools/syllable_xray_compass_widget.dart';
 import 'package:spaceless_syndicate_rpg/ui/widgets/tools/syntactic_laser_cutter_widget.dart';
+import 'package:spaceless_syndicate_rpg/ui/widgets/tools/thai_language_drill_widget.dart';
 
 void main() {
   testWidgets('SyntacticLaserCutterWidget triggers rupture on prefix vowel and solves on valid cuts', (tester) async {
@@ -69,7 +70,7 @@ void main() {
     await tester.pump();
 
     expect(solved, true);
-    expect(find.text('SYNTAX VERIFIED'), findsOneWidget);
+    expect(find.text('VERIFIED'), findsOneWidget);
   });
 
   testWidgets('SyllableXrayCompassWidget renders syllable in valid order and displays badges', (tester) async {
@@ -166,7 +167,7 @@ void main() {
 
     expect(solved, true);
     expect(find.text('CURRENT FREQUENCY: น้ำชา'), findsOneWidget);
-    expect(find.text('SLANG DECODED'), findsOneWidget);
+    expect(find.text('DECODED'), findsOneWidget);
     expect(find.text('Decoded to bribe tea money'), findsOneWidget);
   });
 
@@ -240,5 +241,60 @@ void main() {
     await tester.pump();
 
     expect(consultTapped, true);
+  });
+
+  testWidgets('ThaiLanguageDrillWidget plays TTS and verifies correct answer', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.view.resetPhysicalSize());
+    bool solved = false;
+
+    await tester.pumpWidget(
+      ProviderScope(child: MaterialApp(
+        home: Scaffold(
+          body: ThaiLanguageDrillWidget(
+            prompt: 'Translate: He sends goods tonight',
+            options: const ['เขาส่งของพรุ่งนี้', 'เขาส่งของคืนนี้', 'เขาไปที่นั่น'],
+            correctIndex: 1,
+            onSolved: (val) => solved = val,
+          ),
+        ),
+      ),
+    ));
+
+    expect(find.text('Translate: He sends goods tonight'), findsOneWidget);
+    expect(find.text('เขาส่งของพรุ่งนี้'), findsOneWidget);
+    expect(find.text('เขาส่งของคืนนี้'), findsOneWidget);
+    expect(find.text('เขาไปที่นั่น'), findsOneWidget);
+
+    // Tap play TTS button
+    await tester.ensureVisible(find.byKey(const ValueKey('drill_play_tts')));
+    await tester.tap(find.byKey(const ValueKey('drill_play_tts')));
+    await tester.pump();
+
+    // Select incorrect answer
+    await tester.ensureVisible(find.byKey(const ValueKey('drill_option_0')));
+    await tester.tap(find.byKey(const ValueKey('drill_option_0')));
+    await tester.pump();
+    
+    // Check answer
+    await tester.ensureVisible(find.byKey(const ValueKey('drill_check_button')));
+    await tester.tap(find.byKey(const ValueKey('drill_check_button')));
+    await tester.pump();
+
+    expect(solved, false);
+    
+    // Select correct answer
+    await tester.ensureVisible(find.byKey(const ValueKey('drill_option_1')));
+    await tester.tap(find.byKey(const ValueKey('drill_option_1')));
+    await tester.pump();
+    
+    // Check answer again
+    await tester.ensureVisible(find.byKey(const ValueKey('drill_check_button')));
+    await tester.tap(find.byKey(const ValueKey('drill_check_button')));
+    await tester.pump();
+
+    expect(solved, true);
+    expect(find.text('CORRECT!'), findsOneWidget);
   });
 }

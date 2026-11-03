@@ -25,6 +25,22 @@ void main() {
       expect(act3Case.nodes.length, 5);
     });
 
+    test('Nodes contain story enrichment fields', () {
+      final file = File('assets/cases/act3_broadcast_tower.json');
+      final jsonStr = file.readAsStringSync();
+      final Map<String, dynamic> jsonMap = jsonDecode(jsonStr);
+      final nodes = jsonMap['nodes'] as List<dynamic>;
+
+      for (var node in nodes) {
+        expect(node['introductionEn'], isNotEmpty);
+        expect(node['introductionSk'], isNotEmpty);
+        expect(node['fieldNotesEn'], isNotEmpty);
+        expect(node['fieldNotesSk'], isNotEmpty);
+        expect(node['cliffhangerEn'], isNotEmpty);
+        expect(node['cliffhangerSk'], isNotEmpty);
+      }
+    });
+
     test('Node 1 (Chapter 11: Bullets in the Cement) correctly parsed', () {
       final node = act3Case.nodes[0];
       expect(node.sceneId, 'act3_relay_antenna_11');

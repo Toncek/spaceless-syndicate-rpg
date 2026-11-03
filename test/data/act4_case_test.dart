@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:spaceless_syndicate_rpg/data/repositories/case_repository.dart';
@@ -128,6 +129,21 @@ void main() {
             }
           }
         }
+      }
+    });
+
+    test('Nodes contain story enrichment fields', () {
+      
+      final Map<String, dynamic> jsonMap = jsonDecode(jsonContent);
+      final nodes = jsonMap['nodes'] as List<dynamic>;
+
+      for (var node in nodes) {
+        expect(node['introductionEn'], isNotEmpty);
+        expect(node['introductionSk'], isNotEmpty);
+        expect(node['fieldNotesEn'], isNotEmpty);
+        expect(node['fieldNotesSk'], isNotEmpty);
+        expect(node['cliffhangerEn'], isNotEmpty);
+        expect(node['cliffhangerSk'], isNotEmpty);
       }
     });
   });

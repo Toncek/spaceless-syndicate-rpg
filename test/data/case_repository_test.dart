@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:spaceless_syndicate_rpg/data/models/specialist_profile.dart';
@@ -22,6 +23,15 @@ void main() {
       expect(caseFile.act, 1);
       expect(caseFile.nodes.length, 5);
       expect(caseFile.titleSk, 'Zmiznutý záznam o ryži');
+      // Verify raw JSON directly for unmapped fields (storyIntro, storyOutro, linguisticTip)
+      final rawMap = jsonDecode(jsonContent) as Map<String, dynamic>;
+      expect(rawMap.containsKey('storyIntro'), isTrue);
+      expect(rawMap.containsKey('storyOutro'), isTrue);
+      expect(rawMap.containsKey('linguisticTip'), isTrue);
+      expect(rawMap['storyIntro'], isNotEmpty);
+      expect(rawMap['storyOutro'], isNotEmpty);
+      expect(rawMap['linguisticTip'], isNotEmpty);
+
 
       final node1 = caseFile.nodes[0];
       expect(node1.sceneId, 'act1_market_stall_01');
@@ -61,7 +71,7 @@ void main() {
       // Node 5 (previously Node 3): Smuggler Terminal
       final node5 = caseFile.nodes[4];
       expect(node5.sceneId, 'act1_canal_dock_05');
-      expect(node5.hotspots.first.rawContinuousThai, 'อู่บางกอกซ่อมรถเมื่อวาน');
+      expect(node5.hotspots.first.rawContinuousThai, 'เขาส่งของคืนนี้');
     });
 
     test('SyllableBreakdown linguistic helpers', () {

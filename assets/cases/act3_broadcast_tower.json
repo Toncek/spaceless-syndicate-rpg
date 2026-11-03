@@ -37,8 +37,16 @@
             "y": 0.5
           },
           "rawContinuousThai": "ทหารบกถือปืนแบกปูนไปโบกตึก",
-          "validCutIndices": [6, 12, 18],
-          "forbiddenVowelFrameCuts": [13, 19, 21],
+          "validCutIndices": [
+            6,
+            12,
+            18
+          ],
+          "forbiddenVowelFrameCuts": [
+            13,
+            19,
+            21
+          ],
           "tokens": [
             {
               "id": "t1",
@@ -66,7 +74,13 @@
             }
           ]
         }
-      ]
+      ],
+      "introductionEn": "The rain washes over the cold concrete of the Broadcast Tower district. Somewhere in the shadows, a secret is buried beneath the cement.",
+      "introductionSk": "Dážď zmýva chladný betón štvrte Vysielacej veže. Kdesi v tieni je pod cementom pochované tajomstvo.",
+      "fieldNotesEn": "Linguistic anomalies found in the local thug's speech patterns. The use of Kham Phuan slang indicates a deeper criminal network.",
+      "fieldNotesSk": "Lingvistické anomálie nájdené vo vyjadrovaní miestneho zločinca. Použitie slangu Kham Phuan naznačuje hlbšiu kriminálnu sieť.",
+      "cliffhangerEn": "But the cement was just the beginning. The real broadcast is about to go live.",
+      "cliffhangerSk": "Ale cement bol len začiatok. Skutočné vysielanie sa práve začína."
     },
     {
       "sceneId": "act3_live_studio_12",
@@ -86,7 +100,11 @@
             "y": 0.5
           },
           "rawContinuousThai": "อดีตสส.ยิงตำรวจตาย",
-          "validCutIndices": [7, 10, 15],
+          "validCutIndices": [
+            7,
+            10,
+            15
+          ],
           "tokens": [
             {
               "id": "t1",
@@ -127,7 +145,13 @@
           "explanationEn": "Tone minimal triad: เสือ (tiger, rising), เสื่อ (mat, low), เสื้อ (vest, falling)",
           "explanationSk": "Tónová trojica: เสือ (tiger), เสื่อ (rohož), เสื้อ (vesta)"
         }
-      ]
+      ],
+      "introductionEn": "Neon signs hum outside the studio. Inside, the red 'ON AIR' light flashes like a warning.",
+      "introductionSk": "Vonku pred štúdiom bzučia neónové nápisy. Vnútri bliká červené svetlo 'ON AIR' ako varovanie.",
+      "fieldNotesEn": "The confession seems scripted, but the phonetic slips reveal the speaker's true origin.",
+      "fieldNotesSk": "Priznanie sa zdá byť vopred pripravené, ale fonetické prešľapy odhaľujú skutočný pôvod hovorcu.",
+      "cliffhangerEn": "The transmission was cut short. Who pulled the plug?",
+      "cliffhangerSk": "Vysielanie bolo prerušené. Kto vytiahol kábel zo zásuvky?"
     },
     {
       "sceneId": "act3_forensic_lab_13",
@@ -164,8 +188,14 @@
             "y": 0.5
           },
           "rawContinuousThai": "หมอซ่อนผลตรวจเลือดสีขาว",
-          "validCutIndices": [3, 7, 18],
-          "forbiddenVowelFrameCuts": [15],
+          "validCutIndices": [
+            3,
+            7,
+            18
+          ],
+          "forbiddenVowelFrameCuts": [
+            15
+          ],
           "tokens": [
             {
               "id": "t1",
@@ -193,7 +223,13 @@
             }
           ]
         }
-      ]
+      ],
+      "introductionEn": "The sterile smell of the forensic lab is overpowered by the scent of corruption.",
+      "introductionSk": "Sterilný zápach forenzného laboratória je prekrytý pachom korupcie.",
+      "fieldNotesEn": "Analysis of the forged documents shows a clear substitution of characters. A classic 'b' for 'p' switch.",
+      "fieldNotesSk": "Analýza sfalšovaných dokumentov ukazuje jasnú zámenu znakov. Klasická výmena 'b' za 'p'.",
+      "cliffhangerEn": "The evidence has expired, but the trail is hotter than ever.",
+      "cliffhangerSk": "Dôkazy vypršali, ale stopa je horúcejšia ako kedykoľvek predtým."
     },
     {
       "sceneId": "act3_interpol_desk_14",
@@ -224,8 +260,17 @@
             "y": 0.5
           },
           "rawContinuousThai": "ผู้ใหญ่สั่งให้ลบหมายจับไปไกล",
-          "validCutIndices": [7, 14, 23],
-          "forbiddenVowelFrameCuts": [4, 12, 24, 26],
+          "validCutIndices": [
+            7,
+            14,
+            23
+          ],
+          "forbiddenVowelFrameCuts": [
+            4,
+            12,
+            24,
+            26
+          ],
           "tokens": [
             {
               "id": "t1",
@@ -253,7 +298,13 @@
             }
           ]
         }
-      ]
+      ],
+      "introductionEn": "An empty desk at Interpol. A red notice that vanished into the digital ether.",
+      "introductionSk": "Prázdny stôl v Interpole. Červený obežník, ktorý zmizol v digitálnom éteri.",
+      "fieldNotesEn": "The deleted logs contain fragments of Thai syntax that suggest an order from a high-ranking official.",
+      "fieldNotesSk": "Zmazané logy obsahujú fragmenty thajskej syntaxe, ktoré naznačujú príkaz od vysoko postaveného úradníka.",
+      "cliffhangerEn": "The red notice is gone, but someone left a physical copy behind.",
+      "cliffhangerSk": "Červený obežník je preč, ale niekto tu nechal fyzickú kópiu."
     },
     {
       "sceneId": "act3_prosecutor_office_15",
@@ -271,7 +322,12 @@
             "y": 0.5
           },
           "rawContinuousThai": "หยุดคดีหรือพี่ชายตาย",
-          "validCutIndices": [4, 7, 11, 17],
+          "validCutIndices": [
+            4,
+            7,
+            11,
+            17
+          ],
           "tokens": [
             {
               "id": "t1",
@@ -305,7 +361,13 @@
             }
           ]
         }
-      ]
+      ],
+      "introductionEn": "The prosecutor's office is silent. A dropped order sits on the polished mahogany desk.",
+      "introductionSk": "V kancelárii prokurátora je ticho. Na vyleštenom mahagónovom stole leží zrušené obvinenie.",
+      "fieldNotesEn": "A spaceless threat was decoded from the drop order. The message is clear: stop or else.",
+      "fieldNotesSk": "Z príkazu na zrušenie bola dekódovaná hrozba bez medzier. Správa je jasná: zastavte to, inak...",
+      "cliffhangerEn": "The case is officially closed, but for the Syndicate, it's just the opening move.",
+      "cliffhangerSk": "Prípad je oficiálne uzavretý, ale pre Syndikát je to len úvodný ťah."
     }
   ]
 }
