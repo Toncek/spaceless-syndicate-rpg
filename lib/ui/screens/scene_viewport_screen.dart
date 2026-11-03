@@ -1,8 +1,10 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../services/language_service.dart';
 import '../../utils/app_strings.dart';
 import '../widgets/tools/how_to_play_tutorial_modal.dart';
+import '../widgets/tools/learning_minigame_dialog.dart';
 
 import 'package:google_fonts/google_fonts.dart';
 import '../../data/models/case_models.dart';
@@ -27,22 +29,13 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool _isInterrogationActive = false;
 
-    void _showToolModal(SceneHotspot hotspot, InvestigationViewModel vm) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (dialogCtx) => Dialog(
-        backgroundColor: Colors.transparent,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-        child: SingleChildScrollView(
-          child: _buildToolForHotspot(hotspot, () {
-            vm.markHotspotSolved(hotspot.id);
-            _isInterrogationActive = false;
-          }),
-        ),
-      ),
-    ).then((_) {
-      _isInterrogationActive = false;
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (kIsWeb || const bool.fromEnvironment('dart.vm.product') || !const bool.hasEnvironment('FLUTTER_TEST')) {
+        _playTts(false);
+      }
     });
   }
 
@@ -61,11 +54,10 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
           backgroundColor: SyndicateColors.alertCrimson,
           duration: const Duration(seconds: 4),
           action: SnackBarAction(
-            label: lang == 'sk' ? 'Prepnúť a otvoriť' : 'Switch & Open',
+            label: lang == 'sk' ? 'Prepnúť a prejsť' : 'Switch',
             textColor: Colors.white,
             onPressed: () {
               vm.selectSpecialist(hotspot.requiredSpecialist);
-              _showToolModal(hotspot, vm);
             },
           ),
         ),
@@ -73,20 +65,56 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
       return;
     }
 
-    // Set interrogation state for Spaceless Dialogues
     if (hotspot.type == 'SPACELESS_DIALOGUE') {
       _isInterrogationActive = true;
     }
-
-_showToolModal(hotspot, vm);
   }
 
   Widget _buildToolForHotspot(SceneHotspot hotspot, VoidCallback onSolved) {
     final vm = ref.read(investigationViewModelProvider);
+    final lang = ref.watch(appLanguageProvider);
+    
+    if (vm.activeSpecialist != hotspot.requiredSpecialist) {
+      return Container(
+        padding: const EdgeInsets.all(24),
+        decoration: BoxDecoration(
+          color: SyndicateColors.surface,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: SyndicateColors.alertCrimson),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.lock, color: SyndicateColors.alertCrimson, size: 40),
+            const SizedBox(height: 12),
+            Text(
+              'Requires ${hotspot.requiredSpecialist.displayName}',
+              style: const TextStyle(color: SyndicateColors.alertCrimson, fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              lang == 'sk' ? 'Na prístup k tejto stope vyberte správneho špecialistu.' : 'Select the correct specialist below to access this clue.',
+              style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      );
+    }
+    
+    String textToSpeak = '';
+    if (hotspot.rawContinuousThai.isNotEmpty) {
+      textToSpeak = hotspot.rawContinuousThai;
+    } else if (hotspot.corruptedFontText.isNotEmpty) {
+      textToSpeak = hotspot.corruptedFontText;
+    } else if (hotspot.rawSlangPair.isNotEmpty) {
+      textToSpeak = hotspot.rawSlangPair;
+    }
 
+    Widget toolWidget;
     switch (hotspot.type) {
       case 'FONT_INSPECTOR_PUZZLE':
-        return FontInspectorLoupeWidget(
+        toolWidget = FontInspectorLoupeWidget(
           corruptedFontText: hotspot.corruptedFontText,
           schoolFontReference: hotspot.schoolFontReference,
           lookAlikeGroup: hotspot.lookAlikeGroup,
@@ -96,8 +124,9 @@ _showToolModal(hotspot, vm);
             if (val) onSolved();
           },
         );
+        break;
       case 'KHAM_PHUAN_PUZZLE':
-        return KhamPhuanOscilloscopeWidget(
+        toolWidget = KhamPhuanOscilloscopeWidget(
           rawSlangPair: hotspot.rawSlangPair,
           decodedPair: hotspot.decodedPair,
           explanationEn: hotspot.explanationEn,
@@ -108,9 +137,10 @@ _showToolModal(hotspot, vm);
             if (val) onSolved();
           },
         );
+        break;
       case 'LINE_TERMINAL':
       case 'LINE_CHAT_TERMINAL':
-        return LineChatTerminalWidget(
+        toolWidget = LineChatTerminalWidget(
           contactName: 'K-9 Courier',
           status: 'Online',
           rawContinuousThai: hotspot.rawContinuousThai,
@@ -121,8 +151,9 @@ _showToolModal(hotspot, vm);
             if (val) onSolved();
           },
         );
+        break;
       case 'TONE_CONTOUR_PUZZLE':
-        return ToneContourOscilloscopeWidget(
+        toolWidget = ToneContourOscilloscopeWidget(
           targetSyllable: hotspot.rawSlangPair.isNotEmpty
               ? hotspot.rawSlangPair
               : (hotspot.tokens.isNotEmpty ? hotspot.tokens.first.th : 'ข้าว'),
@@ -131,9 +162,10 @@ _showToolModal(hotspot, vm);
             if (val) onSolved();
           },
         );
+        break;
       case 'SPACELESS_DIALOGUE':
       default:
-        return SyntacticLaserCutterWidget(
+        toolWidget = SyntacticLaserCutterWidget(
           rawContinuousThai: hotspot.rawContinuousThai,
           validCutIndices: hotspot.validCutIndices,
           forbiddenVowelFrameCuts: hotspot.forbiddenVowelFrameCuts,
@@ -159,6 +191,49 @@ _showToolModal(hotspot, vm);
           },
         );
     }
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            TextButton.icon(
+              key: const ValueKey('btn_back_to_scene'),
+              onPressed: () {
+                // Close tool by popping if it's somehow in a dialog context, or otherwise clear focus
+                if (Navigator.of(context).canPop()) {
+                  Navigator.of(context).pop();
+                } else {
+                  FocusScope.of(context).unfocus();
+                }
+              },
+              icon: const Icon(Icons.arrow_back, color: SyndicateColors.neonCyan),
+              label: Text(
+                AppStrings.get('btn_back_to_scene', lang),
+                style: const TextStyle(color: SyndicateColors.neonCyan),
+              ),
+            ),
+            TextButton.icon(
+              key: const ValueKey('btn_listen_slow'),
+              onPressed: () {
+                if (textToSpeak.isNotEmpty) {
+                  vm.ttsService.playForensicSlow(textToSpeak);
+                }
+              },
+              icon: const Icon(Icons.slow_motion_video, color: SyndicateColors.neonAmber),
+              label: Text(
+                AppStrings.get('btn_listen_slow', lang),
+                style: const TextStyle(color: SyndicateColors.neonAmber),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        toolWidget,
+      ],
+    );
   }
 
   void _playTts(bool slow) {
@@ -203,6 +278,10 @@ _showToolModal(hotspot, vm);
         isInterrogationActive: _isInterrogationActive,
       ),
       appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
         title: Text(
           node.title.toUpperCase(),
           style: GoogleFonts.orbitron(fontSize: 14, fontWeight: FontWeight.bold),
@@ -240,80 +319,271 @@ _showToolModal(hotspot, vm);
           ),
         ],
       ),
-      body: Stack(
+      body: Column(
         children: [
-          Positioned(
-            top: 16,
-            left: 16,
-            right: 16,
-            child: Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: SyndicateColors.surface.withValues(alpha: 0.9),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: SyndicateColors.neonCyan),
-              ),
-              child: Text(
-                ref.watch(appLanguageProvider) == 'sk'
-                    ? 'Tip: Vyber špecialistu dole a ťukni na svietiaci bod v scéne'
-                    : 'Tip: Select a specialist at the bottom and tap a glowing hotspot to inspect clues',
-                style: const TextStyle(color: SyndicateColors.textPrimary, fontSize: 12),
-                textAlign: TextAlign.center,
+          Expanded(
+            child: Stack(
+              children: [
+                Positioned(
+                  top: 16,
+                  left: 16,
+                  right: 16,
+                  child: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: SyndicateColors.surface.withValues(alpha: 0.9),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: SyndicateColors.neonCyan),
+                    ),
+                    child: Text(
+                      ref.watch(appLanguageProvider) == 'sk'
+                          ? 'Tip: Vyber špecialistu dole a ťukni na svietiaci bod v scéne'
+                          : 'Tip: Select a specialist at the bottom and tap a glowing hotspot to inspect clues',
+                      style: const TextStyle(color: SyndicateColors.textPrimary, fontSize: 12),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+                // 2D Point-and-Click Viewport Backdrop & Hotspot Layer
+                Positioned.fill(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      return Stack(
+                        children: [
+                          // Scene stylized cyber-noir backdrop
+                          Positioned.fill(
+                            child: Image.asset(
+                              node.backgroundAsset,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                            ),
+                          ),
+                          Container(color: Colors.black.withValues(alpha: 0.35)),
+                          Center(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.location_city,
+                                  size: 80,
+                                  color: SyndicateColors.surfaceBorder.withValues(alpha: 0.4),
+                                ),
+                                const SizedBox(height: 10),
+                                Text(
+                                  node.title,
+                                  style: const TextStyle(
+                                    color: SyndicateColors.textMuted,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          // Interactive Point-and-Click Hotspots
+                          for (final hotspot in node.hotspots)
+                            _buildHotspotMarker(hotspot, constraints.maxWidth, constraints.maxHeight),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+
+                // Bottom HUD: 3-Specialist Switcher HUD
+                Positioned(
+                  left: 12,
+                  right: 12,
+                  bottom: 16,
+                  child: _buildSpecialistSwitcherHUD(vm),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.45),
+            color: SyndicateColors.background,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                _buildChapterStoryCard(node, vm),
+                const SizedBox(height: 12),
+                for (final hotspot in node.hotspots)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 16.0),
+                    child: _buildToolForHotspot(hotspot, () {
+                      vm.markHotspotSolved(hotspot.id);
+                    }),
+                  ),
+                _buildChapterCliffhangerCard(node, vm),
+                ],
               ),
             ),
           ),
-          // 2D Point-and-Click Viewport Backdrop & Hotspot Layer
-          Positioned.fill(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                return Stack(
-                  children: [
-                    // Scene stylized cyber-noir backdrop
-                    Positioned.fill(
-                      child: Image.asset(
-                        node.backgroundAsset,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                      ),
-                    ),
-                    Container(color: Colors.black.withValues(alpha: 0.35)),
-                    Center(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.location_city,
-                            size: 80,
-                            color: SyndicateColors.surfaceBorder.withValues(alpha: 0.4),
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            node.title,
-                            style: const TextStyle(
-                              color: SyndicateColors.textMuted,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+        ],
+      ),
+    );
+  }
 
-                    // Interactive Point-and-Click Hotspots
-                    for (final hotspot in node.hotspots)
-                      _buildHotspotMarker(hotspot, constraints.maxWidth, constraints.maxHeight),
-                  ],
+
+  Widget _buildChapterStoryCard(CaseNode node, InvestigationViewModel vm) {
+    final lang = ref.watch(appLanguageProvider);
+    final hasTokens = node.hotspots.any((h) => h.tokens.isNotEmpty);
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: SyndicateColors.surface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: SyndicateColors.neonCyan.withValues(alpha: 0.6)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.auto_stories, color: SyndicateColors.neonAmber, size: 18),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  node.titleFor(lang),
+                  style: GoogleFonts.orbitron(
+                    color: SyndicateColors.neonAmber,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13,
+                  ),
+                ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.volume_up, color: SyndicateColors.neonCyan, size: 18),
+                tooltip: lang == 'sk' ? 'Prehrať thajskú vetu' : 'Play Chapter Thai Audio',
+                onPressed: () => _playTts(false),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            node.introFor(lang),
+            style: const TextStyle(color: SyndicateColors.textPrimary, fontSize: 13, height: 1.45),
+          ),
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: SyndicateColors.background,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: SyndicateColors.surfaceBorder),
+            ),
+            child: Text(
+              '💡 ${node.tipFor(lang)}',
+              style: const TextStyle(color: SyndicateColors.neonCyan, fontSize: 12, height: 1.35),
+            ),
+          ),
+          if (hasTokens) ...[
+            const SizedBox(height: 10),
+            ElevatedButton.icon(
+              key: const ValueKey('open_learning_minigame_inline_button'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: SyndicateColors.neonCyan,
+                foregroundColor: Colors.black,
+              ),
+              icon: const Icon(Icons.school, size: 18),
+              label: Text(
+                AppStrings.get('btn_practice_learn', lang),
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+              ),
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (_) => LearningMinigameDialog(node: node),
                 );
               },
             ),
-          ),
+          ],
+        ],
+      ),
+    );
+  }
 
-          // Bottom HUD: 3-Specialist Switcher HUD
-          Positioned(
-            left: 12,
-            right: 12,
-            bottom: 16,
-            child: _buildSpecialistSwitcherHUD(vm),
+  Widget _buildChapterCliffhangerCard(CaseNode node, InvestigationViewModel vm) {
+    final lang = ref.watch(appLanguageProvider);
+    final allSolved = node.hotspots.isNotEmpty &&
+        node.hotspots.every((h) => vm.isHotspotSolved(h.id));
+    final nodes = vm.currentCase?.nodes ?? const <CaseNode>[];
+    final currentIdx = nodes.indexWhere((n) => n.sceneId == node.sceneId);
+    final hasPrev = currentIdx > 0;
+    final hasNext = currentIdx >= 0 && currentIdx < nodes.length - 1;
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: SyndicateColors.surface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: allSolved ? SyndicateColors.successEmerald : SyndicateColors.surfaceBorder,
+          width: 1.5,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(
+                allSolved ? Icons.lock_open : Icons.lock_outline,
+                color: allSolved ? SyndicateColors.successEmerald : SyndicateColors.textMuted,
+                size: 18,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  allSolved
+                      ? (lang == 'sk' ? 'EPILÓG KAPITOLY A ROZUZLENIE' : 'CHAPTER EPILOGUE & CLIFFHANGER')
+                      : (lang == 'sk'
+                          ? 'Vyrieš všetky stopy vyššie a odomkni pokračovanie príbehu...'
+                          : 'Solve all chapter clues above to unlock the Chapter Epilogue & Cliffhanger...'),
+                  style: TextStyle(
+                    color: allSolved ? SyndicateColors.successEmerald : SyndicateColors.textSecondary,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 12,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (allSolved) ...[
+            const SizedBox(height: 8),
+            Text(
+              node.outroFor(lang),
+              style: const TextStyle(color: SyndicateColors.textPrimary, fontSize: 13, height: 1.45),
+            ),
+          ],
+          const SizedBox(height: 12),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              if (hasPrev)
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.arrow_back, size: 16),
+                  label: Text(AppStrings.get('btn_prev_chapter', lang)),
+                  onPressed: () => vm.navigateToNode(nodes[currentIdx - 1].sceneId),
+                ),
+              if (hasNext)
+                ElevatedButton.icon(
+                  key: const ValueKey('next_chapter_button'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: allSolved ? SyndicateColors.successEmerald : SyndicateColors.neonCyan,
+                    foregroundColor: Colors.black,
+                  ),
+                  icon: const Icon(Icons.arrow_forward, size: 16),
+                  label: Text(AppStrings.get('btn_next_chapter', lang)),
+                  onPressed: () => vm.navigateToNode(nodes[currentIdx + 1].sceneId),
+                ),
+            ],
           ),
         ],
       ),

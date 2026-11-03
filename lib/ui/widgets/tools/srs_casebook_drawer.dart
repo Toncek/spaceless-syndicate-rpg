@@ -6,6 +6,8 @@ import '../../../services/srs_casebook_service.dart';
 import '../../../services/language_service.dart';
 import '../../../utils/app_strings.dart';
 import 'syllable_xray_compass_widget.dart';
+import 'learning_minigame_dialog.dart';
+import '../../view_models/investigation_view_model.dart';
 
 class SrsCasebookDrawer extends ConsumerStatefulWidget {
   final SrsCasebookService casebookService;
@@ -40,6 +42,19 @@ class _SrsCasebookDrawerState extends ConsumerState<SrsCasebookDrawer> {
           widget.casebookService.recordCasebookPeek(word.wordId, isInterrogationActive: true);
         }
       });
+    }
+  }
+
+  Widget _buildMinigameDialog(BuildContext context, CaseNode node) {
+    return LearningMinigameDialog(node: node);
+  }
+
+  void _navigateToAct(int actOffset) {
+    final vm = ref.read(investigationViewModelProvider);
+    final caseFile = vm.currentCase;
+    if (caseFile != null) {
+      ref.read(investigationViewModelProvider.notifier).loadAct(caseFile.act + actOffset);
+      if (widget.onClose != null) widget.onClose!();
     }
   }
 
@@ -80,6 +95,54 @@ class _SrsCasebookDrawerState extends ConsumerState<SrsCasebookDrawer> {
                     onPressed: widget.onClose ?? () => Navigator.of(context).maybePop(),
                   ),
                 ],
+              ),
+            ),
+
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  TextButton.icon(
+                    onPressed: () => _navigateToAct(-1),
+                    icon: const Icon(Icons.arrow_back, color: SyndicateColors.neonCyan),
+                    label: Text(
+                      AppStrings.get('btn_prev_chapter', lang),
+                      style: const TextStyle(color: SyndicateColors.neonCyan, fontSize: 10),
+                    ),
+                  ),
+                  TextButton.icon(
+                    onPressed: () => _navigateToAct(1),
+                    icon: const Icon(Icons.arrow_forward, color: SyndicateColors.neonCyan),
+                    label: Text(
+                      AppStrings.get('btn_next_chapter', lang),
+                      style: const TextStyle(color: SyndicateColors.neonCyan, fontSize: 10),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: ElevatedButton(
+                key: const ValueKey('open_learning_minigame_button'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: SyndicateColors.neonCyan,
+                  foregroundColor: Colors.black,
+                ),
+                onPressed: () {
+                  final vm = ref.read(investigationViewModelProvider);
+                  if (vm.currentNode != null) {
+                    showDialog(
+                      context: context,
+                      builder: (ctx) => _buildMinigameDialog(ctx, vm.currentNode!),
+                    );
+                  }
+                },
+                child: Text(AppStrings.get('btn_practice_learn', lang)),
               ),
             ),
 

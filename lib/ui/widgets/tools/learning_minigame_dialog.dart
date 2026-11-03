@@ -1,0 +1,282 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import '../../../data/models/case_models.dart';
+import '../../../services/language_service.dart';
+import '../../../utils/app_strings.dart';
+import '../../theme/syndicate_theme.dart';
+import '../../view_models/investigation_view_model.dart';
+
+class LearningMinigameDialog extends ConsumerStatefulWidget {
+  final CaseNode node;
+
+  const LearningMinigameDialog({super.key, required this.node});
+
+  @override
+  ConsumerState<LearningMinigameDialog> createState() => _LearningMinigameDialogState();
+}
+
+class _LearningMinigameDialogState extends ConsumerState<LearningMinigameDialog> {
+  int _stage = 0; // 0: Flashcards, 1: Quiz, 2: Sentence Builder
+  int _wordIndex = 0;
+  String? _selectedQuizAnswer;
+  List<ThaiToken> _shuffledSentenceTokens = [];
+  List<ThaiToken> _builtSentence = [];
+
+  List<ThaiToken> get _tokens {
+    final tokens = <ThaiToken>[];
+    for (final h in widget.node.hotspots) {
+      tokens.addAll(h.tokens);
+    }
+    return tokens;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _initSentenceBuilder();
+  }
+
+  void _initSentenceBuilder() {
+    _shuffledSentenceTokens = List.of(_tokens)..shuffle();
+    _builtSentence = [];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = _tokens;
+    if (tokens.isEmpty) {
+      return const Dialog(child: Padding(padding: EdgeInsets.all(16), child: Text('No words found.')));
+    }
+
+    Widget content;
+    if (_stage == 0) {
+      content = _buildStage1Flashcards(tokens);
+    } else if (_stage == 1) {
+      content = _buildStage2Quiz(tokens);
+    } else {
+      content = _buildStage3Sentence(tokens);
+    }
+
+    return Dialog(
+      backgroundColor: SyndicateColors.background,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: SyndicateColors.neonCyan, width: 2),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              '🎓 PRACTICE & LEARN',
+              style: GoogleFonts.orbitron(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: SyndicateColors.neonCyan,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 20),
+            content,
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStage1Flashcards(List<ThaiToken> tokens) {
+    final lang = ref.watch(appLanguageProvider);
+    final token = tokens[_wordIndex];
+    final vm = ref.read(investigationViewModelProvider);
+
+    return Column(
+      children: [
+        Text(token.th, style: const TextStyle(fontSize: 48, color: SyndicateColors.neonCyan), textAlign: TextAlign.center),
+        Text(token.enph, style: const TextStyle(fontSize: 24, color: SyndicateColors.textSecondary), textAlign: TextAlign.center),
+        Text(token.meaningFor(lang), style: const TextStyle(fontSize: 24, color: SyndicateColors.textPrimary), textAlign: TextAlign.center),
+        const SizedBox(height: 16),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            IconButton(
+              icon: const Icon(Icons.volume_up, color: SyndicateColors.neonCyan),
+              onPressed: () => vm.ttsService.playNormal(token.th),
+            ),
+            IconButton(
+              icon: const Icon(Icons.slow_motion_video, color: SyndicateColors.neonAmber),
+              onPressed: () => vm.ttsService.playForensicSlow(token.th),
+            ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            if (_wordIndex > 0)
+              TextButton.icon(
+                onPressed: () => setState(() => _wordIndex--),
+                icon: const Icon(Icons.arrow_back, color: SyndicateColors.neonCyan),
+                label: Text(AppStrings.get('btn_prev_word', lang), style: const TextStyle(color: SyndicateColors.neonCyan)),
+              )
+            else
+              const SizedBox.shrink(),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(backgroundColor: SyndicateColors.neonCyan, foregroundColor: Colors.black),
+              onPressed: () {
+                if (_wordIndex < tokens.length - 1) {
+                  setState(() => _wordIndex++);
+                } else {
+                  setState(() {
+                    _stage = 1;
+                    _wordIndex = 0;
+                  });
+                }
+              },
+              child: Text(
+                _wordIndex < tokens.length - 1 ? AppStrings.get('btn_next_word', lang) : 'Next Stage',
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildStage2Quiz(List<ThaiToken> tokens) {
+    final lang = ref.watch(appLanguageProvider);
+    final vm = ref.read(investigationViewModelProvider);
+    final currentToken = tokens[_wordIndex];
+
+    // Generate fake choices by picking other random tokens (or just fallback if few)
+    List<String> choices = tokens.map((t) => t.meaningFor(lang)).toList();
+    if (choices.length > 4) {
+      choices = choices.sublist(0, 4);
+    }
+    if (!choices.contains(currentToken.meaningFor(lang))) {
+      choices[0] = currentToken.meaningFor(lang);
+    }
+    choices.shuffle();
+
+    return Column(
+      children: [
+        const Text('Match Meaning', style: TextStyle(color: SyndicateColors.neonCyan, fontSize: 18), textAlign: TextAlign.center),
+        const SizedBox(height: 10),
+        Text(currentToken.th, style: const TextStyle(fontSize: 42, color: Colors.white), textAlign: TextAlign.center),
+        IconButton(
+          icon: const Icon(Icons.volume_up, color: SyndicateColors.neonCyan),
+          onPressed: () => vm.ttsService.playNormal(currentToken.th),
+        ),
+        const SizedBox(height: 16),
+        ...choices.map((choice) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4.0),
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: _selectedQuizAnswer == choice 
+                ? (choice == currentToken.meaningFor(lang) ? SyndicateColors.successEmerald : SyndicateColors.alertCrimson)
+                : SyndicateColors.surface,
+              foregroundColor: Colors.white,
+            ),
+            onPressed: () {
+              setState(() {
+                _selectedQuizAnswer = choice;
+              });
+              if (choice == currentToken.meaningFor(lang)) {
+                Future.delayed(const Duration(milliseconds: 500), () {
+                  if (mounted) {
+                    setState(() {
+                      _selectedQuizAnswer = null;
+                      if (_wordIndex < tokens.length - 1) {
+                        _wordIndex++;
+                      } else {
+                        _stage = 2; // Move to sentence builder
+                      }
+                    });
+                  }
+                });
+              }
+            },
+            child: Text(choice),
+          ),
+        )),
+      ],
+    );
+  }
+
+  Widget _buildStage3Sentence(List<ThaiToken> tokens) {
+    final lang = ref.watch(appLanguageProvider);
+    
+    // Check if sentence is fully built correctly
+    bool isComplete = _builtSentence.length == tokens.length;
+    bool isCorrect = false;
+    if (isComplete) {
+      isCorrect = true;
+      for (int i = 0; i < tokens.length; i++) {
+        if (_builtSentence[i].id != tokens[i].id) {
+          isCorrect = false;
+          break;
+        }
+      }
+    }
+
+    return Column(
+      children: [
+        const Text('Sentence Builder', style: TextStyle(color: SyndicateColors.neonCyan, fontSize: 18), textAlign: TextAlign.center),
+        const SizedBox(height: 16),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: _builtSentence.map((token) => Chip(label: Text(token.th), backgroundColor: SyndicateColors.neonCyan)).toList(),
+        ),
+        if (isComplete && !isCorrect)
+          const Padding(
+            padding: EdgeInsets.only(top: 8.0),
+            child: Text('Incorrect order! Try again.', style: TextStyle(color: SyndicateColors.alertCrimson)),
+          ),
+        const SizedBox(height: 24),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: _shuffledSentenceTokens.map((token) => ActionChip(
+            label: Text(token.th),
+            onPressed: () {
+              setState(() {
+                _builtSentence.add(token);
+                _shuffledSentenceTokens.remove(token);
+              });
+            },
+          )).toList(),
+        ),
+        const SizedBox(height: 20),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(backgroundColor: SyndicateColors.alertCrimson, foregroundColor: Colors.white),
+              onPressed: () {
+                if (_builtSentence.isNotEmpty) {
+                  setState(() {
+                    _shuffledSentenceTokens.add(_builtSentence.last);
+                    _builtSentence.removeLast();
+                  });
+                }
+              },
+              child: Text(AppStrings.get('btn_step_back', lang)),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: isCorrect ? SyndicateColors.successEmerald : SyndicateColors.surfaceBorder, 
+                foregroundColor: Colors.black,
+              ),
+              onPressed: isCorrect ? () => Navigator.of(context).pop() : null,
+              child: const Text('Finish'),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}

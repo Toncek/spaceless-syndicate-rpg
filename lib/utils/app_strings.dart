@@ -111,6 +111,38 @@ class AppStrings {
       'en': 'Back',
       'sk': 'Späť',
     },
+    'btn_next_chapter': {
+      'en': 'Next Chapter →',
+      'sk': 'Ďalšia kapitola →',
+    },
+    'btn_prev_chapter': {
+      'en': '← Previous Chapter',
+      'sk': '← Predchádzajúca kapitola',
+    },
+    'btn_back_to_scene': {
+      'en': '← Back to Scene',
+      'sk': '← Späť do scény',
+    },
+    'btn_listen_slow': {
+      'en': '🔊 Listen (Slow)',
+      'sk': '🔊 Počúvať (Pomaly)',
+    },
+    'btn_practice_learn': {
+      'en': '🎓 PRACTICE & LEARN CHAPTER WORDS (MINIGAME)',
+      'sk': '🎓 TRÉNUJ A UČ SA SLOVÁ KAPITOLY (MINIHRA)',
+    },
+    'btn_next_word': {
+      'en': 'Next Word →',
+      'sk': 'Ďalšie slovo →',
+    },
+    'btn_prev_word': {
+      'en': '← Previous Word',
+      'sk': '← Predchádzajúce slovo',
+    },
+    'btn_step_back': {
+      'en': '← Step Back (Undo Tile)',
+      'sk': '← Krok späť',
+    },
 
     // Tutorial Copy (Multi-slide)
     'tutorial_slide_1_title': {

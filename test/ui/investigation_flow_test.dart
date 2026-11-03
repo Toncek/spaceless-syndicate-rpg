@@ -19,6 +19,12 @@ void main() {
       district: 'NIGHT_FOOD_MARKET',
       obecStage: 1,
       title: 'The Vanishing Rice Ledger',
+      prologueText: [],
+      prologueTextSk: [],
+      introText: '',
+      introTextSk: '',
+      outroText: '',
+      outroTextSk: '',
       nodes: [
         CaseNode(
           sceneId: 'act1_market_stall_01',
@@ -117,22 +123,23 @@ void main() {
 
     expect(find.textContaining('Specialist Mismatch'), findsOneWidget);
 
-    // Tap the SnackBar action to switch specialist and open dialog in one tap
-    await tester.tap(find.text('Switch & Open').first, warnIfMissed: false);
+    // Switch specialist
+    await tester.tap(find.text('Switch').first, warnIfMissed: false);
     await tester.pumpAndSettle();
 
     expect(vm.activeSpecialist, SpecialistType.STREET_FIXER);
+    
+    // Embedded inline minigames are used now. The card is always visible.
     expect(find.text('FONT INSPECTOR LOUPE'), findsOneWidget);
 
-    // Solve the puzzle inside dialog
-    await tester.tap(find.byKey(const ValueKey('corrupted_char_0')));
+    // Solve the puzzle directly in the embedded card
+    await tester.ensureVisible(find.byKey(const ValueKey('corrupted_char_0')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('corrupted_char_0')), warnIfMissed: false);
+    await tester.pumpAndSettle();
     await tester.pumpAndSettle();
 
     expect(vm.isHotspotSolved('neon_sign_forgery'), true);
-
-    // Close dialog
-    await tester.tapAt(const Offset(10, 10));
-    await tester.pumpAndSettle();
 
     // Open SRS Casebook Drawer
     await tester.tap(find.byKey(const ValueKey('open_casebook_button')));

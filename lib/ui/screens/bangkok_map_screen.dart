@@ -10,6 +10,7 @@ import '../widgets/tools/how_to_play_tutorial_modal.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../data/models/case_models.dart';
 import '../theme/syndicate_theme.dart';
+import '../widgets/tools/story_prologue_modal.dart';
 import '../view_models/investigation_view_model.dart';
 import '../widgets/tools/street_interception_modal.dart';
 import 'scene_viewport_screen.dart';
@@ -169,6 +170,44 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
                           'Act 1: Night Food Market • OBEC Linguistic Stage 1 (Monosyllables & Traiyang)',
                           style: TextStyle(color: SyndicateColors.textSecondary, fontSize: 12),
                         ),
+                        if (caseFile != null) ...[
+                          const SizedBox(height: 10),
+                          Text(
+                            caseFile.introFor(ref.watch(appLanguageProvider)),
+                            style: const TextStyle(
+                              color: SyndicateColors.textPrimary,
+                              fontSize: 13,
+                              height: 1.4,
+                              fontStyle: FontStyle.italic,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: OutlinedButton.icon(
+                              key: const ValueKey('open_prologue_button'),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: SyndicateColors.neonCyan,
+                                side: const BorderSide(color: SyndicateColors.neonCyan),
+                              ),
+                              icon: const Icon(Icons.auto_stories, size: 16),
+                              label: Text(
+                                ref.watch(appLanguageProvider) == 'sk'
+                                    ? 'Čítať prológ príbehu'
+                                    : 'Read Story Prologue',
+                              ),
+                              onPressed: () {
+                                showDialog(
+                                  context: context,
+                                  builder: (ctx) => StoryPrologueModal(
+                                    caseFile: caseFile,
+                                    onFinish: () => Navigator.of(ctx).pop(),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -320,7 +359,22 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
     }
     
     return InkWell(
-      onTap: () => ref.read(investigationViewModelProvider.notifier).loadAct(actNumber),
+      onTap: () {
+        ref.read(investigationViewModelProvider.notifier).loadAct(actNumber);
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          final loadedCase = ref.read(investigationViewModelProvider).currentCase;
+          if (loadedCase != null && (loadedCase.prologueText.isNotEmpty || loadedCase.prologueTextSk.isNotEmpty)) {
+            showDialog(
+              context: context,
+              barrierDismissible: false,
+              builder: (ctx) => StoryPrologueModal(
+                caseFile: loadedCase,
+                onFinish: () => Navigator.of(ctx).pop(),
+              ),
+            );
+          }
+        });
+      },
       borderRadius: BorderRadius.circular(10),
       child: Container(
         padding: EdgeInsets.zero,
@@ -424,8 +478,15 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    '${node.hotspots.length} forensic hotspot(s)',
-                    style: const TextStyle(color: SyndicateColors.textMuted, fontSize: 12),
+                    node.introFor(lang),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 12, height: 1.3),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '📖 ${node.hotspots.length} forensic clue minigame(s)',
+                    style: const TextStyle(color: SyndicateColors.neonAmber, fontSize: 11, fontWeight: FontWeight.w600),
                   ),
                 ],
               ),
