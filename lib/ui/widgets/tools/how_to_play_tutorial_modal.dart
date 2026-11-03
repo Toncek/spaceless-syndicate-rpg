@@ -216,9 +216,9 @@ class _HowToPlayTutorialModalState extends ConsumerState<HowToPlayTutorialModal>
       customWidget: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          Flexible(child: ClipOval(child: Image.asset('assets/specialists/street_fixer.webp', height: 48, width: 48, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox.shrink()))),
-          Flexible(child: ClipOval(child: Image.asset('assets/specialists/phonetic_analyst.webp', height: 48, width: 48, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox.shrink()))),
-          Flexible(child: ClipOval(child: Image.asset('assets/specialists/cryptographer.webp', height: 48, width: 48, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox.shrink()))),
+          Flexible(child: ClipOval(child: Image.asset('assets/specialists/street_fixer.webp', height: 48, width: 48, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink()))),
+          Flexible(child: ClipOval(child: Image.asset('assets/specialists/phonetic_analyst.webp', height: 48, width: 48, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink()))),
+          Flexible(child: ClipOval(child: Image.asset('assets/specialists/cryptographer.webp', height: 48, width: 48, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink()))),
         ],
       ),
     );

@@ -109,7 +109,7 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
               'assets/icon/app_icon.png',
               width: 24,
               height: 24,
-              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
             ),
             const SizedBox(width: 8),
             Expanded(
@@ -259,7 +259,7 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
               height: 80,
               width: double.infinity,
               fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
             ),
           ),
           Container(
@@ -339,7 +339,7 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
                 height: 80,
                 width: double.infinity,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
               ),
             ),
             Padding(
@@ -406,7 +406,7 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
                 width: 44,
                 height: 44,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
               ),
             ),
             const SizedBox(width: 12),

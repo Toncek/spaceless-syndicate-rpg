@@ -273,7 +273,7 @@ _showToolModal(hotspot, vm);
                       child: Image.asset(
                         node.backgroundAsset,
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                        errorBuilder: (_, _, _) => const SizedBox.shrink(),
                       ),
                     ),
                     Container(color: Colors.black.withValues(alpha: 0.35)),
@@ -410,7 +410,7 @@ _showToolModal(hotspot, vm);
                     width: 18,
                     height: 18,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
                   ),
                 ),
                 label: Text(
