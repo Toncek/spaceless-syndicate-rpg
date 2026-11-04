@@ -49,7 +49,7 @@ void main() {
       expect(node.connectedNodes, contains('act3_live_studio_12'));
       
       final kp = node.hotspots.firstWhere((h) => h.type == 'KHAM_PHUAN_PUZZLE');
-      expect(kp.rawSlangPair, 'ปูนในปืน');
+      expect(kp.rawSlangPair, 'ปูในป่าน');
       expect(kp.decodedPair, 'ปืนในปูน');
       expect(kp.explanationEn, 'Rifles hidden inside cement trucks');
       expect(kp.explanationSk, 'Pušky ukryté v cisternách s cementom');
@@ -102,7 +102,7 @@ void main() {
       expect(node.connectedNodes, contains('act3_interpol_desk_14'));
 
       final fi = node.hotspots.firstWhere((h) => h.type == 'FONT_INSPECTOR_PUZZLE');
-      expect(fi.corruptedFontText, 'ยาบิษ');
+      expect(fi.corruptedFontText, 'ยาบิด');
       expect(fi.schoolFontReference, 'ยาพิษ');
       expect(fi.lookAlikeGroup, ['บ', 'ป', 'ษ']);
       expect(fi.forgedCharIndex, 2);

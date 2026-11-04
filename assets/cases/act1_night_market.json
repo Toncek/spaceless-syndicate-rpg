@@ -152,7 +152,13 @@
             }
           ]
         }
-      ]
+      ],
+      "introText": "The rain washes over the neon-lit night market, its reflection pooling on the wet asphalt. A golden supercar just shattered the midnight calm, hitting Captain Siwakorn before vanishing into a back alley. The oil slick points directly to the Kraiwat private garage. Uncle Somchai's rice stall might be our only lead, but the police report claims his shop was closed.",
+      "introTextSk": "Dážď zmýva neónmi osvetlené trhovisko, jeho odraz sa vlní na mokrom asfalte. Zlatý superšport práve narušil polnočný pokoj, zrazil kapitána Siwakorna a zmizol v bočnej uličke. Olejová stopa smeruje priamo do súkromnej garáže Kraiwatovcov. Stánok s ryžou strýka Somchaia môže byť našou jedinou stopou, no policajná správa tvrdí, že mal zatvorené.",
+      "outroText": "The neon sign was deliberately forged in the report to silence Uncle Somchai's testimony. With the deception exposed, the oil trail leads us straight to the imposing gates of the Kraiwat family garage.",
+      "outroTextSk": "Neónový nápis v správe sfalšovali úmyselne, aby umlčali svedectvo strýka Somchaia. S odhaleným klamstvom nás olejová stopa vedie priamo k impozantným bránam garáže rodiny Kraiwatovcov.",
+      "linguisticTip": "OBEC Stage 1: Focus on mid-class consonants (ก จ ด ต บ ป อ) and the long vowel -า.",
+      "linguisticTipSk": "OBEC Fáza 1: Sústreďte sa na spoluhlásky strednej triedy (ก จ ด ต บ ป อ) a dlhú samohlásku -า."
     },
     {
       "sceneId": "act1_garage_gate_02",
@@ -218,7 +224,13 @@
             }
           ]
         }
-      ]
+      ],
+      "introText": "Behind the heavy gates of the Kraiwat residence, the local police are hastily wrapping up an arrest. An elderly family chauffeur, Grandpa Dii, is in handcuffs. He's mechanically repeating a confession that feels entirely rehearsed, a perfect scapegoat for the Golden Bull.",
+      "introTextSk": "Za ťažkými bránami rezidencie Kraiwatovcov miestna polícia v zhone uzatvára zatýkanie. Starší rodinný šofér, Dedo Dii, je v putách. Mechanicky opakuje priznanie, ktoré pôsobí úplne nacvičene – dokonalý obetný baránok pre Zlatého Býka.",
+      "outroText": "The slow audio playback reveals the truth: Grandpa Dii only guarded the supercar; he didn't drive it. The real culprit is being shielded by powerful friends at a VIP banquet tonight.",
+      "outroTextSk": "Spomalená zvuková nahrávka odhaľuje pravdu: Dedo Dii superšport iba strážil, nešoféroval ho. Skutočného vinníka dnes večer na VIP bankete chránia vplyvní priatelia.",
+      "linguisticTip": "OBEC Stage 1: Anchor mid-class consonants with long vowels (-า, -ี, -ู, โ-) in live syllables (Kham Pen).",
+      "linguisticTipSk": "OBEC Fáza 1: Ukotvite spoluhlásky strednej triedy s dlhými samohláskami (-า, -ี, -ู, โ-) v živých slabikách (Kham Pen)."
     },
     {
       "sceneId": "act1_vip_banquet_03",
@@ -277,7 +289,13 @@
             }
           ]
         }
-      ]
+      ],
+      "introText": "Inside the VIP hall at the market's edge, the scent of expensive Chinese cuisine barely masks the sharp smell of fresh bleach on the floor. Congressman Banyin \"Kamnan Nok\" recently hosted 24 police officers here. In the corner, Captain Siwakorn's shattered glass lies abandoned.",
+      "introTextSk": "Vo VIP sále na okraji trhoviska vôňa drahého čínskeho jedla sotva prekrýva ostrý pach čerstvého bielidla na podlahe. Poslanec Banyin „Kamnan Nok“ tu nedávno hostil 24 policajtov. V kúte leží opustený rozbitý pohár kapitána Siwakorna.",
+      "outroText": "The banquet was a deadly trap. The officers sealed the witnesses' lips, but in the chaos, the CCTV server was ripped out to bury the evidence.",
+      "outroTextSk": "Banket bol smrtiacou pascou. Policajti zapečatili svedkom ústa, no v chaose vytrhli server z bezpečnostných kamier, aby pochovali dôkazy.",
+      "linguisticTip": "OBEC Stage 1: Contrast live syllables (ending in -น, -ม, -ง) with dead syllables (ending in -ก, -บ, -ด).",
+      "linguisticTipSk": "OBEC Fáza 1: Porovnajte živé slabiky (končiace na -น, -ม, -ง) s mŕtvymi slabikami (končiace na -ก, -บ, -ด)."
     },
     {
       "sceneId": "act1_alley_radio_box",
@@ -347,7 +365,13 @@
             }
           ]
         }
-      ]
+      ],
+      "introText": "The murky, ink-black waters of the khlong reflect distant sirens. A police radio box buzzes nearby, intercepting scrambled communications while we dredge the heavy, waterlogged CCTV server onto the wooden dock.",
+      "introTextSk": "Mútne, atramentovo čierne vody kanála odrážajú vzdialené sirény. Neďaleko bzučí skrinka policajného rádia a zachytáva kódovanú komunikáciu, zatiaľ čo my na drevené mólo ťaháme ťažký, vodou nasiaknutý server z bezpečnostných kamier.",
+      "outroText": "The decoded spoonerism confirms our worst fears: the \"tea money\" has been paid. The corruption runs deep, orchestrating the cover-up from the shadows.",
+      "outroTextSk": "Dekódovaný spoonerizmus potvrdzuje naše najhoršie obavy: „čajové“ bolo zaplatené. Korupcia siaha hlboko a riadi utajovanie priamo z tieňov.",
+      "linguisticTip": "OBEC Stage 1: Decode Kham Phuan slang by swapping vowel mantles while keeping initial consonants.",
+      "linguisticTipSk": "OBEC Fáza 1: Dekódujte slang Kham Phuan výmenou samohláskových plášťov, pričom počiatočné spoluhlásky zostávajú na mieste."
     },
     {
       "sceneId": "act1_canal_dock_05",
@@ -484,7 +508,13 @@
           "explanationEn": "In this headless neon font, the forger swapped บ (b - mid class) with ป (p - mid class, long upward tail).",
           "explanationSk": "V tomto bezhlavom neónovom písme falšovateľ vymenil บ (b - stredná trieda) za ป (p - stredná trieda, dlhý chvost nahor)."
         }
-      ]
+      ],
+      "introText": "Beside the canal, hidden in a waterproof pouch, lies Captain Siwakorn's work phone. It's unlocked, revealing a highly sensitive LINE group chat and a chilling, encrypted reference to the cold case of 2549—the assassination of Congresswoman Kobkul.",
+      "introTextSk": "Pri kanáli leží vo vodotesnom puzdre ukrytý pracovný telefón kapitána Siwakorna. Je odomknutý a odhaľuje prísne tajný čet v sieti LINE a mrazivý, zašifrovaný odkaz na odložený prípad z roku 2549 – vraždu poslankyne Kobkul.",
+      "outroText": "The garage receipt was a cheap, manipulated forgery, proving the supercar was indeed on the road. Armed with these fragments of truth, we head to the neon transit hub.",
+      "outroTextSk": "Účtenka z garáže bol len lacný, zmanipulovaný falzifikát, ktorý dokazuje, že superšport bol skutočne na ceste. Vyzbrojení týmito úlomkami pravdy mierime do neónového dopravného uzla.",
+      "linguisticTip": "OBEC Stage 1: Identify Thai numerals (๒๕๔๙) and distinguish the short-tailed บ from the long-tailed ป in modern fonts.",
+      "linguisticTipSk": "OBEC Fáza 1: Identifikujte thajské číslice (๒๕๔๙) a rozlíšte บ s krátkym chvostom od ป s dlhým chvostom v moderných fontoch."
     }
   ]
 }

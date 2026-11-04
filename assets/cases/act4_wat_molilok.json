@@ -40,39 +40,39 @@
               "id": "t1",
               "th": "นักการเมือง",
               "en": "politician",
-              "enph": "politician",
+              "enph": "nak-kaan-mueang",
               "sk": "politik",
-              "skph": "politik"
+              "skph": "nak-kaan-mueang"
             },
             {
               "id": "t2",
               "th": "บริจาค",
               "en": "donated",
-              "enph": "donated",
+              "enph": "bo-ri-chaak",
               "sk": "daroval",
-              "skph": "daroval"
+              "skph": "bo-ri-chaak"
             },
             {
               "id": "t3",
               "th": "เงิน",
               "en": "money",
-              "enph": "money",
+              "enph": "ngoen",
               "sk": "peniaze",
-              "skph": "peniaze"
+              "skph": "ngoen"
             },
             {
               "id": "t4",
               "th": "ที่วัดโมฬีโลก",
               "en": "at Wat Molilok",
-              "enph": "at Wat Molilok",
+              "enph": "thii Wat Moo-lii-look",
               "sk": "v chráme Wat Molilok",
-              "skph": "v chráme Wat Molilok"
+              "skph": "thii Wat Moo-lii-look"
             }
           ]
         }
       ],
-      "introductionEn": "Incense smoke curls around the stone stele. Ancient names are carved alongside the modern donors of the syndicate.",
-      "introductionSk": "Dym z vonných tyčiniek sa vinie okolo kamennej stély. Starobylé mená sú vyryté popri moderných darcoch syndikátu.",
+      "introductionEn": "The team arrives at Wat Molilok's river gate. The marble stele lists the biggest donors—first is the Kraiwat family and MP Banyin with a donation from May 2549, the exact week MP Kobkul was murdered.",
+      "introductionSk": "Tím prichádza k riečnej bráne chrámu Wat Molilok. Na stéle sú mená najväčších darcov – na prvom mieste rodina Kraiwat a poslanec Banyin s darom z mája 2549, týždňa vraždy poslankyne Kobkul.",
       "fieldNotesEn": "The spaceless Thai string on the stele masks a recent political donation that matches the missing funds.",
       "fieldNotesSk": "Thajský reťazec bez medzier na stéle maskuje nedávny politický dar, ktorý sa zhoduje s chýbajúcimi prostriedkami.",
       "cliffhangerEn": "The money trail leads directly into the abbot's private vault.",
@@ -110,39 +110,39 @@
               "id": "t1",
               "th": "คนบริสุทธิ์",
               "en": "innocent person",
-              "enph": "innocent person",
+              "enph": "khon bo-ri-sut",
               "sk": "nevinný človek",
-              "skph": "nevinný človek"
+              "skph": "khon bo-ri-sut"
             },
             {
               "id": "t2",
               "th": "ส่ง",
               "en": "sent",
-              "enph": "sent",
+              "enph": "song",
               "sk": "poslal",
-              "skph": "poslal"
+              "skph": "song"
             },
             {
               "id": "t3",
               "th": "หลักฐาน",
               "en": "evidence",
-              "enph": "evidence",
+              "enph": "lak-thaan",
               "sk": "dôkaz",
-              "skph": "dôkaz"
+              "skph": "lak-thaan"
             },
             {
               "id": "t4",
               "th": "ทางโทรศัพท์",
               "en": "by telephone",
-              "enph": "by telephone",
+              "enph": "thaang thoo-ra-sap",
               "sk": "cez telefón",
-              "skph": "cez telefón"
+              "skph": "thaang thoo-ra-sap"
             }
           ]
         }
       ],
-      "introductionEn": "A dimly lit vault beneath the temple. Stacks of ledgers hold secrets that have been silent for years.",
-      "introductionSk": "Sporo osvetlený trezor pod chrámom. Hromady účtovných kníh skrývajú tajomstvá, ktoré boli roky zamlčané.",
+      "introductionEn": "In the temple library, the team finds the abbot's secret vault, where MP Banyin stored original share transfer contracts of the murdered billionaire and black accounting from state tenders.",
+      "introductionSk": "V chrámovej knižnici objaví tím tajný trezor opáta, v ktorom si poslanec Banyin uložil originály zmlúv o prevode akcií zavraždeného miliardára a čierne účtovníctvo zo štátnych tendrov.",
       "fieldNotesEn": "A hidden message within the ledger uses silent Karant markers to obscure the sender of critical evidence.",
       "fieldNotesSk": "Skrytá správa v účtovnej knihe používa tiché značky Karant na zatajenie odosielateľa kľúčového dôkazu.",
       "cliffhangerEn": "The evidence is secured, but a muffled cry echoes from the bell tower.",
@@ -193,39 +193,39 @@
               "id": "t1",
               "th": "สส.บรรยิน",
               "en": "MP Banyin",
-              "enph": "MP Banyin",
+              "enph": "So-So Ban-yin",
               "sk": "poslanec Banyin",
-              "skph": "poslanec Banyin"
+              "skph": "So-So Ban-yin"
             },
             {
               "id": "t2",
               "th": "สั่งฆ่า",
               "en": "ordered to kill",
-              "enph": "ordered to kill",
+              "enph": "sang khaa",
               "sk": "nariadil zabiť",
-              "skph": "nariadil zabiť"
+              "skph": "sang khaa"
             },
             {
               "id": "t3",
               "th": "สส.กอบกุล",
               "en": "MP Kobkul",
-              "enph": "MP Kobkul",
+              "enph": "So-So Kop-kun",
               "sk": "poslankyňu Kobkul",
-              "skph": "poslankyňu Kobkul"
+              "skph": "So-So Kop-kun"
             },
             {
               "id": "t4",
               "th": "เมื่อปี๒๕๔๙",
               "en": "in year 2549",
-              "enph": "in year 2549",
+              "enph": "muea pii 2549",
               "sk": "v roku 2549",
-              "skph": "v roku 2549"
+              "skph": "muea pii 2549"
             }
           ]
         }
       ],
-      "introductionEn": "The great bronze bell hangs heavy. Beneath it, a hostage cowers in the shadows.",
-      "introductionSk": "Veľký bronzový zvon ťažko visí. Pod ním sa v tieni krčí rukojemník.",
+      "introductionEn": "Beneath the temple bell tower, the team finds Judge Panida's bound brother. The player has a chance to save the hostage by deciphering the guards' radio commands in time.",
+      "introductionSk": "Pod chrámovou zvonicou nachádza tím zviazaného brata sudkyne Panidy. Hráč má šancu rukojemníka zachrániť, ak včas dešifruje rádiové príkazy strážcov.",
       "fieldNotesEn": "Guards are using Kham Phuan to communicate holding orders. The hostage's dialogue confirms an assassination order from 2549.",
       "fieldNotesSk": "Strážcovia používajú Kham Phuan na komunikáciu príkazov na zadržanie. Dialóg rukojemníka potvrdzuje príkaz na atentát z roku 2549.",
       "cliffhangerEn": "The hostage is free, but the mastermind is escaping by the river.",
@@ -256,7 +256,9 @@
             "ป",
             "ษ"
           ],
-          "forgedCharIndex": 0
+          "forgedCharIndex": 0,
+          "explanationEn": "Forged diplomatic passport for escape",
+          "explanationSk": "Sfalšovaný diplomatický pas na útek"
         },
         {
           "id": "pier_phuan",
@@ -267,7 +269,9 @@
             "y": 0.5
           },
           "rawSlangPair": "นาช้ำ",
-          "decodedPair": "น้ำชา"
+          "decodedPair": "น้ำชา",
+          "explanationEn": "Tea money / Bribe code",
+          "explanationSk": "Kód pre úplatok (čajové peniaze)"
         },
         {
           "id": "pier_dialogue",
@@ -292,39 +296,39 @@
               "id": "t1",
               "th": "เจ้าหน้าที่รัฐ",
               "en": "state official",
-              "enph": "state official",
+              "enph": "chao-naa-thii rat",
               "sk": "štátny úradník",
-              "skph": "štátny úradník"
+              "skph": "chao-naa-thii rat"
             },
             {
               "id": "t2",
               "th": "ปฏิบัติหน้าที่",
               "en": "performed duty",
-              "enph": "performed duty",
+              "enph": "pa-ti-bat naa-thii",
               "sk": "vykonával funkciu",
-              "skph": "vykonával funkciu"
+              "skph": "pa-ti-bat naa-thii"
             },
             {
               "id": "t3",
               "th": "โดยมิชอบ",
               "en": "unlawfully",
-              "enph": "unlawfully",
+              "enph": "dooi mi-choop",
               "sk": "nezákonne",
-              "skph": "nezákonne"
+              "skph": "dooi mi-choop"
             },
             {
               "id": "t4",
               "th": "ตามมาตรา๑๕๗",
               "en": "under Article 157",
-              "enph": "under Article 157",
+              "enph": "taam maat-traa 157",
               "sk": "podľa § 157",
-              "skph": "podľa § 157"
+              "skph": "taam maat-traa 157"
             }
           ]
         }
       ],
-      "introductionEn": "The wooden pier groans under the rushing current. A standoff at the water's edge.",
-      "introductionSk": "Drevené mólo vŕzga pod náporom prúdu. Konfrontácia na brehu vody.",
+      "introductionEn": "A direct confrontation occurs on Wat Molilok's river pier with MP Banyin, Vorakarn Kraiwat, and the corrupt prosecutor waiting for a private seaplane to Singapore.",
+      "introductionSk": "Na riečnom móle chrámu Wat Molilok dochádza k priamej konfrontácii s poslancom Banyinom, Vorakarnom a skorumpovaným prokurátorom, ktorí čakajú na hydroplán do Singapuru.",
       "fieldNotesEn": "The forged signage at the pier uses a look-alike character. The intercepted Kham Phuan reveals the target is a state official violating Article 157.",
       "fieldNotesSk": "Sfalšované značenie na móle používa podobný znak. Zachytený Kham Phuan odhaľuje, že cieľom je štátny úradník porušujúci § 157.",
       "cliffhangerEn": "The arrest is made, but justice will only be served in the courtroom.",
@@ -363,39 +367,39 @@
               "id": "t1",
               "th": "ความจริง",
               "en": "the truth",
-              "enph": "the truth",
+              "enph": "khwaam-ching",
               "sk": "pravda",
-              "skph": "pravda"
+              "skph": "khwaam-ching"
             },
             {
               "id": "t2",
               "th": "เปิดเผย",
               "en": "is revealed",
-              "enph": "is revealed",
+              "enph": "poet-phoei",
               "sk": "je odhalená",
-              "skph": "je odhalená"
+              "skph": "poet-phoei"
             },
             {
               "id": "t3",
               "th": "คนร้าย",
               "en": "the criminals",
-              "enph": "the criminals",
+              "enph": "khon-raai",
               "sk": "zločinci",
-              "skph": "zločinci"
+              "skph": "khon-raai"
             },
             {
               "id": "t4",
               "th": "รับโทษประหารชีวิต",
               "en": "receive the death sentence",
-              "enph": "receive the death sentence",
+              "enph": "rap thoot pra-haan-chii-wit",
               "sk": "prijímajú trest smrti",
-              "skph": "prijímajú trest smrti"
+              "skph": "rap thoot pra-haan-chii-wit"
             }
           ]
         }
       ],
-      "introductionEn": "The sterile, imposing halls of the Criminal Court. The final verdict is ready to be delivered.",
-      "introductionSk": "Sterilné, impozantné sály Trestného súdu. Záverečný rozsudok je pripravený na vynesenie.",
+      "introductionEn": "The final chapter in the main courtroom of the Bangkok Criminal Court. MP Banyin sits with an ironic smile, while Vorakarn is brought in handcuffs. The final verdict summarizes all 20 chapters.",
+      "introductionSk": "Záverečná kapitola v pojednávacej sieni Trestného súdu v Bangkoku. Poslanec Banyin sedí s ironickým úsmevom, zatiaľ čo Vorakarna privedú v putách. Záverečný rozsudok zhrňuje celých 20 kapitol.",
       "fieldNotesEn": "The final spaceless decryption reveals the ultimate truth: the criminals receive the death sentence.",
       "fieldNotesSk": "Záverečné dešifrovanie bez medzier odhaľuje konečnú pravdu: zločinci dostanú trest smrti.",
       "cliffhangerEn": "The gavel falls. The Spaceless Syndicate is broken, but in Bangkok, shadows always return.",

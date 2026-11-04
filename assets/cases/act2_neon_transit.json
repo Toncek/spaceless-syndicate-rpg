@@ -174,7 +174,13 @@
             }
           ]
         }
-      ]
+      ],
+      "introText": "Inside the highway toll camera control room near BTS Thonglor, the glow of monitors reveals a glaring discrepancy. The original radar clearly logged the supercar at 177 km/h. Yet the official report handed to the prosecutor miraculously reads 79 km/h, dodging a critical threshold.",
+      "introTextSk": "V riadiacom stredisku diaľničných kamier pri stanici BTS Thonglor žiara monitorov odhaľuje do očí bijúci nezrovnalosť. Pôvodný radar jasne zaznamenal superšport pri rýchlosti 177 km/h. No v oficiálnej správe odovzdanej prokurátorovi zázračne svieti 79 km/h, čím sa vyhýba kritickej hranici.",
+      "outroText": "The forensic commander and university expert deliberately altered the speed data. The digital forgery is undeniable, changing a fatal crash into a mere accident.",
+      "outroTextSk": "Forenzný veliteľ a univerzitný expert úmyselne zmenili údaje o rýchlosti. Digitálny falzifikát je nepopierateľný, mení smrteľnú zrážku na obyčajnú nehodu.",
+      "linguisticTip": "OBEC Stage 2: Distinguish the inward loop of ด (mid class) from the outward loop of ค (low class).",
+      "linguisticTipSk": "OBEC Fáza 2: Rozlíšte vnútornú slučku písmena ด (stredná trieda) od vonkajšej slučky písmena ค (nízka trieda)."
     },
     {
       "sceneId": "act2_bus_depot_07",
@@ -305,7 +311,13 @@
             }
           ]
         }
-      ]
+      ],
+      "introText": "A new \"eyewitness\" named Jaruchart has suddenly appeared at the precinct, swearing he saw the supercar going only 60 km/h and that Captain Siwakorn jumped in front of it. But his transit ticket tells a different story about his whereabouts that night.",
+      "introTextSk": "Na policajnej stanici sa náhle objavil nový „očitý svedok“ menom Jaruchart. Prisahá, že videl superšport ísť iba 60 km/h a že kapitán Siwakorn mu sám skočil do cesty. Jeho cestovný lístok však hovorí iný príbeh o tom, kde bol v tú noc.",
+      "outroText": "Jaruchart was nowhere near the crash; he was at the Chiang Mai bus depot. He's a bought-and-paid-for liar planted to destroy the case.",
+      "outroTextSk": "Jaruchart nebol ani zďaleka pri nehode; bol v autobusovom depe do Chiang Mai. Je to podplatený klamár nasadený, aby zničil celý prípad.",
+      "linguisticTip": "OBEC Stage 2: Tell apart the visual triad ข (high class), ช (low class, top tail), and ซ (low class, broken head).",
+      "linguisticTipSk": "OBEC Fáza 2: Rozlišujte vizuálnu trojicu ข (vysoká trieda), ช (nízka trieda, horný chvost) a ซ (nízka trieda, zlomená hlava)."
     },
     {
       "sceneId": "act2_bts_cafe_08",
@@ -458,7 +470,13 @@
             }
           ]
         }
-      ]
+      ],
+      "introText": "Before fleeing to Chiang Mai, Jaruchart met with Congressman Banyin's fixer at a hazy, neon-lit cafe tucked beneath the BTS station. The payoff was swift, disguised within a doctored LINE bank transfer slip.",
+      "introTextSk": "Pred útekom do Chiang Mai sa Jaruchart stretol so sprostredkovateľom poslanca Banyina v zadymenej, neónmi osvetlenej kaviarni pod stanicou BTS. Výplata prebehla rýchlo a bola maskovaná sfalšovaným bankovým ústrižkom v sieti LINE.",
+      "outroText": "The fake bank slip was meticulously altered to hide the money trail from the Anti-Corruption Commission. But the subtle spelling error gave them away.",
+      "outroTextSk": "Falošný bankový ústrižok bol precízne upravený, aby skryl finančnú stopu pred protikorupčnou komisiou. Drobná pravopisná chyba ich však prezradila.",
+      "linguisticTip": "OBEC Stage 2: Differentiate the high class pairs (ผ, ฝ - inward loop) from low class pairs (พ, ฟ - outward loop).",
+      "linguisticTipSk": "OBEC Fáza 2: Rozlišujte páry vysokej triedy (ผ, ฝ - vnútorná slučka) od párov nízkej triedy (พ, ฟ - vonkajšia slučka)."
     },
     {
       "sceneId": "act2_highway_ambush_09",
@@ -609,7 +627,13 @@
             }
           ]
         }
-      ]
+      ],
+      "introText": "The syndicate knows Jaruchart is a liability. Intercepted chatter points to a dark highway in Chiang Mai, where a staged motorcycle crash is about to permanently silence our only lead before the independent commission can reach him.",
+      "introTextSk": "Syndikát vie, že Jaruchart je pre nich hrozbou. Zachytená komunikácia ukazuje na tmavú diaľnicu v Chiang Mai, kde sa zinscenovaná havária motocykla chystá natrvalo umlčať našu jedinú stopu skôr, než sa k nemu dostane nezávislá komisia.",
+      "outroText": "We intercepted their radio command and aborted the ambush just in time. The assassins weren't just after his life; they were targeting his phone's SIM card.",
+      "outroTextSk": "Zachytili sme ich rádiový príkaz a prekazili sme pascu práve včas. Vrahom nešlo len o jeho život; cielili na SIM kartu v jeho telefóne.",
+      "linguisticTip": "OBEC Stage 2: Recognize minimal pairs contrasting high class (rising tone) and low class (mid tone), like ขา vs. คา.",
+      "linguisticTipSk": "OBEC Fáza 2: Rozpoznajte minimálne páry, ktoré dávajú do kontrastu vysokú triedu (stúpavý tón) a nízku triedu (stredný tón), ako napríklad ขา a คา."
     },
     {
       "sceneId": "act2_vibhavadi_footbridge_10",
@@ -771,7 +795,13 @@
             }
           ]
         }
-      ]
+      ],
+      "introText": "At the bleak end of the transit hub, a deserted footbridge spans the roaring eight-lane Vibhavadi highway. This is the exact spot where taxi driver Uncle Nuam's body was found in 2549 after his taxi hit a tank—a cold case Captain Siwakorn was secretly resurrecting.",
+      "introTextSk": "Na pochmúrnom konci dopravného uzla sa klenie opustený nadchod pre peších nad hlučnou osemprúdovou diaľnicou Vibhavadi. Toto je presne to miesto, kde v roku 2549 našli telo taxikára strýka Nuama po tom, čo jeho taxík narazil do tanku – odložený prípad, ktorý kapitán Siwakorn tajne oživoval.",
+      "outroText": "Uncle Nuam's \"suicide note\" was forged by Banyin's construction firm. The dark truth behind the 2549 assassination of Congresswoman Kobkul is finally emerging from the shadows.",
+      "outroTextSk": "List na rozlúčku strýka Nuama sfalšovala Banyinova stavebná firma. Temná pravda o vražde poslankyne Kobkul z roku 2549 sa konečne vynára z tieňov.",
+      "linguisticTip": "OBEC Stage 2: Synthesize all three Traiyang classes and check for font misprints among lookalikes like ด, ต, and ค.",
+      "linguisticTipSk": "OBEC Fáza 2: Syntetizujte všetky tri triedy Traiyang a skontrolujte chyby tlače medzi podobnými znakmi, ako sú ด, ต a ค."
     }
   ]
 }
