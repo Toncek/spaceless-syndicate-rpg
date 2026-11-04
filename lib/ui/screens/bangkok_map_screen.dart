@@ -158,7 +158,9 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'OPERATION: ${caseFile?.title.toUpperCase() ?? "THE VANISHING LEDGER"}',
+                          ref.watch(appLanguageProvider) == 'sk'
+                              ? 'OPERÁCIA: ${caseFile?.titleSk.toUpperCase() ?? "ZMIZNUTÁ ÚČTOVNÁ KNIHA RÝŽE"}'
+                              : 'OPERATION: ${caseFile?.title.toUpperCase() ?? "THE VANISHING LEDGER"}',
                           style: GoogleFonts.orbitron(
                             color: SyndicateColors.neonAmber,
                             fontWeight: FontWeight.bold,
@@ -166,9 +168,11 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
                           ),
                         ),
                         const SizedBox(height: 4),
-                        const Text(
-                          'Act 1: Night Food Market • OBEC Linguistic Stage 1 (Monosyllables & Traiyang)',
-                          style: TextStyle(color: SyndicateColors.textSecondary, fontSize: 12),
+                        Text(
+                          ref.watch(appLanguageProvider) == 'sk' 
+                              ? '1. Dejstvo: Nočný trh s jedlom • OBEC Lingvistická Fáza 1 (Jednoslabičné slová & Traiyang)'
+                              : 'Act 1: Night Food Market • OBEC Linguistic Stage 1 (Monosyllables & Traiyang)',
+                          style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 12),
                         ),
                         if (caseFile != null) ...[
                           const SizedBox(height: 10),
@@ -322,9 +326,12 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                const Chip(
-                  label: Text('ACTIVE SECTOR', style: TextStyle(color: SyndicateColors.neonCyan, fontSize: 10, fontWeight: FontWeight.bold)),
-                  backgroundColor: Color(0xFF0C2A38),
+                Chip(
+                  label: Text(
+                    ref.watch(appLanguageProvider) == 'sk' ? 'AKTÍVNY SEKTOR' : 'ACTIVE SECTOR', 
+                    style: const TextStyle(color: SyndicateColors.neonCyan, fontSize: 10, fontWeight: FontWeight.bold),
+                  ),
+                  backgroundColor: const Color(0xFF0C2A38),
                   visualDensity: VisualDensity.compact,
                 ),
               ],
@@ -407,7 +414,7 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                   Text(
-                    'ACT $actNumber: ${displayName.toUpperCase()}',
+                    ref.watch(appLanguageProvider) == 'sk' ? 'DEJSTVO $actNumber: ${displayName.toUpperCase()}' : 'ACT $actNumber: ${displayName.toUpperCase()}',
                     style: GoogleFonts.orbitron(color: SyndicateColors.textPrimary, fontWeight: FontWeight.bold, fontSize: 12),
                   ),
                   const SizedBox(height: 2),
@@ -416,9 +423,9 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
                     style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 11),
                   ),
                   const SizedBox(height: 4),
-                        const Text(
-                          'Tap to deploy to this sector',
-                          style: TextStyle(color: SyndicateColors.neonCyan, fontSize: 10, fontStyle: FontStyle.italic),
+                        Text(
+                          ref.watch(appLanguageProvider) == 'sk' ? 'Klepnutím nasadiť do tohto sektora' : 'Tap to deploy to this sector',
+                          style: const TextStyle(color: SyndicateColors.neonCyan, fontSize: 10, fontStyle: FontStyle.italic),
                         ),
                       ],
                     ),
@@ -520,7 +527,7 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'ACT $actNumber: $name',
+                  ref.watch(appLanguageProvider) == 'sk' ? 'DEJSTVO $actNumber: $name' : 'ACT $actNumber: $name',
                   style: GoogleFonts.orbitron(color: SyndicateColors.textMuted, fontWeight: FontWeight.bold, fontSize: 12),
                 ),
                 const SizedBox(height: 2),

@@ -74,60 +74,66 @@ class _FontInspectorLoupeWidgetState extends ConsumerState<FontInspectorLoupeWid
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            AppStrings.get('tool_font_inspector', lang),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                  color: SyndicateColors.neonAmber,
-                                  letterSpacing: 1.2,
-                                ),
-                          ),
-                        ),
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.help_outline, color: SyndicateColors.neonCyan),
-                        tooltip: AppStrings.get('font_inspector_instruction', lang),
-                        onPressed: () {},
-                      ),
-                    ],
-                  ),
-                ),
-                Wrap(
-                  spacing: 4,
+                Row(
                   children: [
-                    IconButton(
-                      key: const ValueKey('tts_play_button'),
-                      icon: const Icon(Icons.volume_up, color: SyndicateColors.neonCyan, size: 20),
-                      tooltip: 'Play Thai Audio',
-                      onPressed: () {
-                        ref.read(ttsServiceProvider).playNormal(widget.schoolFontReference);
-                      },
+                    Expanded(
+                      child: Text(
+                        AppStrings.get('tool_font_inspector', lang),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              color: SyndicateColors.neonAmber,
+                              letterSpacing: 1.2,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
+                            ),
+                      ),
                     ),
-                    IconButton(
-                      key: const ValueKey('undo_inspect_button'),
-                      icon: const Icon(Icons.undo, color: SyndicateColors.neonAmber, size: 20),
-                      tooltip: 'Undo last inspection',
-                      onPressed: _inspectedIndex == null ? null : _undoInspection,
-                    ),
+                    const SizedBox(width: 8),
                     if (_isForgeryRevealed)
-                      const Chip(
-                        avatar: Icon(Icons.verified, color: SyndicateColors.successEmerald, size: 18),
-                        label: Text('EXPOSED', style: TextStyle(color: SyndicateColors.successEmerald, fontWeight: FontWeight.bold, fontSize: 10)),
-                        backgroundColor: Color(0xFF064E3B),
+                      Chip(
+                        avatar: const Icon(Icons.verified, color: SyndicateColors.successEmerald, size: 18),
+                        label: Text(
+                          lang == 'sk' ? 'ODHALENÉ' : 'EXPOSED',
+                          style: const TextStyle(color: SyndicateColors.successEmerald, fontWeight: FontWeight.bold, fontSize: 10),
+                        ),
+                        backgroundColor: const Color(0xFF064E3B),
                         visualDensity: VisualDensity.compact,
                         padding: EdgeInsets.zero,
                       ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.help_outline, color: SyndicateColors.neonCyan),
+                      tooltip: AppStrings.get('font_inspector_instruction', lang),
+                      onPressed: () {},
+                    ),
+                    Wrap(
+                      spacing: 4,
+                      children: [
+                        IconButton(
+                          key: const ValueKey('tts_play_button'),
+                          icon: const Icon(Icons.volume_up, color: SyndicateColors.neonCyan, size: 20),
+                          tooltip: 'Play Thai Audio',
+                          onPressed: () {
+                            ref.read(ttsServiceProvider).playNormal(widget.schoolFontReference);
+                          },
+                        ),
+                        IconButton(
+                          key: const ValueKey('undo_inspect_button'),
+                          icon: const Icon(Icons.undo, color: SyndicateColors.neonAmber, size: 20),
+                          tooltip: 'Undo last inspection',
+                          onPressed: _inspectedIndex == null ? null : _undoInspection,
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ],

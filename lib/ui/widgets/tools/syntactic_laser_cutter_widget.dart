@@ -44,8 +44,10 @@ class _SyntacticLaserCutterWidgetState extends ConsumerState<SyntacticLaserCutte
         _placedCuts.remove(index);
       } else {
         if (widget.forbiddenVowelFrameCuts.contains(index)) {
-          _ruptureAlert =
-              'VOWEL FRAME RUPTURED!\nPrefix vowels (เ-, แ-, โ-, ใ-, ไ-) are written to the left of the consonant core, but pronounced after it. Never slice a leading vowel away from its anchor!';
+          final lang = ref.read(appLanguageProvider);
+          _ruptureAlert = lang == 'sk'
+              ? 'RÁMEC SAMOHLÁSKY PORUŠENÝ!\nPredsunuté samohlásky (เ-, แ-, โ-, ใ-, ไ-) sa píšu naľavo od jadra spoluhlásky, ale vyslovujú sa po ňom. Nikdy neodrežte prednú samohlásku od jej kotvy!'
+              : 'VOWEL FRAME RUPTURED!\nPrefix vowels (เ-, แ-, โ-, ใ-, ไ-) are written to the left of the consonant core, but pronounced after it. Never slice a leading vowel away from its anchor!';
           return;
         }
         _placedCuts.add(index);
@@ -151,125 +153,145 @@ class _SyntacticLaserCutterWidgetState extends ConsumerState<SyntacticLaserCutte
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        AppStrings.get('tool_syntactic_laser_cutter', lang),
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                              color: SyndicateColors.neonCyan,
-                              letterSpacing: 1.2,
-                            ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      AppStrings.get('tool_syntactic_laser_cutter', lang),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            color: SyndicateColors.neonCyan,
+                            letterSpacing: 1.2,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 18,
+                          ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  if (_puzzleSolved)
+                    Chip(
+                      avatar: const Icon(Icons.check_circle, color: SyndicateColors.successEmerald, size: 18),
+                      label: Text(
+                        lang == 'sk' ? 'OVERENÉ' : 'VERIFIED',
+                        style: const TextStyle(color: SyndicateColors.successEmerald, fontWeight: FontWeight.bold, fontSize: 10),
                       ),
+                      backgroundColor: const Color(0xFF064E3B),
+                      visualDensity: VisualDensity.compact,
+                      padding: EdgeInsets.zero,
                     ),
-                    IconButton(
-                      icon: const Icon(Icons.help_outline, color: SyndicateColors.neonAmber),
-                      tooltip: 'Tap between characters to place laser cuts. Isolate words without rupturing bound vowel frames.',
-                      onPressed: () {},
-                    ),
-                  ],
-                ),
+                ],
               ),
-              Wrap(
-                spacing: 4,
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   IconButton(
-                    key: const ValueKey('tts_play_button'),
-                    icon: const Icon(Icons.volume_up, color: SyndicateColors.neonCyan, size: 20),
-                    tooltip: 'Play Thai Audio',
-                    onPressed: () {
-                      ref.read(ttsServiceProvider).playNormal(widget.rawContinuousThai);
-                    },
+                    icon: const Icon(Icons.help_outline, color: SyndicateColors.neonAmber),
+                    tooltip: lang == 'sk'
+                        ? 'Ťuknutím medzi znaky umiestnite laserové rezy. Izolujte slová bez porušenia rámcov samohlások.'
+                        : 'Tap between characters to place laser cuts. Isolate words without rupturing bound vowel frames.',
+                    onPressed: () {},
                   ),
-                  IconButton(
-                    key: const ValueKey('undo_cut_button'),
-                    icon: const Icon(Icons.undo, color: SyndicateColors.neonAmber, size: 20),
-                    tooltip: 'Undo last laser cut',
-                    onPressed: _placedCuts.isEmpty ? null : _undoLastCut,
+                  Wrap(
+                    spacing: 4,
+                    children: [
+                      IconButton(
+                        key: const ValueKey('tts_play_button'),
+                        icon: const Icon(Icons.volume_up, color: SyndicateColors.neonCyan, size: 20),
+                        tooltip: 'Play Thai Audio',
+                        onPressed: () {
+                          ref.read(ttsServiceProvider).playNormal(widget.rawContinuousThai);
+                        },
+                      ),
+                      IconButton(
+                        key: const ValueKey('undo_cut_button'),
+                        icon: const Icon(Icons.undo, color: SyndicateColors.neonAmber, size: 20),
+                        tooltip: 'Undo last laser cut',
+                        onPressed: _placedCuts.isEmpty ? null : _undoLastCut,
+                      ),
+                      if (widget.onConsultCasebook != null)
+                        IconButton(
+                          key: const ValueKey('consult_casebook_cutter_button'),
+                          icon: const Icon(Icons.menu_book, color: SyndicateColors.neonAmber, size: 20),
+                          tooltip: 'Consult SRS Casebook (Interrogation Peek Alert!)',
+                          onPressed: widget.onConsultCasebook,
+                        ),
+                    ],
                   ),
-                  if (widget.onConsultCasebook != null)
-                    IconButton(
-                      key: const ValueKey('consult_casebook_cutter_button'),
-                      icon: const Icon(Icons.menu_book, color: SyndicateColors.neonAmber, size: 20),
-                      tooltip: 'Consult SRS Casebook (Interrogation Peek Alert!)',
-                      onPressed: widget.onConsultCasebook,
-                    ),
-                  if (_puzzleSolved)
-                    const Chip(
-                      avatar: Icon(Icons.check_circle, color: SyndicateColors.successEmerald, size: 18),
-                      label: Text('VERIFIED', style: TextStyle(color: SyndicateColors.successEmerald, fontWeight: FontWeight.bold)),
-                      backgroundColor: Color(0xFF064E3B),
-                    ),
                 ],
               ),
             ],
           ),
           const SizedBox(height: 12),
-          const Text(
-            'Tap between characters to place laser cuts. Isolate words without rupturing bound vowel frames.',
-            style: TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
+          Text(
+            lang == 'sk' 
+                ? 'Ťuknutím medzi znaky umiestnite laserové rezy. Izolujte slová bez porušenia rámcov samohlások.'
+                : 'Tap between characters to place laser cuts. Isolate words without rupturing bound vowel frames.',
+            style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
           ),
           const SizedBox(height: 16),
 
           // Laser cutting interactive strip
           Container(
-            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
+            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 8),
             decoration: BoxDecoration(
               color: SyndicateColors.background,
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: SyndicateColors.surfaceBorder),
             ),
-            child: Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 4,
-              runSpacing: 8,
-              children: [
-                for (int i = 0; i < rawStr.length; i++) ...[
-                  if (!isCombiningList[i])
-                    Text(
-                      chars.removeAt(0),
-                      style: SyndicateTheme.thaiStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.bold,
-                        color: SyndicateColors.textPrimary,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (int i = 0; i < rawStr.length; i++) ...[
+                    if (!isCombiningList[i])
+                      Text(
+                        chars.removeAt(0),
+                        style: SyndicateTheme.thaiStyle(
+                          fontSize: 26,
+                          fontWeight: FontWeight.bold,
+                          color: SyndicateColors.textPrimary,
+                        ),
                       ),
-                    ),
-                  if (i < rawStr.length - 1)
-                    GestureDetector(
-                      key: ValueKey('cut_slot_${i + 1}'),
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => _onSlotTapped(i + 1),
-                      child: isCombiningList[i + 1]
-                          ? Container(width: 5, height: 48, color: Colors.transparent)
-                          : Container(
-                              width: 22,
-                              height: 48,
-                              alignment: Alignment.center,
-                              child: _placedCuts.contains(i + 1)
-                                  ? Container(
-                                      width: 4,
-                                      height: 40,
-                                      decoration: BoxDecoration(
-                                        color: SyndicateColors.neonCyan,
-                                        borderRadius: BorderRadius.circular(2),
-                                        boxShadow: const [
-                                          BoxShadow(color: SyndicateColors.neonCyan, blurRadius: 8),
-                                        ],
+                    if (i < rawStr.length - 1)
+                      GestureDetector(
+                        key: ValueKey('cut_slot_${i + 1}'),
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => _onSlotTapped(i + 1),
+                        child: isCombiningList[i + 1]
+                            ? Container(width: 2, height: 48, color: Colors.transparent)
+                            : Container(
+                                width: 14,
+                                height: 48,
+                                alignment: Alignment.center,
+                                child: _placedCuts.contains(i + 1)
+                                    ? Container(
+                                        width: 4,
+                                        height: 40,
+                                        decoration: BoxDecoration(
+                                          color: SyndicateColors.neonCyan,
+                                          borderRadius: BorderRadius.circular(2),
+                                          boxShadow: const [
+                                            BoxShadow(color: SyndicateColors.neonCyan, blurRadius: 8),
+                                          ],
+                                        ),
+                                      )
+                                    : Container(
+                                        width: 2,
+                                        height: 20,
+                                        color: SyndicateColors.surfaceBorder,
                                       ),
-                                    )
-                                  : Container(
-                                      width: 2,
-                                      height: 20,
-                                      color: SyndicateColors.surfaceBorder,
-                                    ),
-                            ),
-                    ),
+                              ),
+                      ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
 
@@ -308,7 +330,7 @@ class _SyntacticLaserCutterWidgetState extends ConsumerState<SyntacticLaserCutte
           if (_cutsComplete) ...[
             const SizedBox(height: 20),
             Text(
-              'ASSIGN SYNTACTIC ROLES:',
+              lang == 'sk' ? 'PRIRAĎTE SYNTAKTICKÉ ROLE:' : 'ASSIGN SYNTACTIC ROLES:',
               style: Theme.of(context).textTheme.titleSmall?.copyWith(color: SyndicateColors.neonAmber),
             ),
             const SizedBox(height: 10),
@@ -325,6 +347,7 @@ class _SyntacticLaserCutterWidgetState extends ConsumerState<SyntacticLaserCutte
   Widget _buildTokenRoleRow(int index, ThaiToken token) {
     const roles = ['SUBJECT', 'VERB', 'OBJECT', 'TIME_PARTICLE'];
     final assigned = _assignedRoles[index];
+    final lang = ref.read(appLanguageProvider);
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -345,7 +368,7 @@ class _SyntacticLaserCutterWidgetState extends ConsumerState<SyntacticLaserCutte
                 ),
               ),
               Text(
-                '(${token.en})',
+                '(${token.meaningFor(lang)})',
                 style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
               ),
             ],
@@ -357,7 +380,6 @@ class _SyntacticLaserCutterWidgetState extends ConsumerState<SyntacticLaserCutte
             children: roles.map((role) {
               final isSelected = assigned?.toUpperCase() == role;
               final color = _getRoleColor(role);
-              final lang = ref.read(appLanguageProvider);
 
               return ChoiceChip(
                 label: Text(

@@ -18,6 +18,56 @@ class AppStrings {
       'sk': 'Mapa Bangkoku',
     },
     
+    // Map screen
+    'label_case_evidence_dossier': {
+      'en': 'CASE EVIDENCE DOSSIER',
+      'sk': 'SPIS DÔKAZOV PRÍPADU',
+    },
+    'label_act_1_night_market': {
+      'en': 'ACT 1: NIGHT FOOD MARKET',
+      'sk': '1. DEJSTVO: NOČNÝ TRH S JEDLOM',
+    },
+    'label_act_2_neon_transit_hub': {
+      'en': 'ACT 2: NEON TRANSIT HUB',
+      'sk': '2. DEJSTVO: NEÓNOVÝ DOPRAVNÝ UZOL',
+    },
+    'label_act_3_broadcast_tower': {
+      'en': 'ACT 3: BROADCAST TOWER',
+      'sk': '3. DEJSTVO: VYSIELACIA VEŽA',
+    },
+    'label_act_4_wat_molilok': {
+      'en': 'ACT 4: WAT MOLILOK SANCTUARY',
+      'sk': '4. DEJSTVO: SVÄTYŇA WAT MOLILOK',
+    },
+    'label_forensic_specialists': {
+      'en': 'FORENSIC SPECIALISTS',
+      'sk': 'FORENZNÍ ŠPECIALISTI',
+    },
+    'label_street_interceptions': {
+      'en': 'STREET INTERCEPTIONS',
+      'sk': 'POULIČNÉ ZÁSAHY',
+    },
+    'label_chapter': {
+      'en': 'CHAPTER',
+      'sk': 'KAPITOLA',
+    },
+    'label_ch': {
+      'en': 'CH',
+      'sk': 'KAP',
+    },
+    'label_clues_found': {
+      'en': 'CLUES FOUND',
+      'sk': 'NÁJDENÉ STOPY',
+    },
+    'label_inspect_scene': {
+      'en': 'INSPECT SCENE',
+      'sk': 'PRESKÚMAŤ SCÉNU',
+    },
+    'label_intercept': {
+      'en': 'INTERCEPT',
+      'sk': 'ZASIAHNUŤ',
+    },
+
     // District Titles
     'district_night_food_market': {
       'en': 'Night Food Market',

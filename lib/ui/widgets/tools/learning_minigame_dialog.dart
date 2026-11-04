@@ -199,7 +199,11 @@ class _LearningMinigameDialogState extends ConsumerState<LearningMinigameDialog>
 
     return Column(
       children: [
-        const Text('Match Meaning', style: TextStyle(color: SyndicateColors.neonCyan, fontSize: 18), textAlign: TextAlign.center),
+        Text(
+          lang == 'sk' ? 'Priraďte Význam' : 'Match Meaning', 
+          style: const TextStyle(color: SyndicateColors.neonCyan, fontSize: 18), 
+          textAlign: TextAlign.center,
+        ),
         const SizedBox(height: 10),
         Text(currentToken.th, style: const TextStyle(fontSize: 42, color: Colors.white), textAlign: TextAlign.center),
         IconButton(
@@ -244,6 +248,7 @@ class _LearningMinigameDialogState extends ConsumerState<LearningMinigameDialog>
 
   Widget _buildStage3Sentence(List<ThaiToken> tokens) {
     final lang = ref.watch(appLanguageProvider);
+    final vm = ref.read(investigationViewModelProvider);
     
     // Check if sentence is fully built correctly
     bool isComplete = _builtSentence.length == tokens.length;
@@ -258,19 +263,57 @@ class _LearningMinigameDialogState extends ConsumerState<LearningMinigameDialog>
       }
     }
 
+    // Get the target prompt texts
+    final continuousThai = widget.node.hotspots.firstWhere((h) => h.tokens.isNotEmpty, orElse: () => widget.node.hotspots.first).rawContinuousThai;
+    final skPrompt = "Poskladajte vetu: ${tokens.map((t) => t.sk).join(' ')}";
+    final enPrompt = "Build sentence: ${tokens.map((t) => t.en).join(' ')}";
+    final prompt = lang == 'sk' ? skPrompt : enPrompt;
+
     return Column(
       children: [
         const Text('Sentence Builder', style: TextStyle(color: SyndicateColors.neonCyan, fontSize: 18), textAlign: TextAlign.center),
         const SizedBox(height: 16),
+        
+        // Target Sentence Prompt
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: SyndicateColors.surface,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: SyndicateColors.neonCyan),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  prompt,
+                  style: const TextStyle(color: SyndicateColors.textPrimary, fontSize: 14, fontWeight: FontWeight.bold),
+                ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.volume_up, color: SyndicateColors.neonCyan),
+                onPressed: () {
+                  vm.ttsService.playNormal(continuousThai);
+                },
+                tooltip: 'Play full sentence',
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+
         Wrap(
           spacing: 8,
           runSpacing: 8,
           children: _builtSentence.map((token) => Chip(label: Text(token.th), backgroundColor: SyndicateColors.neonCyan)).toList(),
         ),
         if (isComplete && !isCorrect)
-          const Padding(
-            padding: EdgeInsets.only(top: 8.0),
-            child: Text('Incorrect order! Try again.', style: TextStyle(color: SyndicateColors.alertCrimson)),
+          Padding(
+            padding: const EdgeInsets.only(top: 8.0),
+            child: Text(
+              lang == 'sk' ? 'Nesprávne poradie! Skúste to znova.' : 'Incorrect order! Try again.', 
+              style: const TextStyle(color: SyndicateColors.alertCrimson)
+            ),
           ),
         const SizedBox(height: 24),
         Wrap(
@@ -279,6 +322,7 @@ class _LearningMinigameDialogState extends ConsumerState<LearningMinigameDialog>
           children: _shuffledSentenceTokens.map((token) => ActionChip(
             label: Text(token.th),
             onPressed: () {
+              vm.ttsService.playNormal(token.th);
               setState(() {
                 _builtSentence.add(token);
                 _shuffledSentenceTokens.remove(token);
@@ -308,7 +352,7 @@ class _LearningMinigameDialogState extends ConsumerState<LearningMinigameDialog>
                 foregroundColor: Colors.black,
               ),
               onPressed: isCorrect ? () => Navigator.of(context).pop() : null,
-              child: const Text('Finish'),
+              child: Text(lang == 'sk' ? 'Dokončiť' : 'Finish'),
             ),
           ],
         ),

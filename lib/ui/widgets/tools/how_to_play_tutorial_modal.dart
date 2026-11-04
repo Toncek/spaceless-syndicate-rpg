@@ -105,19 +105,21 @@ class _HowToPlayTutorialModalState extends ConsumerState<HowToPlayTutorialModal>
             Flexible(
               child: Container(
                 constraints: const BoxConstraints(maxHeight: 400),
-                child: PageView(
-                  controller: _pageController,
-                  onPageChanged: (index) {
-                    setState(() {
-                      _currentPage = index;
-                    });
-                  },
-                  children: [
-                    _buildStep1(lang),
-                    _buildStep2(lang),
-                    _buildStep3(lang),
-                    _buildStep4(lang),
-                  ],
+                child: ClipRRect(
+                  child: PageView(
+                    controller: _pageController,
+                    onPageChanged: (index) {
+                      setState(() {
+                        _currentPage = index;
+                      });
+                    },
+                    children: [
+                      _buildStep1(lang),
+                      _buildStep2(lang),
+                      _buildStep3(lang),
+                      _buildStep4(lang),
+                    ],
+                  ),
                 ),
               ),
             ),

@@ -71,10 +71,13 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
   }
 
   Widget _buildToolForHotspot(SceneHotspot hotspot, VoidCallback onSolved) {
-    final vm = ref.read(investigationViewModelProvider);
+    final vm = ref.watch(investigationViewModelProvider);
     final lang = ref.watch(appLanguageProvider);
     
     if (vm.activeSpecialist != hotspot.requiredSpecialist) {
+      if (vm.isHotspotSolved(hotspot.id)) {
+        return const SizedBox.shrink();
+      }
       final specName = AppStrings.get('specialist_${hotspot.requiredSpecialist.name.toLowerCase()}', lang);
       return Container(
         padding: const EdgeInsets.all(24),
@@ -101,15 +104,6 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
           ],
         ),
       );
-    }
-    
-    String textToSpeak = '';
-    if (hotspot.rawContinuousThai.isNotEmpty) {
-      textToSpeak = hotspot.rawContinuousThai;
-    } else if (hotspot.corruptedFontText.isNotEmpty) {
-      textToSpeak = hotspot.corruptedFontText;
-    } else if (hotspot.rawSlangPair.isNotEmpty) {
-      textToSpeak = hotspot.rawSlangPair;
     }
 
     Widget toolWidget;
@@ -197,44 +191,6 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            TextButton.icon(
-              key: const ValueKey('btn_back_to_scene'),
-              onPressed: () {
-                // Close tool by popping if it's somehow in a dialog context, or otherwise clear focus
-                if (Navigator.of(context).canPop()) {
-                  Navigator.of(context).pop();
-                } else {
-                  FocusScope.of(context).unfocus();
-                }
-              },
-              icon: const Icon(Icons.arrow_back, color: SyndicateColors.neonCyan, size: 16),
-              label: Text(
-                AppStrings.get('btn_back_to_scene', lang),
-                style: const TextStyle(color: SyndicateColors.neonCyan),
-              ),
-            ),
-            TextButton.icon(
-              key: const ValueKey('btn_listen_slow'),
-              onPressed: () {
-                if (textToSpeak.isNotEmpty) {
-                  vm.ttsService.playForensicSlow(textToSpeak);
-                }
-              },
-              icon: const Icon(Icons.slow_motion_video, color: SyndicateColors.neonAmber, size: 16),
-              label: Text(
-                AppStrings.get('btn_listen_slow', lang),
-                style: const TextStyle(color: SyndicateColors.neonAmber),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
         toolWidget,
       ],
     );
@@ -381,31 +337,32 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
                             child: Image.asset(
                               node.backgroundAsset,
                               fit: BoxFit.cover,
-                              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                              errorBuilder: (_, _, _) => Container(
+                                color: const Color(0xFF0F172A),
+                                alignment: Alignment.center,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      Icons.location_city,
+                                      size: 80,
+                                      color: SyndicateColors.surfaceBorder.withValues(alpha: 0.4),
+                                    ),
+                                    const SizedBox(height: 10),
+                                    Text(
+                                      node.title,
+                                      style: const TextStyle(
+                                        color: SyndicateColors.textMuted,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ),
                           ),
                           Container(color: Colors.black.withValues(alpha: 0.35)),
-                          Center(
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.location_city,
-                                  size: 80,
-                                  color: SyndicateColors.surfaceBorder.withValues(alpha: 0.4),
-                                ),
-                                const SizedBox(height: 10),
-                                Text(
-                                  node.title,
-                                  style: const TextStyle(
-                                    color: SyndicateColors.textMuted,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
 
                           // Interactive Point-and-Click Hotspots
                           for (final hotspot in node.hotspots)

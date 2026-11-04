@@ -123,62 +123,78 @@ class _KhamPhuanOscilloscopeWidgetState extends ConsumerState<KhamPhuanOscillosc
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        AppStrings.get('tool_kham_phuan_decoder', ref.watch(appLanguageProvider)),
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                              color: SyndicateColors.neonCyan,
-                              letterSpacing: 1.2,
-                            ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      AppStrings.get('tool_kham_phuan_decoder', ref.watch(appLanguageProvider)),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            color: SyndicateColors.neonCyan,
+                            letterSpacing: 1.2,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 18,
+                          ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  if (_isSwapped)
+                    Chip(
+                      avatar: const Icon(Icons.radio, color: SyndicateColors.successEmerald, size: 18),
+                      label: Text(
+                        ref.watch(appLanguageProvider) == 'sk' ? 'DEKÓDOVANÉ' : 'DECODED',
+                        style: const TextStyle(color: SyndicateColors.successEmerald, fontWeight: FontWeight.bold),
                       ),
+                      backgroundColor: const Color(0xFF064E3B),
                     ),
-                    IconButton(
-                      icon: const Icon(Icons.help_outline, color: SyndicateColors.neonAmber),
-                      tooltip: 'Phonetic Analyst Tool: Swap floating vowel mantles between anchored consonant cores to invert Thai rhyming spoonerisms.',
-                      onPressed: () {},
-                    ),
-                  ],
-                ),
+                ],
               ),
-              Wrap(
-                spacing: 4,
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   IconButton(
-                    key: const ValueKey('tts_play_button'),
-                    icon: const Icon(Icons.volume_up, color: SyndicateColors.neonCyan, size: 20),
-                    tooltip: 'Play Thai Audio',
-                    onPressed: () {
-                      if (widget.onPlayFrequency != null) {
-                        widget.onPlayFrequency!(_isSwapped ? widget.decodedPair : widget.rawSlangPair);
-                      }
-                    },
+                    icon: const Icon(Icons.help_outline, color: SyndicateColors.neonAmber),
+                    tooltip: ref.watch(appLanguageProvider) == 'sk' 
+                        ? 'Nástroj fonetického analytika: Vymeňte plávajúce samohláskové plášte medzi ukotvenými jadrami spoluhlások a invertujte thajské slangové rýmy.'
+                        : 'Phonetic Analyst Tool: Swap floating vowel mantles between anchored consonant cores to invert Thai rhyming spoonerisms.',
+                    onPressed: () {},
                   ),
-                  IconButton(
-                    key: const ValueKey('undo_swap_button'),
-                    icon: const Icon(Icons.undo, color: SyndicateColors.neonAmber, size: 20),
-                    tooltip: 'Undo Mantle Swap',
-                    onPressed: !_isSwapped ? null : _undoSwap,
+                  Wrap(
+                    spacing: 4,
+                    children: [
+                      IconButton(
+                        key: const ValueKey('tts_play_button'),
+                        icon: const Icon(Icons.volume_up, color: SyndicateColors.neonCyan, size: 20),
+                        tooltip: 'Play Thai Audio',
+                        onPressed: () {
+                          if (widget.onPlayFrequency != null) {
+                            widget.onPlayFrequency!(_isSwapped ? widget.decodedPair : widget.rawSlangPair);
+                          }
+                        },
+                      ),
+                      IconButton(
+                        key: const ValueKey('undo_swap_button'),
+                        icon: const Icon(Icons.undo, color: SyndicateColors.neonAmber, size: 20),
+                        tooltip: 'Undo Mantle Swap',
+                        onPressed: !_isSwapped ? null : _undoSwap,
+                      ),
+                    ],
                   ),
-                  if (_isSwapped)
-                    const Chip(
-                      avatar: Icon(Icons.radio, color: SyndicateColors.successEmerald, size: 18),
-                      label: Text('DECODED', style: TextStyle(color: SyndicateColors.successEmerald, fontWeight: FontWeight.bold)),
-                      backgroundColor: Color(0xFF064E3B),
-                    ),
                 ],
               ),
             ],
           ),
           const SizedBox(height: 8),
-          const Text(
-            'Phonetic Analyst Tool: Swap floating vowel mantles between anchored consonant cores to invert Thai rhyming spoonerisms.',
-            style: TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
+          Text(
+            ref.watch(appLanguageProvider) == 'sk' 
+                ? 'Nástroj fonetického analytika: Vymeňte plávajúce samohláskové plášte medzi ukotvenými jadrami spoluhlások a invertujte thajské slangové rýmy.'
+                : 'Phonetic Analyst Tool: Swap floating vowel mantles between anchored consonant cores to invert Thai rhyming spoonerisms.',
+            style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
           ),
           const SizedBox(height: 16),
 

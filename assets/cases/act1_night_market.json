@@ -382,11 +382,11 @@
       "hotspots": [
         {
           "id": "line_terminal_leak",
-          "type": "LINE_CHAT_TERMINAL",
-          "requiredSpecialist": "STREET_FIXER",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
           "position": {
-            "x": 0.4,
-            "y": 0.6
+            "x": 0.3,
+            "y": 0.3
           },
           "rawContinuousThai": "เขาส่งของคืนนี้",
           "validCutIndices": [
