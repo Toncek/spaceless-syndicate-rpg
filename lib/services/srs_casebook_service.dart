@@ -65,6 +65,15 @@ class SrsCasebookService extends ChangeNotifier {
   }
 
   CasebookWordEntry? getEntry(String wordId) => _entries[wordId];
+  
+  /// Restores casebook entries from a cloud backup
+  void restoreFromBackup(List<CasebookWordEntry> backupEntries) {
+    _entries.clear();
+    for (final entry in backupEntries) {
+      _entries[entry.wordId] = entry;
+    }
+    notifyListeners();
+  }
 
   /// Registers or discovers a new Thai word in the Casebook.
   void registerWord({

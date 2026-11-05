@@ -236,6 +236,60 @@ class AppStrings {
       'sk': '← Krok späť',
     },
 
+    // Cloud Backup & Restore
+    'cloud_backup_title': {
+      'en': 'Cloud Backup & Restore',
+      'sk': 'Záloha a obnova v cloude',
+    },
+    'btn_sign_in_google': {
+      'en': 'Sign in with Google',
+      'sk': 'Prihlásiť sa cez Google',
+    },
+    'btn_sign_out': {
+      'en': 'Sign Out',
+      'sk': 'Odhlásiť sa',
+    },
+    'btn_backup_drive': {
+      'en': 'Backup to Google Drive',
+      'sk': 'Zálohovať na Disk Google',
+    },
+    'btn_restore_drive': {
+      'en': 'Restore from Google Drive',
+      'sk': 'Obnoviť z Disku Google',
+    },
+    'backup_last_time': {
+      'en': 'Last backup: {0}',
+      'sk': 'Posledná záloha: {0}',
+    },
+    'backup_no_time': {
+      'en': 'No previous backup found.',
+      'sk': 'Nenašla sa žiadna predchádzajúca záloha.',
+    },
+    'backup_success': {
+      'en': 'Backup successful!',
+      'sk': 'Zálohovanie bolo úspešné!',
+    },
+    'backup_failed': {
+      'en': 'Backup failed. Please try again.',
+      'sk': 'Zálohovanie zlyhalo. Skúste to znova.',
+    },
+    'restore_success': {
+      'en': 'Restore successful!',
+      'sk': 'Obnova bola úspešná!',
+    },
+    'restore_failed': {
+      'en': 'Restore failed or no backup found.',
+      'sk': 'Obnova zlyhalo alebo nebola nájdená žiadna záloha.',
+    },
+    'restore_warning_title': {
+      'en': 'Confirm Restore',
+      'sk': 'Potvrdenie obnovy',
+    },
+    'restore_warning_body': {
+      'en': 'Restoring will overwrite your current progress. Are you sure you want to continue?',
+      'sk': 'Obnova prepíše váš aktuálny postup. Ste si istí, že chcete pokračovať?',
+    },
+
     // Tutorial Copy (Multi-slide)
     'tutorial_slide_1_title': {
       'en': 'Welcome to the Syndicate',

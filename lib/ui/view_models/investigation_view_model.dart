@@ -67,6 +67,22 @@ class InvestigationViewModel extends ChangeNotifier {
     _unlockedActs.add(act);
     notifyListeners();
   }
+  
+  void restoreFromBackup({
+    required Set<int> unlockedActs,
+    required Set<String> solvedHotspotIds,
+    required SpecialistType activeSpecialist,
+  }) {
+    _unlockedActs.clear();
+    _unlockedActs.addAll(unlockedActs);
+    
+    _solvedHotspotIds.clear();
+    _solvedHotspotIds.addAll(solvedHotspotIds);
+    
+    _activeSpecialist = activeSpecialist;
+    
+    notifyListeners();
+  }
 
   /// Aggregates all tokens from hotspots in the case
   Map<String, ThaiToken> get tokenDictionary {

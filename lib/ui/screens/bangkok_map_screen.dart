@@ -13,6 +13,7 @@ import '../theme/syndicate_theme.dart';
 import '../widgets/tools/story_prologue_modal.dart';
 import '../view_models/investigation_view_model.dart';
 import '../widgets/tools/street_interception_modal.dart';
+import '../widgets/tools/cloud_backup_dialog.dart';
 import 'scene_viewport_screen.dart';
 
 class BangkokMapScreen extends ConsumerStatefulWidget {
@@ -136,6 +137,16 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
             key: const ValueKey('refresh_case_button'),
             icon: const Icon(Icons.refresh, color: SyndicateColors.neonCyan),
             onPressed: () => vm.loadAct1(),
+          ),
+          IconButton(
+            icon: const Icon(Icons.cloud_sync, color: SyndicateColors.neonCyan),
+            tooltip: AppStrings.get('cloud_backup_title', lang),
+            onPressed: () {
+              showDialog(
+                context: context,
+                builder: (context) => const CloudBackupDialog(),
+              );
+            },
           ),
         ],
       ),
