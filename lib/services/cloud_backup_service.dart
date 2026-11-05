@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:googleapis/drive/v3.dart' as drive;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -72,7 +73,7 @@ class CloudBackupService {
       await _setLastBackupTime(model.timestamp);
       return true;
     } catch (e) {
-      print('Backup failed: $e');
+      debugPrint('Backup failed: $e');
       return false;
     }
   }
@@ -112,7 +113,7 @@ class CloudBackupService {
       
       return model;
     } catch (e) {
-      print('Restore failed: $e');
+      debugPrint('Restore failed: $e');
       return null;
     }
   }

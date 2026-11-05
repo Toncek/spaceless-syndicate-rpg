@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:googleapis/drive/v3.dart' as drive;
@@ -20,7 +21,7 @@ class GoogleAuthService {
     try {
       return await _googleSignIn.signIn();
     } catch (e) {
-      print('Error signing in: $e');
+      debugPrint('Error signing in: $e');
       return null;
     }
   }
@@ -29,7 +30,7 @@ class GoogleAuthService {
     try {
       return await _googleSignIn.signInSilently();
     } catch (e) {
-      print('Error signing in silently: $e');
+      debugPrint('Error signing in silently: $e');
       return null;
     }
   }

@@ -140,7 +140,7 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
           ),
           IconButton(
             icon: const Icon(Icons.cloud_sync, color: SyndicateColors.neonCyan),
-            tooltip: AppStrings.get('cloud_backup_title', lang),
+            tooltip: AppStrings.get('cloud_backup_title', ref.watch(appLanguageProvider)),
             onPressed: () {
               showDialog(
                 context: context,
