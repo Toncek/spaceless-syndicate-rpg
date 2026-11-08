@@ -48,7 +48,7 @@ jobs:
         with:
           name: spaceless-syndicate-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
-          retention-days: 14
+          retention-days: 2
 
       - name: Clean build space
         run: |
@@ -63,4 +63,4 @@ jobs:
         with:
           name: spaceless-syndicate-debug-apk
           path: build/app/outputs/flutter-apk/app-debug.apk
-          retention-days: 14
+          retention-days: 2

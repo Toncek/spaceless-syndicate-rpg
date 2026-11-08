@@ -89,7 +89,6 @@ class _CloudBackupDialogState extends ConsumerState<CloudBackupDialog> {
     final success = await ref.read(cloudBackupServiceProvider).backupToDrive(model);
     
     if (mounted) {
-      if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.get(success ? 'backup_success' : 'backup_failed', lang)),
@@ -148,6 +147,7 @@ class _CloudBackupDialogState extends ConsumerState<CloudBackupDialog> {
         ref.read(appLanguageProvider.notifier).setLanguage(backup.appLanguage);
       }
 
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.get('restore_success', lang)),
@@ -160,10 +160,9 @@ class _CloudBackupDialogState extends ConsumerState<CloudBackupDialog> {
         _lastBackupTime = time;
         _isLoading = false;
       });
-      if (!context.mounted) return;
+      if (!mounted) return;
       Navigator.of(context).pop(); // Close dialog on success
     } else if (mounted) {
-      if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.get('restore_failed', lang)),
