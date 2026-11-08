@@ -115,9 +115,13 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: Text(
-                AppStrings.get('bangkok_map_title', ref.watch(appLanguageProvider)).toUpperCase(),
-                style: GoogleFonts.orbitron(letterSpacing: 1.2, fontWeight: FontWeight.bold),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  AppStrings.get('bangkok_map_title', ref.watch(appLanguageProvider)).toUpperCase(),
+                  style: GoogleFonts.orbitron(letterSpacing: 1.2, fontWeight: FontWeight.bold),
+                ),
               ),
             ),
           ],
@@ -126,7 +130,7 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
           TextButton(
             key: const ValueKey('language_toggle_button'),
             onPressed: () => ref.read(appLanguageProvider.notifier).toggleLanguage(),
-            child: const Text('🇬🇧 EN | 🇸🇰 SK', style: TextStyle(color: SyndicateColors.neonCyan)),
+            child: const Text('EN|SK', style: TextStyle(color: SyndicateColors.neonCyan)),
           ),
           IconButton(
             key: const ValueKey('help_button'),

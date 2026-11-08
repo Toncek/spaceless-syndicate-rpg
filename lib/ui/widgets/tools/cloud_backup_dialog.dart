@@ -61,12 +61,14 @@ class _CloudBackupDialogState extends ConsumerState<CloudBackupDialog> {
   Future<void> _signIn() async {
     setState(() => _isLoading = true);
     await ref.read(googleAuthServiceProvider).signIn();
+    if (!mounted) return;
     setState(() => _isLoading = false);
   }
 
   Future<void> _signOut() async {
     setState(() => _isLoading = true);
     await ref.read(googleAuthServiceProvider).signOut();
+    if (!mounted) return;
     setState(() => _isLoading = false);
   }
 
@@ -75,6 +77,8 @@ class _CloudBackupDialogState extends ConsumerState<CloudBackupDialog> {
     final vm = ref.read(investigationViewModelProvider);
     final srs = ref.read(srsCasebookServiceProvider);
     final prefs = await SharedPreferences.getInstance();
+
+    if (!mounted) return;
 
     final model = CloudBackupModel(
       unlockedActs: vm.unlockedActs,
@@ -88,19 +92,20 @@ class _CloudBackupDialogState extends ConsumerState<CloudBackupDialog> {
 
     final success = await ref.read(cloudBackupServiceProvider).backupToDrive(model);
     
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppStrings.get(success ? 'backup_success' : 'backup_failed', lang)),
-          backgroundColor: success ? SyndicateColors.neonCyan : SyndicateColors.neonAmber,
-        ),
-      );
-      if (success) {
-        final time = await ref.read(cloudBackupServiceProvider).getLastBackupTime();
-        setState(() => _lastBackupTime = time);
-      }
-      setState(() => _isLoading = false);
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(AppStrings.get(success ? 'backup_success' : 'backup_failed', lang)),
+        backgroundColor: success ? SyndicateColors.neonCyan : SyndicateColors.neonAmber,
+      ),
+    );
+    if (success) {
+      final time = await ref.read(cloudBackupServiceProvider).getLastBackupTime();
+      if (!mounted) return;
+      setState(() => _lastBackupTime = time);
     }
+    setState(() => _isLoading = false);
   }
 
   Future<void> _performRestore(String lang) async {
@@ -129,7 +134,9 @@ class _CloudBackupDialogState extends ConsumerState<CloudBackupDialog> {
     setState(() => _isLoading = true);
     final backup = await ref.read(cloudBackupServiceProvider).restoreFromDrive();
     
-    if (backup != null && mounted) {
+    if (!mounted) return;
+
+    if (backup != null) {
       final vm = ref.read(investigationViewModelProvider.notifier);
       vm.restoreFromBackup(
         unlockedActs: backup.unlockedActs,
@@ -142,12 +149,13 @@ class _CloudBackupDialogState extends ConsumerState<CloudBackupDialog> {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool('has_seen_tutorial_v1', backup.hasSeenTutorialV1);
       
+      if (!mounted) return;
+
       // Update app language if changed
       if (ref.read(appLanguageProvider) != backup.appLanguage) {
         ref.read(appLanguageProvider.notifier).setLanguage(backup.appLanguage);
       }
 
-      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.get('restore_success', lang)),
@@ -156,13 +164,13 @@ class _CloudBackupDialogState extends ConsumerState<CloudBackupDialog> {
       );
       
       final time = await ref.read(cloudBackupServiceProvider).getLastBackupTime();
+      if (!mounted) return;
       setState(() {
         _lastBackupTime = time;
         _isLoading = false;
       });
-      if (!mounted) return;
       Navigator.of(context).pop(); // Close dialog on success
-    } else if (mounted) {
+    } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.get('restore_failed', lang)),
