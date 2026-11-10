@@ -110,8 +110,12 @@ void main() {
       expect(board.links.first.isVerifiedLink, true);
 
       // Reset
-      board.pins.forEach((p) => p.isDeductionSolved = false);
-      board.links.forEach((l) => l.isVerifiedLink = false);
+      for (final p in board.pins) {
+        p.isDeductionSolved = false;
+      }
+      for (final l in board.links) {
+        l.isVerifiedLink = false;
+      }
 
       // Deduction expected on A, B, and C
       isSolved = board.verifyDeduction(['A', 'B', 'C']);
