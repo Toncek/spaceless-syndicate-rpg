@@ -1,4 +1,7 @@
+import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class CasebookWordEntry {
   final String wordId;
@@ -7,6 +10,8 @@ class CasebookWordEntry {
   String playerHypothesis;
   double inkOpacity; // 0.2 (faded) to 1.0 (mastered)
   int srsInterval; // SRS interval counter in steps / days
+  int repetitions;
+  double easeFactor;
   bool peekedDuringInterrogation;
   DateTime? lastReviewedAt;
 
@@ -17,6 +22,8 @@ class CasebookWordEntry {
     this.playerHypothesis = '',
     this.inkOpacity = 0.4,
     this.srsInterval = 1,
+    this.repetitions = 0,
+    this.easeFactor = 2.0,
     this.peekedDuringInterrogation = false,
     this.lastReviewedAt,
   });
@@ -29,6 +36,8 @@ class CasebookWordEntry {
       'playerHypothesis': playerHypothesis,
       'inkOpacity': inkOpacity,
       'srsInterval': srsInterval,
+      'repetitions': repetitions,
+      'easeFactor': easeFactor,
       'peekedDuringInterrogation': peekedDuringInterrogation,
       'lastReviewedAt': lastReviewedAt?.toIso8601String(),
     };
@@ -42,6 +51,8 @@ class CasebookWordEntry {
       playerHypothesis: (json['playerHypothesis'] ?? '').toString(),
       inkOpacity: (json['inkOpacity'] as num?)?.toDouble() ?? 0.4,
       srsInterval: (json['srsInterval'] as num?)?.toInt() ?? 1,
+      repetitions: (json['repetitions'] as num?)?.toInt() ?? 0,
+      easeFactor: (json['easeFactor'] as num?)?.toDouble() ?? 2.0,
       peekedDuringInterrogation: json['peekedDuringInterrogation'] as bool? ?? false,
       lastReviewedAt: json['lastReviewedAt'] != null
           ? DateTime.tryParse(json['lastReviewedAt'].toString())
@@ -67,12 +78,42 @@ class SrsCasebookService extends ChangeNotifier {
   CasebookWordEntry? getEntry(String wordId) => _entries[wordId];
   
   /// Restores casebook entries from a cloud backup
+  Future<void> loadFromPrefs() async {
+    final prefs = await SharedPreferences.getInstance();
+    final data = prefs.getString('casebook_entries');
+    if (data != null) {
+      try {
+        final decoded = jsonDecode(data) as Map<String, dynamic>;
+        _entries.clear();
+        for (final entry in decoded.entries) {
+          _entries[entry.key] = CasebookWordEntry.fromJson(entry.value as Map<String, dynamic>);
+        }
+        notifyListeners();
+      } catch (e) {
+        debugPrint('Error loading casebook: $e');
+      }
+    }
+  }
+
+  Future<void> saveToPrefs() async {
+    final prefs = await SharedPreferences.getInstance();
+    final data = _entries.map((k, v) => MapEntry(k, v.toJson()));
+    await prefs.setString('casebook_entries', jsonEncode(data));
+  }
+
+  void _notifyAndSave() {
+    notifyListeners();
+    if (!Platform.environment.containsKey('FLUTTER_TEST')) {
+      saveToPrefs();
+    }
+  }
+
   void restoreFromBackup(List<CasebookWordEntry> backupEntries) {
     _entries.clear();
     for (final entry in backupEntries) {
       _entries[entry.wordId] = entry;
     }
-    notifyListeners();
+    _notifyAndSave();
   }
 
   /// Registers or discovers a new Thai word in the Casebook.
@@ -90,7 +131,7 @@ class SrsCasebookService extends ChangeNotifier {
         inkOpacity: initialOpacity.clamp(0.2, 1.0),
         srsInterval: 1,
       );
-      notifyListeners();
+      _notifyAndSave();
     }
   }
 
@@ -99,19 +140,29 @@ class SrsCasebookService extends ChangeNotifier {
     final entry = _entries[wordId];
     if (entry != null) {
       entry.playerHypothesis = hypothesis;
-      notifyListeners();
+      _notifyAndSave();
     }
   }
 
-  /// Correct recall without peeking strengthens memory ink and doubles interval.
+  /// Correct recall without peeking strengthens memory ink and calculates next SM-2 interval.
   void recordRecallWithoutPeeking(String wordId) {
     final entry = _entries[wordId];
     if (entry != null) {
+      // Quality score (0-5). We assume correct recall without peeking is quality 4 or 5.
+      int quality = 4;
+
+      entry.srsInterval = (entry.srsInterval * entry.easeFactor).round();
+
+      entry.repetitions++;
+      entry.easeFactor = entry.easeFactor + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02));
+      if (entry.easeFactor < 1.3) {
+        entry.easeFactor = 1.3;
+      }
+
       entry.inkOpacity = (entry.inkOpacity + 0.25).clamp(0.2, 1.0);
-      entry.srsInterval = entry.srsInterval * 2;
       entry.peekedDuringInterrogation = false;
       entry.lastReviewedAt = DateTime.now();
-      notifyListeners();
+      _notifyAndSave();
     }
   }
 
@@ -120,12 +171,14 @@ class SrsCasebookService extends ChangeNotifier {
     final entry = _entries[wordId];
     if (entry != null) {
       if (isInterrogationActive) {
+        entry.repetitions = 0;
         entry.srsInterval = 1;
+        entry.easeFactor = 2.0; // Reset ease factor as well on a severe peek.
         entry.inkOpacity = (entry.inkOpacity - 0.2).clamp(0.2, 1.0);
         entry.peekedDuringInterrogation = true;
         _hasPendingStreetInterception = true;
       }
-      notifyListeners();
+      _notifyAndSave();
     }
   }
 
@@ -135,6 +188,6 @@ class SrsCasebookService extends ChangeNotifier {
     for (final entry in _entries.values) {
       entry.peekedDuringInterrogation = false;
     }
-    notifyListeners();
+    _notifyAndSave();
   }
 }

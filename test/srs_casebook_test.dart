@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spaceless_syndicate_rpg/services/srs_casebook_service.dart';
 
 void main() {
@@ -6,6 +7,7 @@ void main() {
     late SrsCasebookService service;
 
     setUp(() {
+      SharedPreferences.setMockInitialValues({});
       service = SrsCasebookService();
     });
 
@@ -71,6 +73,31 @@ void main() {
       service.clearStreetInterception();
       expect(service.hasPendingStreetInterception, false);
       expect(entry.peekedDuringInterrogation, false);
+    });
+
+    test('Casebook entries are persisted and loaded via SharedPreferences', () async {
+      service.registerWord(
+        wordId: 'w_test_save',
+        th: 'บันทึก',
+        confirmedEn: 'save',
+        initialOpacity: 1.0,
+      );
+      service.updateHypothesis('w_test_save', 'to store');
+      service.recordRecallWithoutPeeking('w_test_save');
+
+      await service.saveToPrefs();
+
+      final newService = SrsCasebookService();
+      await newService.loadFromPrefs();
+
+      final loadedEntry = newService.getEntry('w_test_save');
+      expect(loadedEntry, isNotNull);
+      expect(loadedEntry!.th, 'บันทึก');
+      expect(loadedEntry.confirmedEn, 'save');
+      expect(loadedEntry.playerHypothesis, 'to store');
+      expect(loadedEntry.inkOpacity, 1.0); // clamped to 1.0
+      expect(loadedEntry.srsInterval, 2);
+      expect(loadedEntry.repetitions, 1);
     });
   });
 }

@@ -11,7 +11,7 @@ void main() {
 
     setUp(() {
       repository = CaseRepository();
-      final file = File('assets/cases/act2_neon_transit.json');
+      final file = File('assets/cases/act2_full_chapters.json');
       jsonContent = file.readAsStringSync();
     });
 

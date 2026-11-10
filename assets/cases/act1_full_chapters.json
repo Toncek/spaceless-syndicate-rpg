@@ -1,0 +1,546 @@
+{
+  "caseId": "case_01_night_market",
+  "act": 1,
+  "district": "NIGHT_FOOD_MARKET",
+  "obecStage": 1,
+  "title": "The Vanishing Rice Ledger",
+  "titleSk": "Zmiznutý záznam o ryži",
+  "storyIntro": "Act 1 Intro: The neon lights of the night market hide many secrets.",
+  "storyIntroSk": "Act 1 Intro SK: Neónové svetlá nočného trhu skrývajú mnohé tajomstvá.",
+  "storyOutro": "Act 1 Outro: The rice ledger was found, but the trail continues.",
+  "storyOutroSk": "Act 1 Outro SK: Záznam o ryži sa našiel, ale stopa pokračuje.",
+  "linguisticTip": "Act 1 Tip: Pay attention to mid-class consonants and long vowels.",
+  "linguisticTipSk": "Act 1 Tip SK: Dávajte pozor na spoluhlásky strednej triedy a dlhé samohlásky.",
+  "nodes": [
+    {
+      "sceneId": "act1_market_stall_01",
+      "title": "Chapter 1: The Vanishing Rice Ledger",
+      "titleSk": "Kapitola 1: Krvavá ryža a neónový falzifikát",
+      "backgroundAsset": "assets/scenes/market_rice_stall.webp",
+      "connectedNodes": [
+        "act1_garage_gate_02"
+      ],
+      "hotspots": [
+        {
+          "id": "neon_sign_forgery",
+          "type": "FONT_INSPECTOR_PUZZLE",
+          "requiredSpecialist": "STREET_FIXER",
+          "position": {
+            "x": 0.65,
+            "y": 0.22
+          },
+          "corruptedFontText": "ป้านข้าว",
+          "schoolFontReference": "ร้านข้าว",
+          "lookAlikeGroup": [
+            "ร",
+            "ป",
+            "บ"
+          ],
+          "forgedCharIndex": 0,
+          "explanationEn": "In this headless neon font, the forger swapped ร (r - low class) with ป (p - mid class, long upward tail).",
+          "explanationSk": "V tomto bezhlavom neónovom písme falšovateľ vymenil ร (r - nízka trieda) za ป (p - stredná trieda, dlhý chvost nahor)."
+        },
+        {
+          "id": "witness_somchai_dialogue",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.35,
+            "y": 0.55
+          },
+          "rawContinuousThai": "ฉันกินข้าวเมื่อวาน",
+          "validCutIndices": [
+            3,
+            6,
+            10
+          ],
+          "forbiddenVowelFrameCuts": [
+            1,
+            7,
+            11,
+            12
+          ],
+          "tokens": [
+            {
+              "id": "w_act1_01",
+              "th": "ฉัน",
+              "en": "I / me",
+              "enph": "chan",
+              "sk": "Ja / mňa",
+              "skph": "čan",
+              "posTag": "SUBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "ฉัน",
+                  "initial_consonant": "ฉ (ch - high class)",
+                  "vowel_pattern": "ั (short a)",
+                  "final_consonant": "น (n - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "chan",
+                  "transcribed_syllable_sk": "čan"
+                }
+              ]
+            },
+            {
+              "id": "w_act1_02",
+              "th": "กิน",
+              "en": "eat",
+              "enph": "kin",
+              "sk": "jesť",
+              "skph": "kin",
+              "posTag": "VERB",
+              "syllables": [
+                {
+                  "raw_syllable": "กิน",
+                  "initial_consonant": "ก (k - mid class)",
+                  "vowel_pattern": "ิ (short i)",
+                  "final_consonant": "น (n - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "kin",
+                  "transcribed_syllable_sk": "kin"
+                }
+              ]
+            },
+            {
+              "id": "w_act1_03",
+              "th": "ข้าว",
+              "en": "rice",
+              "enph": "khaao",
+              "sk": "ryža",
+              "skph": "cháo",
+              "posTag": "OBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "ข้าว",
+                  "initial_consonant": "ข (kh - high class)",
+                  "vowel_pattern": "า (long aa)",
+                  "final_consonant": "ว (w - live sonorant)",
+                  "tone_mark": "้ (mai tho)",
+                  "transcribed_syllable": "khaao",
+                  "transcribed_syllable_sk": "cháo"
+                }
+              ]
+            },
+            {
+              "id": "w_act1_04",
+              "th": "เมื่อวาน",
+              "en": "yesterday",
+              "enph": "muea-waan",
+              "sk": "včera",
+              "skph": "müa-wán",
+              "posTag": "TIME_PARTICLE",
+              "syllables": [
+                {
+                  "raw_syllable": "เมื่อ",
+                  "initial_consonant": "ม (m - low class)",
+                  "vowel_pattern": "เ-ือ (uea compound)",
+                  "final_consonant": "",
+                  "tone_mark": "่ (mai ek)",
+                  "transcribed_syllable": "muea",
+                  "transcribed_syllable_sk": "müa"
+                },
+                {
+                  "raw_syllable": "วาน",
+                  "initial_consonant": "ว (w - low class)",
+                  "vowel_pattern": "า (long aa)",
+                  "final_consonant": "น (n - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "waan",
+                  "transcribed_syllable_sk": "wán"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "introText": "The rain washes over the neon-lit night market, its reflection pooling on the wet asphalt. A golden supercar just shattered the midnight calm, hitting Captain Siwakorn before vanishing into a back alley. The oil slick points directly to the Kraiwat private garage. Uncle Somchai's rice stall might be our only lead, but the police report claims his shop was closed.",
+      "introTextSk": "Dážď zmýva neónmi osvetlené trhovisko, jeho odraz sa vlní na mokrom asfalte. Zlatý superšport práve narušil polnočný pokoj, zrazil kapitána Siwakorna a zmizol v bočnej uličke. Olejová stopa smeruje priamo do súkromnej garáže Kraiwatovcov. Stánok s ryžou strýka Somchaia môže byť našou jedinou stopou, no policajná správa tvrdí, že mal zatvorené.",
+      "outroText": "The neon sign was deliberately forged in the report to silence Uncle Somchai's testimony. With the deception exposed, the oil trail leads us straight to the imposing gates of the Kraiwat family garage.",
+      "outroTextSk": "Neónový nápis v správe sfalšovali úmyselne, aby umlčali svedectvo strýka Somchaia. S odhaleným klamstvom nás olejová stopa vedie priamo k impozantným bránam garáže rodiny Kraiwatovcov.",
+      "linguisticTip": "OBEC Stage 1: Focus on mid-class consonants (ก จ ด ต บ ป อ) and the long vowel -า.",
+      "linguisticTipSk": "OBEC Fáza 1: Sústreďte sa na spoluhlásky strednej triedy (ก จ ด ต บ ป อ) a dlhú samohlásku -า."
+    },
+    {
+      "sceneId": "act1_garage_gate_02",
+      "title": "Chapter 2: The Chauffeur's Confession",
+      "titleSk": "Kapitola 2: Obetný baránok v garáži Zlatého Býka",
+      "connectedNodes": [
+        "act1_vip_banquet_03"
+      ],
+      "hotspots": [
+        {
+          "id": "chauffeur_dialogue",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "ตาดีดูรถโต",
+          "validCutIndices": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "forbiddenVowelFrameCuts": [
+            9
+          ],
+          "tokens": [
+            {
+              "id": "w_act1_09",
+              "th": "ตา",
+              "en": "grandfather",
+              "sk": "starý otec",
+              "posTag": "SUBJECT"
+            },
+            {
+              "id": "w_act1_10",
+              "th": "ดี",
+              "en": "good",
+              "sk": "dobrý",
+              "posTag": "MODIFIER"
+            },
+            {
+              "id": "w_act1_11",
+              "th": "ดู",
+              "en": "watch/guard",
+              "sk": "strážiť",
+              "posTag": "VERB"
+            },
+            {
+              "id": "w_act1_12",
+              "th": "รถ",
+              "en": "car",
+              "sk": "auto",
+              "posTag": "OBJECT"
+            },
+            {
+              "id": "w_act1_13",
+              "th": "โต",
+              "en": "big",
+              "sk": "veľký",
+              "posTag": "MODIFIER"
+            }
+          ]
+        }
+      ],
+      "introText": "Behind the heavy gates of the Kraiwat residence, the local police are hastily wrapping up an arrest. An elderly family chauffeur, Grandpa Dii, is in handcuffs. He's mechanically repeating a confession that feels entirely rehearsed, a perfect scapegoat for the Golden Bull.",
+      "introTextSk": "Za ťažkými bránami rezidencie Kraiwatovcov miestna polícia v zhone uzatvára zatýkanie. Starší rodinný šofér, Dedo Dii, je v putách. Mechanicky opakuje priznanie, ktoré pôsobí úplne nacvičene – dokonalý obetný baránok pre Zlatého Býka.",
+      "outroText": "The slow audio playback reveals the truth: Grandpa Dii only guarded the supercar; he didn't drive it. The real culprit is being shielded by powerful friends at a VIP banquet tonight.",
+      "outroTextSk": "Spomalená zvuková nahrávka odhaľuje pravdu: Dedo Dii superšport iba strážil, nešoféroval ho. Skutočného vinníka dnes večer na VIP bankete chránia vplyvní priatelia.",
+      "linguisticTip": "OBEC Stage 1: Anchor mid-class consonants with long vowels (-า, -ี, -ู, โ-) in live syllables (Kham Pen).",
+      "linguisticTipSk": "OBEC Fáza 1: Ukotvite spoluhlásky strednej triedy s dlhými samohláskami (-า, -ี, -ู, โ-) v živých slabikách (Kham Pen)."
+    },
+    {
+      "sceneId": "act1_vip_banquet_03",
+      "title": "Chapter 3: The Banquet of 24 Badges",
+      "titleSk": "Kapitola 3: Čínsky banket a dvadsaťštyri nemých svedkov",
+      "connectedNodes": [
+        "act1_alley_radio_box"
+      ],
+      "hotspots": [
+        {
+          "id": "banquet_dialogue",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "ตำรวจปิดปากพยาน",
+          "validCutIndices": [
+            5,
+            8,
+            11
+          ],
+          "forbiddenVowelFrameCuts": [
+            1,
+            6
+          ],
+          "tokens": [
+            {
+              "id": "w_act1_14",
+              "th": "ตำรวจ",
+              "en": "police",
+              "sk": "polícia",
+              "posTag": "SUBJECT"
+            },
+            {
+              "id": "w_act1_15",
+              "th": "ปิด",
+              "en": "close",
+              "sk": "zatvoriť",
+              "posTag": "VERB"
+            },
+            {
+              "id": "w_act1_16",
+              "th": "ปาก",
+              "en": "mouth",
+              "sk": "ústa",
+              "posTag": "OBJECT"
+            },
+            {
+              "id": "w_act1_17",
+              "th": "พยาน",
+              "en": "witness",
+              "sk": "svedok",
+              "posTag": "OBJECT"
+            }
+          ]
+        }
+      ],
+      "introText": "Inside the VIP hall at the market's edge, the scent of expensive Chinese cuisine barely masks the sharp smell of fresh bleach on the floor. Congressman Banyin \"Kamnan Nok\" recently hosted 24 police officers here. In the corner, Captain Siwakorn's shattered glass lies abandoned.",
+      "introTextSk": "Vo VIP sále na okraji trhoviska vôňa drahého čínskeho jedla sotva prekrýva ostrý pach čerstvého bielidla na podlahe. Poslanec Banyin „Kamnan Nok“ tu nedávno hostil 24 policajtov. V kúte leží opustený rozbitý pohár kapitána Siwakorna.",
+      "outroText": "The banquet was a deadly trap. The officers sealed the witnesses' lips, but in the chaos, the CCTV server was ripped out to bury the evidence.",
+      "outroTextSk": "Banket bol smrtiacou pascou. Policajti zapečatili svedkom ústa, no v chaose vytrhli server z bezpečnostných kamier, aby pochovali dôkazy.",
+      "linguisticTip": "OBEC Stage 1: Contrast live syllables (ending in -น, -ม, -ง) with dead syllables (ending in -ก, -บ, -ด).",
+      "linguisticTipSk": "OBEC Fáza 1: Porovnajte živé slabiky (končiace na -น, -ม, -ง) s mŕtvymi slabikami (končiace na -ก, -บ, -ด)."
+    },
+    {
+      "sceneId": "act1_alley_radio_box",
+      "title": "Chapter 4: The Khlong Server Recovery",
+      "titleSk": "Kapitola 4: Čierny kanál a utopený server",
+      "backgroundAsset": "assets/scenes/alley_radio_box.webp",
+      "connectedNodes": [
+        "act1_canal_dock_05"
+      ],
+      "hotspots": [
+        {
+          "id": "radio_kham_phuan_code",
+          "type": "KHAM_PHUAN_PUZZLE",
+          "requiredSpecialist": "PHONETIC_ANALYST",
+          "position": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "rawSlangPair": "นาช้ำ",
+          "decodedPair": "น้ำชา",
+          "explanationEn": "Spoonerism slang swapping vowel mantles: นาช้ำ (bruised field) inverted decodes to น้ำชา (tea / bribe payoff money).",
+          "explanationSk": "Spoonerizmus slang, ktorý vymieňa samohlásky: นาช้ำ (otlčené pole) sa invertovane dekóduje na น้ำชา (čaj / peniaze na úplatok)."
+        },
+        {
+          "id": "server_dialogue",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "บอสจ่ายค่าน้ำชาวันนี้",
+          "validCutIndices": [
+            3,
+            7,
+            15
+          ],
+          "forbiddenVowelFrameCuts": [],
+          "tokens": [
+            {
+              "id": "w_act1_18",
+              "th": "บอส",
+              "en": "Boss",
+              "sk": "Boss",
+              "posTag": "SUBJECT"
+            },
+            {
+              "id": "w_act1_19",
+              "th": "จ่าย",
+              "en": "pay",
+              "sk": "zaplatil",
+              "posTag": "VERB"
+            },
+            {
+              "id": "w_act1_20",
+              "th": "ค่าน้ำชา",
+              "en": "tea money bribe",
+              "sk": "úplatok čajové",
+              "posTag": "OBJECT"
+            },
+            {
+              "id": "w_act1_21",
+              "th": "วันนี้",
+              "en": "today",
+              "sk": "dnes",
+              "posTag": "TIME_PARTICLE"
+            }
+          ]
+        }
+      ],
+      "introText": "The murky, ink-black waters of the khlong reflect distant sirens. A police radio box buzzes nearby, intercepting scrambled communications while we dredge the heavy, waterlogged CCTV server onto the wooden dock.",
+      "introTextSk": "Mútne, atramentovo čierne vody kanála odrážajú vzdialené sirény. Neďaleko bzučí skrinka policajného rádia a zachytáva kódovanú komunikáciu, zatiaľ čo my na drevené mólo ťaháme ťažký, vodou nasiaknutý server z bezpečnostných kamier.",
+      "outroText": "The decoded spoonerism confirms our worst fears: the \"tea money\" has been paid. The corruption runs deep, orchestrating the cover-up from the shadows.",
+      "outroTextSk": "Dekódovaný spoonerizmus potvrdzuje naše najhoršie obavy: „čajové“ bolo zaplatené. Korupcia siaha hlboko a riadi utajovanie priamo z tieňov.",
+      "linguisticTip": "OBEC Stage 1: Decode Kham Phuan slang by swapping vowel mantles while keeping initial consonants.",
+      "linguisticTipSk": "OBEC Fáza 1: Dekódujte slang Kham Phuan výmenou samohláskových plášťov, pričom počiatočné spoluhlásky zostávajú na mieste."
+    },
+    {
+      "sceneId": "act1_canal_dock_05",
+      "title": "Chapter 5: The Smuggler's LINE Terminal",
+      "titleSk": "Kapitola 5: Terminál pašerákov a spis 2549",
+      "backgroundAsset": "assets/scenes/smuggler_terminal.webp",
+      "connectedNodes": [],
+      "hotspots": [
+        {
+          "id": "line_terminal_leak",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.3,
+            "y": 0.3
+          },
+          "rawContinuousThai": "อู่บางกอกซ่อมรถเมื่อวาน",
+          "validCutIndices": [
+            9,
+            13,
+            15
+          ],
+          "forbiddenVowelFrameCuts": [
+            15,
+            17
+          ],
+          "tokens": [
+            {
+              "id": "w_act1_22",
+              "th": "อู่บางกอก",
+              "en": "Bangkok Garage",
+              "enph": "uu baang-kook",
+              "sk": "Garáž Bangkok",
+              "skph": "ú báng-kók",
+              "posTag": "SUBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "อู่",
+                  "initial_consonant": "อ (o - mid class)",
+                  "vowel_pattern": "ู (long uu)",
+                  "final_consonant": "",
+                  "tone_mark": "่ (mai ek)",
+                  "transcribed_syllable": "uu",
+                  "transcribed_syllable_sk": "ú",
+                  "consonantToneClass": "mid"
+                },
+                {
+                  "raw_syllable": "บาง",
+                  "initial_consonant": "บ (b - mid class)",
+                  "vowel_pattern": "า (long aa)",
+                  "final_consonant": "ง (ng - live)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "baang",
+                  "transcribed_syllable_sk": "báng",
+                  "consonantToneClass": "mid"
+                },
+                {
+                  "raw_syllable": "กอก",
+                  "initial_consonant": "ก (k - mid class)",
+                  "vowel_pattern": "อ (long oo)",
+                  "final_consonant": "ก (k - dead)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "kook",
+                  "transcribed_syllable_sk": "kók",
+                  "consonantToneClass": "mid"
+                }
+              ]
+            },
+            {
+              "id": "w_act1_23",
+              "th": "ซ่อม",
+              "en": "repair",
+              "enph": "som",
+              "sk": "opravovala",
+              "skph": "som",
+              "posTag": "VERB",
+              "syllables": [
+                {
+                  "raw_syllable": "ซ่อม",
+                  "initial_consonant": "ซ (s - low class)",
+                  "vowel_pattern": "อ (long oo)",
+                  "final_consonant": "ม (m - live)",
+                  "tone_mark": "่ (mai ek)",
+                  "transcribed_syllable": "som",
+                  "transcribed_syllable_sk": "som",
+                  "consonantToneClass": "low"
+                }
+              ]
+            },
+            {
+              "id": "w_act1_24",
+              "th": "รถ",
+              "en": "car",
+              "enph": "rot",
+              "sk": "auto",
+              "skph": "rot",
+              "posTag": "OBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "รถ",
+                  "initial_consonant": "ร (r - low class)",
+                  "vowel_pattern": "o (short inherent)",
+                  "final_consonant": "ถ (th - dead)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "rot",
+                  "transcribed_syllable_sk": "rot",
+                  "consonantToneClass": "low"
+                }
+              ]
+            },
+            {
+              "id": "w_act1_25",
+              "th": "เมื่อวาน",
+              "en": "yesterday",
+              "enph": "muea-waan",
+              "sk": "včera",
+              "skph": "müa-wán",
+              "posTag": "TIME_PARTICLE",
+              "syllables": [
+                {
+                  "raw_syllable": "เมื่อ",
+                  "initial_consonant": "ม (m - low class)",
+                  "vowel_pattern": "เ-ือ (long muea)",
+                  "final_consonant": "",
+                  "tone_mark": "่ (mai ek)",
+                  "transcribed_syllable": "muea",
+                  "transcribed_syllable_sk": "müa",
+                  "consonantToneClass": "low"
+                },
+                {
+                  "raw_syllable": "วาน",
+                  "initial_consonant": "ว (w - low class)",
+                  "vowel_pattern": "า (long aa)",
+                  "final_consonant": "น (n - live)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "waan",
+                  "transcribed_syllable_sk": "wán",
+                  "consonantToneClass": "low"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dock_font_puzzle",
+          "type": "FONT_INSPECTOR_PUZZLE",
+          "requiredSpecialist": "STREET_FIXER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "corruptedFontText": "อู่ปางกอก",
+          "schoolFontReference": "อู่บางกอก",
+          "lookAlikeGroup": [
+            "บ",
+            "ป",
+            "ษ"
+          ],
+          "forgedCharIndex": 3,
+          "explanationEn": "In this headless neon font, the forger swapped บ (b - mid class) with ป (p - mid class, long upward tail).",
+          "explanationSk": "V tomto bezhlavom neónovom písme falšovateľ vymenil บ (b - stredná trieda) za ป (p - stredná trieda, dlhý chvost nahor)."
+        }
+      ],
+      "introText": "Beside the canal, hidden in a waterproof pouch, lies Captain Siwakorn's work phone. It's unlocked, revealing a highly sensitive LINE group chat and a chilling, encrypted reference to the cold case of 2549—the assassination of Congresswoman Kobkul.",
+      "introTextSk": "Pri kanáli leží vo vodotesnom puzdre ukrytý pracovný telefón kapitána Siwakorna. Je odomknutý a odhaľuje prísne tajný čet v sieti LINE a mrazivý, zašifrovaný odkaz na odložený prípad z roku 2549 – vraždu poslankyne Kobkul.",
+      "outroText": "The garage receipt was a cheap, manipulated forgery, proving the supercar was indeed on the road. Armed with these fragments of truth, we head to the neon transit hub.",
+      "outroTextSk": "Účtenka z garáže bol len lacný, zmanipulovaný falzifikát, ktorý dokazuje, že superšport bol skutočne na ceste. Vyzbrojení týmito úlomkami pravdy mierime do neónového dopravného uzla.",
+      "linguisticTip": "OBEC Stage 1: Identify Thai numerals (๒๕๔๙) and distinguish the short-tailed บ from the long-tailed ป in modern fonts.",
+      "linguisticTipSk": "OBEC Fáza 1: Identifikujte thajské číslice (๒๕๔๙) a rozlíšte บ s krátkym chvostom od ป s dlhým chvostom v moderných fontoch."
+    }
+  ]
+}

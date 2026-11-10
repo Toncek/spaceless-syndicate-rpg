@@ -1,0 +1,807 @@
+{
+  "caseId": "case_02_phantom_cargo",
+  "act": 2,
+  "district": "NEON_TRANSIT_HUB",
+  "obecStage": 2,
+  "title": "The Neon Transit Hub Conspiracy",
+  "titleSk": "Konšpirácia v Neónovom dopravnom uzle",
+  "storyIntro": "Act 2 Intro: The transit hub buzzes with illicit activity.",
+  "storyIntroSk": "Act 2 Intro SK: Dopravný uzol bzučí nezákonnou činnosťou.",
+  "storyOutro": "Act 2 Outro: The phantom cargo is intercepted.",
+  "storyOutroSk": "Act 2 Outro SK: Fantómový náklad je zachytený.",
+  "linguisticTip": "Act 2 Tip: Distinguish high and low class consonants to crack the code.",
+  "linguisticTipSk": "Act 2 Tip SK: Rozlišujte spoluhlásky vysokej a nízkej triedy, aby ste rozlúštili kód.",
+  "nodes": [
+    {
+      "sceneId": "act2_station_concourse",
+      "title": "Chapter 6: The 79 km/h Miracle",
+      "titleSk": "Kapitola 6: Zázrak 79 km/h",
+      "backgroundAsset": "assets/scenes/bang_sue_concourse.webp",
+      "connectedNodes": [
+        "act2_bus_depot_07"
+      ],
+      "hotspots": [
+        {
+          "id": "confused_transit_sign_06",
+          "type": "FONT_INSPECTOR_PUZZLE",
+          "requiredSpecialist": "STREET_FIXER",
+          "position": {
+            "x": 0.4,
+            "y": 0.3
+          },
+          "corruptedFontText": "ดวามเร็ว",
+          "schoolFontReference": "ความเร็ว",
+          "lookAlikeGroup": [
+            "ด",
+            "ค",
+            "ต"
+          ],
+          "forgedCharIndex": 0,
+          "explanationEn": "The loop of ค (kh - low class) is inverted to look like ด (d - mid class).",
+          "explanationSk": "Slučka písmena ค (kh) je obrátená, takže vyzerá ako ด (d)."
+        },
+        {
+          "id": "dialogue_06",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.6,
+            "y": 0.5
+          },
+          "rawContinuousThai": "เขาขับรถเร็วมากเมื่อคืน",
+          "validCutIndices": [
+            3,
+            6,
+            8,
+            15
+          ],
+          "forbiddenVowelFrameCuts": [
+            1,
+            9,
+            16
+          ],
+          "tokens": [
+            {
+              "id": "w_act2_01",
+              "th": "เขา",
+              "en": "he",
+              "enph": "khao",
+              "sk": "on",
+              "skph": "khao",
+              "posTag": "SUBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "เขา",
+                  "initial_consonant": "ข (kh - high class)",
+                  "vowel_pattern": "เ-า (ao compound)",
+                  "final_consonant": "",
+                  "tone_mark": "",
+                  "transcribed_syllable": "khao"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_02",
+              "th": "ขับ",
+              "en": "drive",
+              "enph": "khap",
+              "sk": "šoféroval",
+              "skph": "khap",
+              "posTag": "VERB",
+              "syllables": [
+                {
+                  "raw_syllable": "ขับ",
+                  "initial_consonant": "ข (kh - high class)",
+                  "vowel_pattern": "ั (short a)",
+                  "final_consonant": "บ (p - dead stop)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "khap"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_03",
+              "th": "รถ",
+              "en": "car",
+              "enph": "rot",
+              "sk": "auto",
+              "skph": "rot",
+              "posTag": "OBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "รถ",
+                  "initial_consonant": "ร (r - low class)",
+                  "vowel_pattern": "inherent o",
+                  "final_consonant": "ถ (t - dead stop)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "rot"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_04",
+              "th": "เร็วมาก",
+              "en": "very fast",
+              "enph": "reo mak",
+              "sk": "veľmi rýchlo",
+              "skph": "reo mak",
+              "posTag": "ADVERB",
+              "syllables": [
+                {
+                  "raw_syllable": "เร็ว",
+                  "initial_consonant": "ร (r - low class)",
+                  "vowel_pattern": "เ-็ (short e)",
+                  "final_consonant": "ว (w - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "reo"
+                },
+                {
+                  "raw_syllable": "มาก",
+                  "initial_consonant": "ม (m - low class)",
+                  "vowel_pattern": "า (long a)",
+                  "final_consonant": "ก (k - dead stop)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "mak"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_05",
+              "th": "เมื่อคืน",
+              "en": "last night",
+              "enph": "muea khuen",
+              "sk": "včera v noci",
+              "skph": "muea khuen",
+              "posTag": "TIME",
+              "syllables": [
+                {
+                  "raw_syllable": "เมื่อ",
+                  "initial_consonant": "ม (m - low class)",
+                  "vowel_pattern": "เ-ือ (uea compound)",
+                  "final_consonant": "",
+                  "tone_mark": "่ (mai ek)",
+                  "transcribed_syllable": "muea"
+                },
+                {
+                  "raw_syllable": "คืน",
+                  "initial_consonant": "ค (kh - low class)",
+                  "vowel_pattern": "ื (long ue)",
+                  "final_consonant": "น (n - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "khuen"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "introText": "Inside the highway toll camera control room near BTS Thonglor, the glow of monitors reveals a glaring discrepancy. The original radar clearly logged the supercar at 177 km/h. Yet the official report handed to the prosecutor miraculously reads 79 km/h, dodging a critical threshold.",
+      "introTextSk": "V riadiacom stredisku diaľničných kamier pri stanici BTS Thonglor žiara monitorov odhaľuje do očí bijúci nezrovnalosť. Pôvodný radar jasne zaznamenal superšport pri rýchlosti 177 km/h. No v oficiálnej správe odovzdanej prokurátorovi zázračne svieti 79 km/h, čím sa vyhýba kritickej hranici.",
+      "outroText": "The forensic commander and university expert deliberately altered the speed data. The digital forgery is undeniable, changing a fatal crash into a mere accident.",
+      "outroTextSk": "Forenzný veliteľ a univerzitný expert úmyselne zmenili údaje o rýchlosti. Digitálny falzifikát je nepopierateľný, mení smrteľnú zrážku na obyčajnú nehodu.",
+      "linguisticTip": "OBEC Stage 2: Distinguish the inward loop of ด (mid class) from the outward loop of ค (low class).",
+      "linguisticTipSk": "OBEC Fáza 2: Rozlíšte vnútornú slučku písmena ด (stredná trieda) od vonkajšej slučky písmena ค (nízka trieda)."
+    },
+    {
+      "sceneId": "act2_bus_depot_07",
+      "title": "Chapter 7: The Witness Who Saw 60 km/h",
+      "titleSk": "Kapitola 7: Svedok 60 km/h",
+      "backgroundAsset": "assets/scenes/bus_depot.webp",
+      "connectedNodes": [
+        "act2_station_concourse",
+        "act2_bts_cafe_08"
+      ],
+      "hotspots": [
+        {
+          "id": "font_puzzle_07",
+          "type": "FONT_INSPECTOR_PUZZLE",
+          "requiredSpecialist": "STREET_FIXER",
+          "position": {
+            "x": 0.3,
+            "y": 0.4
+          },
+          "corruptedFontText": "ซื่อตั๋วเชียงใหม่",
+          "schoolFontReference": "ซื้อตั๋วเชียงใหม่",
+          "lookAlikeGroup": [
+            "ข",
+            "ช",
+            "ซ"
+          ],
+          "forgedCharIndex": 2,
+          "explanationEn": "Tone mark is forged/incorrect",
+          "explanationSk": "Značka tónu je falošná"
+        },
+        {
+          "id": "dialogue_07",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.6,
+            "y": 0.5
+          },
+          "rawContinuousThai": "พยานโกหกตำรวจ",
+          "validCutIndices": [
+            4,
+            8
+          ],
+          "forbiddenVowelFrameCuts": [
+            5
+          ],
+          "tokens": [
+            {
+              "id": "w_act2_06",
+              "th": "พยาน",
+              "en": "witness",
+              "enph": "pha-yan",
+              "sk": "svedok",
+              "skph": "pha-yan",
+              "posTag": "SUBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "พ",
+                  "initial_consonant": "พ (ph - low class)",
+                  "vowel_pattern": "inherent a",
+                  "final_consonant": "",
+                  "tone_mark": "",
+                  "transcribed_syllable": "pha"
+                },
+                {
+                  "raw_syllable": "ยาน",
+                  "initial_consonant": "ย (y - low class)",
+                  "vowel_pattern": "า (long a)",
+                  "final_consonant": "น (n - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "yan"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_07",
+              "th": "โกหก",
+              "en": "lie",
+              "enph": "ko-hok",
+              "sk": "klame",
+              "skph": "ko-hok",
+              "posTag": "VERB",
+              "syllables": [
+                {
+                  "raw_syllable": "โก",
+                  "initial_consonant": "ก (k - mid class)",
+                  "vowel_pattern": "โ- (long o)",
+                  "final_consonant": "",
+                  "tone_mark": "",
+                  "transcribed_syllable": "ko"
+                },
+                {
+                  "raw_syllable": "หก",
+                  "initial_consonant": "ห (h - high class)",
+                  "vowel_pattern": "inherent o",
+                  "final_consonant": "ก (k - dead stop)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "hok"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_08",
+              "th": "ตำรวจ",
+              "en": "police",
+              "enph": "tam-ruat",
+              "sk": "polícii",
+              "skph": "tam-ruat",
+              "posTag": "OBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "ตำ",
+                  "initial_consonant": "ต (t - mid class)",
+                  "vowel_pattern": "ำ (am compound)",
+                  "final_consonant": "",
+                  "tone_mark": "",
+                  "transcribed_syllable": "tam"
+                },
+                {
+                  "raw_syllable": "รวจ",
+                  "initial_consonant": "ร (r - low class)",
+                  "vowel_pattern": "ัว (ua compound)",
+                  "final_consonant": "จ (t - dead stop)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "ruat"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "introText": "A new \"eyewitness\" named Jaruchart has suddenly appeared at the precinct, swearing he saw the supercar going only 60 km/h and that Captain Siwakorn jumped in front of it. But his transit ticket tells a different story about his whereabouts that night.",
+      "introTextSk": "Na policajnej stanici sa náhle objavil nový „očitý svedok“ menom Jaruchart. Prisahá, že videl superšport ísť iba 60 km/h a že kapitán Siwakorn mu sám skočil do cesty. Jeho cestovný lístok však hovorí iný príbeh o tom, kde bol v tú noc.",
+      "outroText": "Jaruchart was nowhere near the crash; he was at the Chiang Mai bus depot. He's a bought-and-paid-for liar planted to destroy the case.",
+      "outroTextSk": "Jaruchart nebol ani zďaleka pri nehode; bol v autobusovom depe do Chiang Mai. Je to podplatený klamár nasadený, aby zničil celý prípad.",
+      "linguisticTip": "OBEC Stage 2: Tell apart the visual triad ข (high class), ช (low class, top tail), and ซ (low class, broken head).",
+      "linguisticTipSk": "OBEC Fáza 2: Rozlišujte vizuálnu trojicu ข (vysoká trieda), ช (nízka trieda, horný chvost) a ซ (nízka trieda, zlomená hlava)."
+    },
+    {
+      "sceneId": "act2_bts_cafe_08",
+      "title": "Chapter 8: The LINE Bank Slip Forgery",
+      "titleSk": "Kapitola 8: Falošný bankový ústrižok",
+      "backgroundAsset": "assets/scenes/bts_cafe.webp",
+      "connectedNodes": [
+        "act2_bus_depot_07",
+        "act2_highway_ambush_09"
+      ],
+      "hotspots": [
+        {
+          "id": "font_puzzle_08",
+          "type": "FONT_INSPECTOR_PUZZLE",
+          "requiredSpecialist": "STREET_FIXER",
+          "position": {
+            "x": 0.4,
+            "y": 0.6
+          },
+          "corruptedFontText": "ฟากเงิน",
+          "schoolFontReference": "ฝากเงิน",
+          "lookAlikeGroup": [
+            "พ",
+            "ฟ",
+            "ผ",
+            "ฝ"
+          ],
+          "forgedCharIndex": 0,
+          "explanationEn": "Fake slip uses ฟ (f - low class) instead of ฝ (f - high class).",
+          "explanationSk": "Falošný ústrižok používa ฟ namiesto ฝ."
+        },
+        {
+          "id": "dialogue_08",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.7,
+            "y": 0.4
+          },
+          "rawContinuousThai": "พี่ชายฝากเงินเข้าบัญชี",
+          "validCutIndices": [
+            6,
+            9,
+            13
+          ],
+          "forbiddenVowelFrameCuts": [
+            10,
+            14
+          ],
+          "tokens": [
+            {
+              "id": "w_act2_09",
+              "th": "พี่ชาย",
+              "en": "older brother",
+              "enph": "phi-chai",
+              "sk": "starší brat",
+              "skph": "phi-chai",
+              "posTag": "SUBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "พี่",
+                  "initial_consonant": "พ (ph - low class)",
+                  "vowel_pattern": "ี (long i)",
+                  "final_consonant": "",
+                  "tone_mark": "่ (mai ek)",
+                  "transcribed_syllable": "phi"
+                },
+                {
+                  "raw_syllable": "ชาย",
+                  "initial_consonant": "ช (ch - low class)",
+                  "vowel_pattern": "า (long a)",
+                  "final_consonant": "ย (y - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "chai"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_10",
+              "th": "ฝาก",
+              "en": "deposit",
+              "enph": "fak",
+              "sk": "vložil",
+              "skph": "fak",
+              "posTag": "VERB",
+              "syllables": [
+                {
+                  "raw_syllable": "ฝาก",
+                  "initial_consonant": "ฝ (f - high class)",
+                  "vowel_pattern": "า (long a)",
+                  "final_consonant": "ก (k - dead stop)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "fak"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_11",
+              "th": "เงิน",
+              "en": "money",
+              "enph": "ngoen",
+              "sk": "peniaze",
+              "skph": "ngoen",
+              "posTag": "OBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "เงิน",
+                  "initial_consonant": "ง (ng - low class)",
+                  "vowel_pattern": "เ-ิ (short oe)",
+                  "final_consonant": "น (n - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "ngoen"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_12",
+              "th": "เข้าบัญชี",
+              "en": "into account",
+              "enph": "khao-ban-chi",
+              "sk": "na účet",
+              "skph": "khao-ban-chi",
+              "posTag": "PREPOSITION",
+              "syllables": [
+                {
+                  "raw_syllable": "เข้า",
+                  "initial_consonant": "ข (kh - high class)",
+                  "vowel_pattern": "เ-า (ao compound)",
+                  "final_consonant": "",
+                  "tone_mark": "้ (mai tho)",
+                  "transcribed_syllable": "khao"
+                },
+                {
+                  "raw_syllable": "บัญ",
+                  "initial_consonant": "บ (b - mid class)",
+                  "vowel_pattern": "ั (short a)",
+                  "final_consonant": "ญ (n - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "ban"
+                },
+                {
+                  "raw_syllable": "ชี",
+                  "initial_consonant": "ช (ch - low class)",
+                  "vowel_pattern": "ี (long i)",
+                  "final_consonant": "",
+                  "tone_mark": "",
+                  "transcribed_syllable": "chi"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "introText": "Before fleeing to Chiang Mai, Jaruchart met with Congressman Banyin's fixer at a hazy, neon-lit cafe tucked beneath the BTS station. The payoff was swift, disguised within a doctored LINE bank transfer slip.",
+      "introTextSk": "Pred útekom do Chiang Mai sa Jaruchart stretol so sprostredkovateľom poslanca Banyina v zadymenej, neónmi osvetlenej kaviarni pod stanicou BTS. Výplata prebehla rýchlo a bola maskovaná sfalšovaným bankovým ústrižkom v sieti LINE.",
+      "outroText": "The fake bank slip was meticulously altered to hide the money trail from the Anti-Corruption Commission. But the subtle spelling error gave them away.",
+      "outroTextSk": "Falošný bankový ústrižok bol precízne upravený, aby skryl finančnú stopu pred protikorupčnou komisiou. Drobná pravopisná chyba ich však prezradila.",
+      "linguisticTip": "OBEC Stage 2: Differentiate the high class pairs (ผ, ฝ - inward loop) from low class pairs (พ, ฟ - outward loop).",
+      "linguisticTipSk": "OBEC Fáza 2: Rozlišujte páry vysokej triedy (ผ, ฝ - vnútorná slučka) od párov nízkej triedy (พ, ฟ - vonkajšia slučka)."
+    },
+    {
+      "sceneId": "act2_highway_ambush_09",
+      "title": "Chapter 9: The Midnight Motorcycle Crash",
+      "titleSk": "Kapitola 9: Polnočná havária",
+      "backgroundAsset": "assets/scenes/highway_ambush.webp",
+      "connectedNodes": [
+        "act2_bts_cafe_08",
+        "act2_vibhavadi_footbridge_10"
+      ],
+      "hotspots": [
+        {
+          "id": "kham_phuan_09",
+          "type": "KHAM_PHUAN_PUZZLE",
+          "requiredSpecialist": "PHONETIC_ANALYST",
+          "position": {
+            "x": 0.5,
+            "y": 0.3
+          },
+          "rawSlangPair": "ซอนมื้อถือ",
+          "decodedPair": "ซ่อนมือถือ",
+          "explanationEn": "Spoonerism decodes slang.",
+          "explanationSk": "Slangový prešmyčka."
+        },
+        {
+          "id": "dialogue_09",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.6,
+            "y": 0.7
+          },
+          "rawContinuousThai": "คนร้ายตามฆ่าฉันที่ถนน",
+          "validCutIndices": [
+            6,
+            12,
+            15
+          ],
+          "forbiddenVowelFrameCuts": [],
+          "tokens": [
+            {
+              "id": "w_act2_13",
+              "th": "คนร้าย",
+              "en": "criminals",
+              "enph": "khon-rai",
+              "sk": "zločinci",
+              "skph": "khon-rai",
+              "posTag": "SUBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "คน",
+                  "initial_consonant": "ค (kh - low class)",
+                  "vowel_pattern": "inherent o",
+                  "final_consonant": "น (n - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "khon"
+                },
+                {
+                  "raw_syllable": "ร้าย",
+                  "initial_consonant": "ร (r - low class)",
+                  "vowel_pattern": "า (long a)",
+                  "final_consonant": "ย (y - live sonorant)",
+                  "tone_mark": "้ (mai tho)",
+                  "transcribed_syllable": "rai"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_14",
+              "th": "ตามฆ่า",
+              "en": "hunt to kill",
+              "enph": "tam-kha",
+              "sk": "prenasledujú a chcú zabiť",
+              "skph": "tam-kha",
+              "posTag": "VERB",
+              "syllables": [
+                {
+                  "raw_syllable": "ตาม",
+                  "initial_consonant": "ต (t - mid class)",
+                  "vowel_pattern": "า (long a)",
+                  "final_consonant": "ม (m - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "tam"
+                },
+                {
+                  "raw_syllable": "ฆ่า",
+                  "initial_consonant": "ฆ (kh - low class)",
+                  "vowel_pattern": "า (long a)",
+                  "final_consonant": "",
+                  "tone_mark": "่ (mai ek)",
+                  "transcribed_syllable": "kha"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_15",
+              "th": "ฉัน",
+              "en": "me",
+              "enph": "chan",
+              "sk": "mňa",
+              "skph": "chan",
+              "posTag": "OBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "ฉัน",
+                  "initial_consonant": "ฉ (ch - high class)",
+                  "vowel_pattern": "ั (short a)",
+                  "final_consonant": "น (n - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "chan"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_16",
+              "th": "ที่ถนน",
+              "en": "on the road",
+              "enph": "thi-tha-non",
+              "sk": "na ceste",
+              "skph": "thi-tha-non",
+              "posTag": "PLACE",
+              "syllables": [
+                {
+                  "raw_syllable": "ที่",
+                  "initial_consonant": "ท (th - low class)",
+                  "vowel_pattern": "ี (long i)",
+                  "final_consonant": "",
+                  "tone_mark": "่ (mai ek)",
+                  "transcribed_syllable": "thi"
+                },
+                {
+                  "raw_syllable": "ถ",
+                  "initial_consonant": "ถ (th - high class)",
+                  "vowel_pattern": "inherent a",
+                  "final_consonant": "",
+                  "tone_mark": "",
+                  "transcribed_syllable": "tha"
+                },
+                {
+                  "raw_syllable": "นน",
+                  "initial_consonant": "น (n - low class)",
+                  "vowel_pattern": "inherent o",
+                  "final_consonant": "น (n - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "non"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "introText": "The syndicate knows Jaruchart is a liability. Intercepted chatter points to a dark highway in Chiang Mai, where a staged motorcycle crash is about to permanently silence our only lead before the independent commission can reach him.",
+      "introTextSk": "Syndikát vie, že Jaruchart je pre nich hrozbou. Zachytená komunikácia ukazuje na tmavú diaľnicu v Chiang Mai, kde sa zinscenovaná havária motocykla chystá natrvalo umlčať našu jedinú stopu skôr, než sa k nemu dostane nezávislá komisia.",
+      "outroText": "We intercepted their radio command and aborted the ambush just in time. The assassins weren't just after his life; they were targeting his phone's SIM card.",
+      "outroTextSk": "Zachytili sme ich rádiový príkaz a prekazili sme pascu práve včas. Vrahom nešlo len o jeho život; cielili na SIM kartu v jeho telefóne.",
+      "linguisticTip": "OBEC Stage 2: Recognize minimal pairs contrasting high class (rising tone) and low class (mid tone), like ขา vs. คา.",
+      "linguisticTipSk": "OBEC Fáza 2: Rozpoznajte minimálne páry, ktoré dávajú do kontrastu vysokú triedu (stúpavý tón) a nízku triedu (stredný tón), ako napríklad ขา a คา."
+    },
+    {
+      "sceneId": "act2_vibhavadi_footbridge_10",
+      "title": "Chapter 10: The Footbridge Ghost of 2549",
+      "titleSk": "Kapitola 10: Duch nadchodu 2549",
+      "backgroundAsset": "assets/scenes/vibhavadi_footbridge.webp",
+      "connectedNodes": [
+        "act2_highway_ambush_09"
+      ],
+      "hotspots": [
+        {
+          "id": "font_puzzle_10",
+          "type": "FONT_INSPECTOR_PUZZLE",
+          "requiredSpecialist": "STREET_FIXER",
+          "position": {
+            "x": 0.5,
+            "y": 0.2
+          },
+          "corruptedFontText": "ดวามจริง",
+          "schoolFontReference": "ความจริง",
+          "lookAlikeGroup": [
+            "ด",
+            "ต",
+            "ค"
+          ],
+          "forgedCharIndex": 0,
+          "explanationEn": "Another font inversion for ด/ค.",
+          "explanationSk": "Ďalšia inverzia písma pre ด/ค."
+        },
+        {
+          "id": "dialogue_10",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.3,
+            "y": 0.8
+          },
+          "rawContinuousThai": "ลุงขับแท็กซี่ชนรถถัง",
+          "validCutIndices": [
+            3,
+            6,
+            13,
+            15
+          ],
+          "forbiddenVowelFrameCuts": [
+            7
+          ],
+          "tokens": [
+            {
+              "id": "w_act2_17",
+              "th": "ลุง",
+              "en": "uncle",
+              "enph": "lung",
+              "sk": "strýko",
+              "skph": "lung",
+              "posTag": "SUBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "ลุง",
+                  "initial_consonant": "ล (l - low class)",
+                  "vowel_pattern": "ุ (short u)",
+                  "final_consonant": "ง (ng - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "lung"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_18",
+              "th": "ขับ",
+              "en": "drove",
+              "enph": "khap",
+              "sk": "šoféroval",
+              "skph": "khap",
+              "posTag": "VERB",
+              "syllables": [
+                {
+                  "raw_syllable": "ขับ",
+                  "initial_consonant": "ข (kh - high class)",
+                  "vowel_pattern": "ั (short a)",
+                  "final_consonant": "บ (p - dead stop)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "khap"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_19",
+              "th": "แท็กซี่",
+              "en": "taxi",
+              "enph": "thaek-si",
+              "sk": "taxík",
+              "skph": "thaek-si",
+              "posTag": "OBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "แท็ก",
+                  "initial_consonant": "ท (th - low class)",
+                  "vowel_pattern": "แ-็ (short ae)",
+                  "final_consonant": "ก (k - dead stop)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "thaek"
+                },
+                {
+                  "raw_syllable": "ซี่",
+                  "initial_consonant": "ซ (s - low class)",
+                  "vowel_pattern": "ี (long i)",
+                  "final_consonant": "",
+                  "tone_mark": "่ (mai ek)",
+                  "transcribed_syllable": "si"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_20",
+              "th": "ชน",
+              "en": "crashed into",
+              "enph": "chon",
+              "sk": "narazil do",
+              "skph": "chon",
+              "posTag": "VERB",
+              "syllables": [
+                {
+                  "raw_syllable": "ชน",
+                  "initial_consonant": "ช (ch - low class)",
+                  "vowel_pattern": "inherent o",
+                  "final_consonant": "น (n - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "chon"
+                }
+              ]
+            },
+            {
+              "id": "w_act2_21",
+              "th": "รถถัง",
+              "en": "tank",
+              "enph": "rot-thang",
+              "sk": "tanku",
+              "skph": "rot-thang",
+              "posTag": "OBJECT",
+              "syllables": [
+                {
+                  "raw_syllable": "รถ",
+                  "initial_consonant": "ร (r - low class)",
+                  "vowel_pattern": "inherent o",
+                  "final_consonant": "ถ (t - dead stop)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "rot"
+                },
+                {
+                  "raw_syllable": "ถัง",
+                  "initial_consonant": "ถ (th - high class)",
+                  "vowel_pattern": "ั (short a)",
+                  "final_consonant": "ง (ng - live sonorant)",
+                  "tone_mark": "",
+                  "transcribed_syllable": "thang"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "introText": "At the bleak end of the transit hub, a deserted footbridge spans the roaring eight-lane Vibhavadi highway. This is the exact spot where taxi driver Uncle Nuam's body was found in 2549 after his taxi hit a tank—a cold case Captain Siwakorn was secretly resurrecting.",
+      "introTextSk": "Na pochmúrnom konci dopravného uzla sa klenie opustený nadchod pre peších nad hlučnou osemprúdovou diaľnicou Vibhavadi. Toto je presne to miesto, kde v roku 2549 našli telo taxikára strýka Nuama po tom, čo jeho taxík narazil do tanku – odložený prípad, ktorý kapitán Siwakorn tajne oživoval.",
+      "outroText": "Uncle Nuam's \"suicide note\" was forged by Banyin's construction firm. The dark truth behind the 2549 assassination of Congresswoman Kobkul is finally emerging from the shadows.",
+      "outroTextSk": "List na rozlúčku strýka Nuama sfalšovala Banyinova stavebná firma. Temná pravda o vražde poslankyne Kobkul z roku 2549 sa konečne vynára z tieňov.",
+      "linguisticTip": "OBEC Stage 2: Synthesize all three Traiyang classes and check for font misprints among lookalikes like ด, ต, and ค.",
+      "linguisticTipSk": "OBEC Fáza 2: Syntetizujte všetky tri triedy Traiyang a skontrolujte chyby tlače medzi podobnými znakmi, ako sú ด, ต a ค."
+    }
+  ]
+}
