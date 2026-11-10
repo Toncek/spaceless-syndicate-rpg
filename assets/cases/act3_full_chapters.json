@@ -1,0 +1,419 @@
+{
+  "caseId": "case_03_broadcast_tower",
+  "act": 3,
+  "district": "BROADCAST_TOWER",
+  "obecStage": 3,
+  "title": "The Broadcast Tower Cover-Up",
+  "titleSk": "Kamufláž vo Vysielacej veži",
+  "nodes": [
+    {
+      "sceneId": "act3_relay_antenna_11",
+      "title": "Chapter 11: Bullets in the Cement",
+      "titleSk": "Kapitola 11: Zbrane v cemente",
+      "backgroundAsset": "assets/scenes/act3_relay_antenna_11.webp",
+      "connectedNodes": [
+        "act3_live_studio_12"
+      ],
+      "hotspots": [
+        {
+          "id": "kp_11",
+          "type": "KHAM_PHUAN_PUZZLE",
+          "requiredSpecialist": "PHONETIC_ANALYST",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawSlangPair": "ปูในป่าน",
+          "decodedPair": "ปืนในปูน",
+          "explanationEn": "Rifles hidden inside cement trucks",
+          "explanationSk": "Pušky ukryté v cisternách s cementom"
+        },
+        {
+          "id": "sd_11",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "ทหารบกถือปืนแบกปูนไปโบกตึก",
+          "validCutIndices": [
+            6,
+            12,
+            18
+          ],
+          "forbiddenVowelFrameCuts": [
+            13,
+            19,
+            21
+          ],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "ทหารบก",
+              "en": "army soldier",
+              "sk": "pozemný vojak",
+              "enph": "tha-haan bok",
+              "skph": "tha-haan bok"
+            },
+            {
+              "id": "t2",
+              "th": "ถือปืน",
+              "en": "holds a gun",
+              "sk": "drží zbraň",
+              "enph": "thue puen",
+              "skph": "thue puen"
+            },
+            {
+              "id": "t3",
+              "th": "แบกปูน",
+              "en": "carries cement",
+              "sk": "nesie cement",
+              "enph": "baek puun",
+              "skph": "baek puun"
+            },
+            {
+              "id": "t4",
+              "th": "ไปโบกตึก",
+              "en": "to plaster the building",
+              "sk": "omietnuť budovu",
+              "enph": "pai book tuek",
+              "skph": "pai book tuek"
+            }
+          ]
+        }
+      ],
+      "introductionEn": "Construction companies owned by MP Banyin are using a pirate radio relay on the Broadcast Tower to coordinate the transport of illegal M16 rifles from the 2549 murder of MP Kobkul, hidden in cement trucks for state highways.",
+      "introductionSk": "Stavebné firmy poslanca Banyina využívajú pirátske rádiové relé na Vysielacej veži na koordináciu prepravy nelegálnych zbraní M16 z vraždy poslankyne Kobkul v roku 2549, ktoré sú ukryté v cisternách s cementom pre štátne diaľnice.",
+      "fieldNotesEn": "Linguistic anomalies found in the local thug's speech patterns. The use of Kham Phuan slang indicates a deeper criminal network.",
+      "fieldNotesSk": "Lingvistické anomálie nájdené vo vyjadrovaní miestneho zločinca. Použitie slangu Kham Phuan naznačuje hlbšiu kriminálnu sieť.",
+      "cliffhangerEn": "But the cement was just the beginning. The real broadcast is about to go live.",
+      "cliffhangerSk": "Ale cement bol len začiatok. Skutočné vysielanie sa práve začína."
+    },
+    {
+      "sceneId": "act3_live_studio_12",
+      "title": "Chapter 12: Live On Air Confession",
+      "titleSk": "Kapitola 12: Priznanie v priamom prenose",
+      "backgroundAsset": "assets/scenes/act3_live_studio_12.webp",
+      "connectedNodes": [
+        "act3_forensic_lab_13"
+      ],
+      "hotspots": [
+        {
+          "id": "sd_12",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "อดีตสส.ยิงตำรวจตาย",
+          "validCutIndices": [
+            7,
+            10,
+            15
+          ],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "อดีตสส.",
+              "en": "former MP",
+              "sk": "bývalý poslanec",
+              "enph": "a-diit so-so",
+              "skph": "a-diit so-so"
+            },
+            {
+              "id": "t2",
+              "th": "ยิง",
+              "en": "shot",
+              "sk": "zastrelil",
+              "enph": "ying",
+              "skph": "ying"
+            },
+            {
+              "id": "t3",
+              "th": "ตำรวจ",
+              "en": "police officer",
+              "sk": "policajta",
+              "enph": "tam-ruat",
+              "skph": "tam-ruat"
+            },
+            {
+              "id": "t4",
+              "th": "ตาย",
+              "en": "dead",
+              "sk": "na smrť",
+              "enph": "taai",
+              "skph": "taai"
+            }
+          ]
+        },
+        {
+          "id": "kp_12",
+          "type": "KHAM_PHUAN_PUZZLE",
+          "requiredSpecialist": "PHONETIC_ANALYST",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawSlangPair": "เสือใส่เสื้อ",
+          "decodedPair": "เสื้อใต้เสื่อ",
+          "explanationEn": "Tone minimal triad: เสือ (tiger, rising), เสื่อ (mat, low), เสื้อ (vest, falling)",
+          "explanationSk": "Tónová trojica: เสือ (tiger), เสื่อ (rohož), เสื้อ (vesta)"
+        }
+      ],
+      "introductionEn": "Former MP Chalong, after a shootout in the parking lot, calls directly into a live YouTube broadcast, confessing to the shooting but claiming self-defense.",
+      "introductionSk": "Bývalý poslanec Chalong po prestrelke na parkovisku zavolá priamo do živého YouTube vysielania, kde sa prizná k streľbe, no tvrdí, že šlo o sebaobranu.",
+      "fieldNotesEn": "The confession seems scripted, but the phonetic slips reveal the speaker's true origin.",
+      "fieldNotesSk": "Priznanie sa zdá byť vopred pripravené, ale fonetické prešľapy odhaľujú skutočný pôvod hovorcu.",
+      "cliffhangerEn": "The transmission was cut short. Who pulled the plug?",
+      "cliffhangerSk": "Vysielanie bolo prerušené. Kto vytiahol kábel zo zásuvky?"
+    },
+    {
+      "sceneId": "act3_forensic_lab_13",
+      "title": "Chapter 13: The Expired Cocaine Sample",
+      "titleSk": "Kapitola 13: Premlčaná vzorka",
+      "backgroundAsset": "assets/scenes/act3_forensic_lab_13.webp",
+      "connectedNodes": [
+        "act3_interpol_desk_14"
+      ],
+      "hotspots": [
+        {
+          "id": "fi_13",
+          "type": "FONT_INSPECTOR_PUZZLE",
+          "requiredSpecialist": "STREET_FIXER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "corruptedFontText": "ยาบิด",
+          "schoolFontReference": "ยาพิษ",
+          "lookAlikeGroup": [
+            "บ",
+            "ป",
+            "ษ"
+          ],
+          "forgedCharIndex": 2,
+          "explanationEn": "Forged toxicology report hiding cocaine",
+          "explanationSk": "Sfalšovaná toxikológia na skrytie kokaínu"
+        },
+        {
+          "id": "sd_13",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "หมอซ่อนผลตรวจเลือดสีขาว",
+          "validCutIndices": [
+            3,
+            7,
+            18
+          ],
+          "forbiddenVowelFrameCuts": [
+            15
+          ],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "หมอ",
+              "en": "doctor",
+              "sk": "lekár",
+              "enph": "moo",
+              "skph": "moo"
+            },
+            {
+              "id": "t2",
+              "th": "ซ่อน",
+              "en": "hid",
+              "sk": "ukryl",
+              "enph": "soon",
+              "skph": "soon"
+            },
+            {
+              "id": "t3",
+              "th": "ผลตรวจเลือด",
+              "en": "blood test result",
+              "sk": "výsledok krvného testu",
+              "enph": "phon truat lueat",
+              "skph": "phon truat lueat"
+            },
+            {
+              "id": "t4",
+              "th": "สีขาว",
+              "en": "white powder",
+              "sk": "biela farba",
+              "enph": "sii khaao",
+              "skph": "sii khaao"
+            }
+          ]
+        }
+      ],
+      "introductionEn": "The team infiltrates the Forensic Science building. Boss Kraiwat's blood sample showed traces of cocaine, but the team altered the date and chemical classification so the statute of limitations expires before trial.",
+      "introductionSk": "Tím preniká do budovy Forenznej vedy. V krvnej vzorke Bossa Kraiwata sa našli stopy kokaínu, no tím prepísal dátum a chemickú klasifikáciu, aby obvinenie vypršalo pred súdom.",
+      "fieldNotesEn": "Analysis of the forged documents shows a clear substitution of characters. A classic 'b' for 'p' switch.",
+      "fieldNotesSk": "Analýza sfalšovaných dokumentov ukazuje jasnú zámenu znakov. Klasická výmena 'b' za 'p'.",
+      "cliffhangerEn": "The evidence has expired, but the trail is hotter than ever.",
+      "cliffhangerSk": "Dôkazy vypršali, ale stopa je horúcejšia ako kedykoľvek predtým."
+    },
+    {
+      "sceneId": "act3_interpol_desk_14",
+      "title": "Chapter 14: The Vanishing Red Notice",
+      "titleSk": "Kapitola 14: Miznúci obežník Interpolu",
+      "backgroundAsset": "assets/scenes/act3_interpol_desk_14.webp",
+      "connectedNodes": [
+        "act3_prosecutor_office_15"
+      ],
+      "hotspots": [
+        {
+          "id": "kp_14",
+          "type": "KHAM_PHUAN_PUZZLE",
+          "requiredSpecialist": "PHONETIC_ANALYST",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawSlangPair": "บินไห",
+          "decodedPair": "ใบหนี",
+          "explanationEn": "Interpol Red Notice clearance code",
+          "explanationSk": "Kód priepustky na útek z Interpolu"
+        },
+        {
+          "id": "sd_14",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "ผู้ใหญ่สั่งให้ลบหมายจับไปไกล",
+          "validCutIndices": [
+            7,
+            14,
+            23
+          ],
+          "forbiddenVowelFrameCuts": [
+            4,
+            12,
+            24,
+            26
+          ],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "ผู้ใหญ่",
+              "en": "VIP official",
+              "sk": "vysoký funkcionár",
+              "enph": "phuu-yai",
+              "skph": "phuu-yai"
+            },
+            {
+              "id": "t2",
+              "th": "สั่งให้",
+              "en": "ordered to",
+              "sk": "nariadil",
+              "enph": "sang hai",
+              "skph": "sang hai"
+            },
+            {
+              "id": "t3",
+              "th": "ลบหมายจับ",
+              "en": "delete arrest warrant",
+              "sk": "vymazať zatykač",
+              "enph": "lop maai-chap",
+              "skph": "lop maai-chap"
+            },
+            {
+              "id": "t4",
+              "th": "ไปไกล",
+              "en": "flee far away",
+              "sk": "utiecť ďaleko",
+              "enph": "pai klai",
+              "skph": "pai klai"
+            }
+          ]
+        }
+      ],
+      "introductionEn": "At the international comms hub, the team discovers an honest officer repeatedly requested an Interpol Red Notice for Boss Kraiwat, but superiors transferred him and deleted the notice.",
+      "introductionSk": "Na medzinárodnom komunikačnom uzle zisťuje tím, že poctivý policajt žiadal o červený obežník Interpolu na Bossa Kraiwata, no nadriadení ho preložili a obežník vymazali.",
+      "fieldNotesEn": "The deleted logs contain fragments of Thai syntax that suggest an order from a high-ranking official.",
+      "fieldNotesSk": "Zmazané logy obsahujú fragmenty thajskej syntaxe, ktoré naznačujú príkaz od vysoko postaveného úradníka.",
+      "cliffhangerEn": "The red notice is gone, but someone left a physical copy behind.",
+      "cliffhangerSk": "Červený obežník je preč, ale niekto tu nechal fyzickú kópiu."
+    },
+    {
+      "sceneId": "act3_prosecutor_office_15",
+      "title": "Chapter 15: The Prosecutor's Drop Order",
+      "titleSk": "Kapitola 15: Zrušenie obžaloby",
+      "backgroundAsset": "assets/scenes/act3_prosecutor_office_15.webp",
+      "connectedNodes": [],
+      "hotspots": [
+        {
+          "id": "sd_15",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "หยุดคดีหรือพี่ชายตาย",
+          "validCutIndices": [
+            4,
+            7,
+            11,
+            17
+          ],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "หยุด",
+              "en": "stop",
+              "sk": "zastav",
+              "enph": "yut",
+              "skph": "yut"
+            },
+            {
+              "id": "t2",
+              "th": "คดี",
+              "en": "the case",
+              "sk": "prípad",
+              "enph": "kha-dii",
+              "skph": "kha-dii"
+            },
+            {
+              "id": "t3",
+              "th": "หรือ",
+              "en": "or else",
+              "sk": "inak",
+              "enph": "rue",
+              "skph": "rue"
+            },
+            {
+              "id": "t4",
+              "th": "พี่ชาย",
+              "en": "older brother",
+              "sk": "starší brat",
+              "enph": "phii-chaai",
+              "skph": "phii-chaai"
+            },
+            {
+              "id": "t5",
+              "th": "ตาย",
+              "en": "dies",
+              "sk": "zomrie",
+              "enph": "taai",
+              "skph": "taai"
+            }
+          ]
+        }
+      ],
+      "introductionEn": "The team finds a signed order dropping all charges against Vorakarn. Simultaneously, an emergency report arrives: MP Banyin kidnapped the older brother of Judge Panida, who is investigating the 2549 murder.",
+      "introductionSk": "Tím nachádza podpísané uznesenie o zrušení všetkých obvinení voči Vorakarnovi. Zároveň prichádza hlásenie: poslanec Banyin dal uniesť staršieho brata sudkyne Panidy, ktorá vyšetruje vraždu z r. 2549.",
+      "fieldNotesEn": "A spaceless threat was decoded from the drop order. The message is clear: stop or else.",
+      "fieldNotesSk": "Z príkazu na zrušenie bola dekódovaná hrozba bez medzier. Správa je jasná: zastavte to, inak...",
+      "cliffhangerEn": "The case is officially closed, but for the Syndicate, it's just the opening move.",
+      "cliffhangerSk": "Prípad je oficiálne uzavretý, ale pre Syndikát je to len úvodný ťah."
+    }
+  ]
+}
