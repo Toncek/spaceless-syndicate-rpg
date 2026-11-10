@@ -1,0 +1,415 @@
+{
+  "caseId": "case_04_wat_molilok",
+  "act": 4,
+  "district": "WAT_MOLILOK_SANCTUARY",
+  "obecStage": 4,
+  "title": "The Sanctuary of Silent Marks",
+  "titleSk": "Svätyňa tichých znakov Wat Molilok",
+  "nodes": [
+    {
+      "sceneId": "act4_temple_gate_16",
+      "title": "Chapter 16: The Temple Donor Stele",
+      "titleSk": "Kapitola 16: Stéla darcov chrámu",
+      "backgroundAsset": "assets/scenes/wat_molilok_gate.webp",
+      "connectedNodes": [
+        "act4_abbot_vault_17"
+      ],
+      "hotspots": [
+        {
+          "id": "stele_dialogue",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "นักการเมืองบริจาคเงินที่วัดโมฬีโลก",
+          "validCutIndices": [
+            11,
+            17,
+            21
+          ],
+          "forbiddenVowelFrameCuts": [
+            7,
+            18,
+            27,
+            31
+          ],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "นักการเมือง",
+              "en": "politician",
+              "enph": "nak-kaan-mueang",
+              "sk": "politik",
+              "skph": "nak-kaan-mueang"
+            },
+            {
+              "id": "t2",
+              "th": "บริจาค",
+              "en": "donated",
+              "enph": "bo-ri-chaak",
+              "sk": "daroval",
+              "skph": "bo-ri-chaak"
+            },
+            {
+              "id": "t3",
+              "th": "เงิน",
+              "en": "money",
+              "enph": "ngoen",
+              "sk": "peniaze",
+              "skph": "ngoen"
+            },
+            {
+              "id": "t4",
+              "th": "ที่วัดโมฬีโลก",
+              "en": "at Wat Molilok",
+              "enph": "thii Wat Moo-lii-look",
+              "sk": "v chráme Wat Molilok",
+              "skph": "thii Wat Moo-lii-look"
+            }
+          ]
+        }
+      ],
+      "introductionEn": "The team arrives at Wat Molilok's river gate. The marble stele lists the biggest donors—first is the Kraiwat family and MP Banyin with a donation from May 2549, the exact week MP Kobkul was murdered.",
+      "introductionSk": "Tím prichádza k riečnej bráne chrámu Wat Molilok. Na stéle sú mená najväčších darcov – na prvom mieste rodina Kraiwat a poslanec Banyin s darom z mája 2549, týždňa vraždy poslankyne Kobkul.",
+      "fieldNotesEn": "The spaceless Thai string on the stele masks a recent political donation that matches the missing funds.",
+      "fieldNotesSk": "Thajský reťazec bez medzier na stéle maskuje nedávny politický dar, ktorý sa zhoduje s chýbajúcimi prostriedkami.",
+      "cliffhangerEn": "The money trail leads directly into the abbot's private vault.",
+      "cliffhangerSk": "Stopa peňazí vedie priamo do súkromného trezoru opáta."
+    },
+    {
+      "sceneId": "act4_abbot_vault_17",
+      "title": "Chapter 17: The Silent Karant Ledger",
+      "titleSk": "Kapitola 17: Kniha tichých znakov",
+      "backgroundAsset": "assets/scenes/abbot_vault.webp",
+      "connectedNodes": [
+        "act4_temple_gate_16",
+        "act4_bell_tower_cell_18"
+      ],
+      "hotspots": [
+        {
+          "id": "ledger_dialogue",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "คนบริสุทธิ์ส่งหลักฐานทางโทรศัพท์",
+          "validCutIndices": [
+            11,
+            14,
+            21
+          ],
+          "forbiddenVowelFrameCuts": [
+            25
+          ],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "คนบริสุทธิ์",
+              "en": "innocent person",
+              "enph": "khon bo-ri-sut",
+              "sk": "nevinný človek",
+              "skph": "khon bo-ri-sut"
+            },
+            {
+              "id": "t2",
+              "th": "ส่ง",
+              "en": "sent",
+              "enph": "song",
+              "sk": "poslal",
+              "skph": "song"
+            },
+            {
+              "id": "t3",
+              "th": "หลักฐาน",
+              "en": "evidence",
+              "enph": "lak-thaan",
+              "sk": "dôkaz",
+              "skph": "lak-thaan"
+            },
+            {
+              "id": "t4",
+              "th": "ทางโทรศัพท์",
+              "en": "by telephone",
+              "enph": "thaang thoo-ra-sap",
+              "sk": "cez telefón",
+              "skph": "thaang thoo-ra-sap"
+            }
+          ]
+        }
+      ],
+      "introductionEn": "In the temple library, the team finds the abbot's secret vault, where MP Banyin stored original share transfer contracts of the murdered billionaire and black accounting from state tenders.",
+      "introductionSk": "V chrámovej knižnici objaví tím tajný trezor opáta, v ktorom si poslanec Banyin uložil originály zmlúv o prevode akcií zavraždeného miliardára a čierne účtovníctvo zo štátnych tendrov.",
+      "fieldNotesEn": "A hidden message within the ledger uses silent Karant markers to obscure the sender of critical evidence.",
+      "fieldNotesSk": "Skrytá správa v účtovnej knihe používa tiché značky Karant na zatajenie odosielateľa kľúčového dôkazu.",
+      "cliffhangerEn": "The evidence is secured, but a muffled cry echoes from the bell tower.",
+      "cliffhangerSk": "Dôkazy sú v bezpečí, ale zo zvonice sa ozýva tlmený výkrik."
+    },
+    {
+      "sceneId": "act4_bell_tower_cell_18",
+      "title": "Chapter 18: The Hostage Beneath the Bell",
+      "titleSk": "Kapitola 18: Rukojemník pod zvonicou",
+      "backgroundAsset": "assets/scenes/bell_tower.webp",
+      "connectedNodes": [
+        "act4_abbot_vault_17",
+        "act4_river_pier_19"
+      ],
+      "hotspots": [
+        {
+          "id": "hostage_phuan",
+          "type": "KHAM_PHUAN_PUZZLE",
+          "requiredSpecialist": "PHONETIC_ANALYST",
+          "position": {
+            "x": 0.3,
+            "y": 0.5
+          },
+          "rawSlangPair": "ขานพยัง",
+          "decodedPair": "ขังพยาน",
+          "explanationEn": "Guards Kham Phuan code: imprison the witness",
+          "explanationSk": "Kód strážcov Kham Phuan: väzniť svedka"
+        },
+        {
+          "id": "hostage_dialogue",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.7,
+            "y": 0.5
+          },
+          "rawContinuousThai": "สส.บรรยินสั่งฆ่าสส.กอบกุลเมื่อปี๒๕๔๙",
+          "validCutIndices": [
+            9,
+            16,
+            25
+          ],
+          "forbiddenVowelFrameCuts": [
+            26
+          ],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "สส.บรรยิน",
+              "en": "MP Banyin",
+              "enph": "So-So Ban-yin",
+              "sk": "poslanec Banyin",
+              "skph": "So-So Ban-yin"
+            },
+            {
+              "id": "t2",
+              "th": "สั่งฆ่า",
+              "en": "ordered to kill",
+              "enph": "sang khaa",
+              "sk": "nariadil zabiť",
+              "skph": "sang khaa"
+            },
+            {
+              "id": "t3",
+              "th": "สส.กอบกุล",
+              "en": "MP Kobkul",
+              "enph": "So-So Kop-kun",
+              "sk": "poslankyňu Kobkul",
+              "skph": "So-So Kop-kun"
+            },
+            {
+              "id": "t4",
+              "th": "เมื่อปี๒๕๔๙",
+              "en": "in year 2549",
+              "enph": "muea pii 2549",
+              "sk": "v roku 2549",
+              "skph": "muea pii 2549"
+            }
+          ]
+        }
+      ],
+      "introductionEn": "Beneath the temple bell tower, the team finds Judge Panida's bound brother. The player has a chance to save the hostage by deciphering the guards' radio commands in time.",
+      "introductionSk": "Pod chrámovou zvonicou nachádza tím zviazaného brata sudkyne Panidy. Hráč má šancu rukojemníka zachrániť, ak včas dešifruje rádiové príkazy strážcov.",
+      "fieldNotesEn": "Guards are using Kham Phuan to communicate holding orders. The hostage's dialogue confirms an assassination order from 2549.",
+      "fieldNotesSk": "Strážcovia používajú Kham Phuan na komunikáciu príkazov na zadržanie. Dialóg rukojemníka potvrdzuje príkaz na atentát z roku 2549.",
+      "cliffhangerEn": "The hostage is free, but the mastermind is escaping by the river.",
+      "cliffhangerSk": "Rukojemník je voľný, ale hlavný organizátor uteká po rieke."
+    },
+    {
+      "sceneId": "act4_river_pier_19",
+      "title": "Chapter 19: Article 157 Showdown",
+      "titleSk": "Kapitola 19: Konfrontácia podľa § 157",
+      "backgroundAsset": "assets/scenes/river_pier.webp",
+      "connectedNodes": [
+        "act4_bell_tower_cell_18",
+        "act4_criminal_court_20"
+      ],
+      "hotspots": [
+        {
+          "id": "pier_font",
+          "type": "FONT_INSPECTOR_PUZZLE",
+          "requiredSpecialist": "STREET_FIXER",
+          "position": {
+            "x": 0.2,
+            "y": 0.5
+          },
+          "corruptedFontText": "บระเทศไทย",
+          "schoolFontReference": "ประเทศไทย",
+          "lookAlikeGroup": [
+            "บ",
+            "ป",
+            "ษ"
+          ],
+          "forgedCharIndex": 0,
+          "explanationEn": "Forged diplomatic passport for escape",
+          "explanationSk": "Sfalšovaný diplomatický pas na útek"
+        },
+        {
+          "id": "pier_phuan",
+          "type": "KHAM_PHUAN_PUZZLE",
+          "requiredSpecialist": "PHONETIC_ANALYST",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawSlangPair": "นาช้ำ",
+          "decodedPair": "น้ำชา",
+          "explanationEn": "Tea money / Bribe code",
+          "explanationSk": "Kód pre úplatok (čajové peniaze)"
+        },
+        {
+          "id": "pier_dialogue",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.8,
+            "y": 0.5
+          },
+          "rawContinuousThai": "เจ้าหน้าที่รัฐปฏิบัติหน้าที่โดยมิชอบตามมาตรา๑๕๗",
+          "validCutIndices": [
+            14,
+            28,
+            36
+          ],
+          "forbiddenVowelFrameCuts": [
+            1,
+            29
+          ],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "เจ้าหน้าที่รัฐ",
+              "en": "state official",
+              "enph": "chao-naa-thii rat",
+              "sk": "štátny úradník",
+              "skph": "chao-naa-thii rat"
+            },
+            {
+              "id": "t2",
+              "th": "ปฏิบัติหน้าที่",
+              "en": "performed duty",
+              "enph": "pa-ti-bat naa-thii",
+              "sk": "vykonával funkciu",
+              "skph": "pa-ti-bat naa-thii"
+            },
+            {
+              "id": "t3",
+              "th": "โดยมิชอบ",
+              "en": "unlawfully",
+              "enph": "dooi mi-choop",
+              "sk": "nezákonne",
+              "skph": "dooi mi-choop"
+            },
+            {
+              "id": "t4",
+              "th": "ตามมาตรา๑๕๗",
+              "en": "under Article 157",
+              "enph": "taam maat-traa 157",
+              "sk": "podľa § 157",
+              "skph": "taam maat-traa 157"
+            }
+          ]
+        }
+      ],
+      "introductionEn": "A direct confrontation occurs on Wat Molilok's river pier with MP Banyin, Vorakarn Kraiwat, and the corrupt prosecutor waiting for a private seaplane to Singapore.",
+      "introductionSk": "Na riečnom móle chrámu Wat Molilok dochádza k priamej konfrontácii s poslancom Banyinom, Vorakarnom a skorumpovaným prokurátorom, ktorí čakajú na hydroplán do Singapuru.",
+      "fieldNotesEn": "The forged signage at the pier uses a look-alike character. The intercepted Kham Phuan reveals the target is a state official violating Article 157.",
+      "fieldNotesSk": "Sfalšované značenie na móle používa podobný znak. Zachytený Kham Phuan odhaľuje, že cieľom je štátny úradník porušujúci § 157.",
+      "cliffhangerEn": "The arrest is made, but justice will only be served in the courtroom.",
+      "cliffhangerSk": "Zatknutie je vykonané, ale spravodlivosť bude nastolená až v súdnej sieni."
+    },
+    {
+      "sceneId": "act4_criminal_court_20",
+      "title": "Chapter 20: The Final Verdict",
+      "titleSk": "Kapitola 20: Záverečný rozsudok",
+      "backgroundAsset": "assets/scenes/criminal_court.webp",
+      "connectedNodes": [
+        "act4_river_pier_19"
+      ],
+      "hotspots": [
+        {
+          "id": "verdict_dialogue",
+          "type": "SPACELESS_DIALOGUE",
+          "requiredSpecialist": "CRYPTOGRAPHER",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "rawContinuousThai": "ความจริงเปิดเผยคนร้ายรับโทษประหารชีวิต",
+          "validCutIndices": [
+            8,
+            15,
+            21
+          ],
+          "forbiddenVowelFrameCuts": [
+            9,
+            12,
+            25
+          ],
+          "tokens": [
+            {
+              "id": "t1",
+              "th": "ความจริง",
+              "en": "the truth",
+              "enph": "khwaam-ching",
+              "sk": "pravda",
+              "skph": "khwaam-ching"
+            },
+            {
+              "id": "t2",
+              "th": "เปิดเผย",
+              "en": "is revealed",
+              "enph": "poet-phoei",
+              "sk": "je odhalená",
+              "skph": "poet-phoei"
+            },
+            {
+              "id": "t3",
+              "th": "คนร้าย",
+              "en": "the criminals",
+              "enph": "khon-raai",
+              "sk": "zločinci",
+              "skph": "khon-raai"
+            },
+            {
+              "id": "t4",
+              "th": "รับโทษประหารชีวิต",
+              "en": "receive the death sentence",
+              "enph": "rap thoot pra-haan-chii-wit",
+              "sk": "prijímajú trest smrti",
+              "skph": "rap thoot pra-haan-chii-wit"
+            }
+          ]
+        }
+      ],
+      "introductionEn": "The final chapter in the main courtroom of the Bangkok Criminal Court. MP Banyin sits with an ironic smile, while Vorakarn is brought in handcuffs. The final verdict summarizes all 20 chapters.",
+      "introductionSk": "Záverečná kapitola v pojednávacej sieni Trestného súdu v Bangkoku. Poslanec Banyin sedí s ironickým úsmevom, zatiaľ čo Vorakarna privedú v putách. Záverečný rozsudok zhrňuje celých 20 kapitol.",
+      "fieldNotesEn": "The final spaceless decryption reveals the ultimate truth: the criminals receive the death sentence.",
+      "fieldNotesSk": "Záverečné dešifrovanie bez medzier odhaľuje konečnú pravdu: zločinci dostanú trest smrti.",
+      "cliffhangerEn": "The gavel falls. The Spaceless Syndicate is broken, but in Bangkok, shadows always return.",
+      "cliffhangerSk": "Kladivko udrie. Syndikát je rozbitý, ale v Bangkoku sa tiene vždy vrátia."
+    }
+  ],
+  "storyIntro": "Act 4 Intro: The final showdown at Wat Molilok.",
+  "storyIntroSk": "Dejstvo 4 Úvod: Záverečné zúčtovanie vo Wat Molilok.",
+  "storyOutro": "Act 4 Outro: Justice is served, but shadows remain.",
+  "storyOutroSk": "Dejstvo 4 Záver: Spravodlivosti je učinené zadosť, ale tiene zostávajú.",
+  "linguisticTip": "Act 4 Tip: Master Kham Phuan and silent Karant.",
+  "linguisticTipSk": "Dejstvo 4 Tip: Zvládnite Kham Phuan a tichý Karant."
+}
