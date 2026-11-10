@@ -49,7 +49,7 @@ void main() {
             expect(hotspot.tokens, isNotEmpty);
             
             // Check that combined token th matches raw text length or contents
-            String combinedTh = hotspot.tokens!.map((t) => t.th).join();
+            String combinedTh = hotspot.tokens.map((t) => t.th).join();
             expect(combinedTh, hotspot.rawContinuousThai);
             
             expect(hotspot.validCutIndices, isNotEmpty);
