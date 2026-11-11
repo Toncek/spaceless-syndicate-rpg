@@ -5,6 +5,12 @@
   "obecStage": 4,
   "title": "The Sanctuary of Silent Marks",
   "titleSk": "Svätyňa tichých znakov Wat Molilok",
+  "storyIntro": "Beneath the rain-soaked spires of Wat Molilok, the 2549 donor stele, the abbot's silent Karant ledger, and the bell-tower hostage cell converge on the Chao Phraya river pier and the Bangkok Criminal Court.",
+  "storyIntroSk": "Pod dažďom zmáčanými vežami chrámu Wat Molilok sa stéla darcov z roku 2549, opátova účtovná kniha s tichými znakmi Karant a cela rukojemníka vo zvonici zbiehajú na riečnom móle Chao Phraya a v Trestnom súde v Bangkoku.",
+  "storyOutro": "At the Bangkok Criminal Court, the evidence gathered across all twenty chapters—and the fate of Judge Panida's brother—determines whether the Spaceless Syndicate faces full accountability or slips partly back into the shadows.",
+  "storyOutroSk": "Na Trestnom súde v Bangkoku dôkazy zhromaždené v priebehu všetkých dvadsiatich kapitol – a osud brata sudkyne Panidy – rozhodnú, či Syndikát bez medzier ponesie plnú zodpovednosť, alebo sa čiastočne vytratí späť do tieňov.",
+  "linguisticTip": "Act 4 Tip: Master Kham Phuan inversions, silent Karant (์) markers, and formal legal syntax under Article 157.",
+  "linguisticTipSk": "Dejstvo 4 Tip: Zvládnite inverzie Kham Phuan, tiché znaky Karant (์) a formálnu právnu syntax podľa § 157.",
   "nodes": [
     {
       "sceneId": "act4_temple_gate_16",
@@ -76,7 +82,121 @@
       "fieldNotesEn": "The spaceless Thai string on the stele masks a recent political donation that matches the missing funds.",
       "fieldNotesSk": "Thajský reťazec bez medzier na stéle maskuje nedávny politický dar, ktorý sa zhoduje s chýbajúcimi prostriedkami.",
       "cliffhangerEn": "The money trail leads directly into the abbot's private vault.",
-      "cliffhangerSk": "Stopa peňazí vedie priamo do súkromného trezoru opáta."
+      "cliffhangerSk": "Stopa peňazí vedie priamo do súkromného trezoru opáta.",
+      "learningObjectives": [
+        "segment_donor_stele_locative_clause",
+        "preserve_vowel_frames_in_mueang_ngoen_and_molilok"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch16_open_01",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "text": {
+            "en": "At Wat Molilok's river gate, the marble donor stele records a massive May 2549 endowment from MP Banyin and the Kraiwat family—registered the exact week MP Kobkul was assassinated.",
+            "sk": "Pri riečnej bráne chrámu Wat Molilok mramorová stéla darcov zaznamenáva obrovský dar z mája 2549 od poslanca Banyina a rodiny Kraiwat – zapísaný presne v týždni, keď bola zavraždená poslankyňa Kobkul."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch16_stele_inscription",
+          "speakerId": "temple_caretaker",
+          "speakerLabel": {
+            "en": "Wat Molilok Night Caretaker",
+            "sk": "Nočný správca chrámu Wat Molilok"
+          },
+          "thaiText": "นักการเมืองบริจาคเงินที่วัดโมฬีโลก",
+          "thaiTransliteration": "nak-kaan-mueang bo-ri-chaak ngoen thii Wat Moo-lii-look",
+          "stagedHints": [
+            {
+              "en": "Segment the inscription into Subject (นักการเมือง) + Verb (บริจาค) + Object (เงิน) + Locative phrase (ที่วัดโมฬีโลก).",
+              "sk": "Rozdeľ nápis na Podmet (นักการเมือง) + Prísudok (บริจาค) + Predmet (เงิน) + Miestne určenie (ที่วัดโมฬีโลก)."
+            },
+            {
+              "en": "Keep prefix vowel frames เ-ือ (เมือง), เ-ิ (เงิน), and โ- (โมฬีโลก) attached to their consonant cores.",
+              "sk": "Ponechaj predponové samohláskové rámce เ-ือ (เมือง), เ-ิ (เงิน) a โ- (โมฬีโลก) spojené s ich spoluhláskovými jadrami."
+            }
+          ],
+          "text": {
+            "en": "The caretaker whispers that Judge Panida's brother Arthit discovered the 2549 blood-money transfer hidden behind this very donation plaque before Banyin's guards dragged him up to the bell tower.",
+            "sk": "Správca šepká, že brat sudkyne Panidy Arthit objavil prevod krvavých peňazí z roku 2549 ukrytý presne za touto darovacou tabuľou skôr, než ho Banyinovi strážcovia odvliekli hore do zvonice."
+          }
+        },
+        {
+          "id": "ch16_callback_somsak_ping",
+          "speakerId": "noi",
+          "speakerLabel": {
+            "en": "Noi \"Echo\" (Phonetic Analyst)",
+            "sk": "Noi „Ozvena“ (Fonetická analytička)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "officer_protected",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Lt. Somsak's encrypted cell-tower trace pinpoints two guard radios inside the abbot's library vault just past the courtyard.",
+            "sk": "Šifrované lokalizovanie vysielača od poručíka Somsaka presne určuje dve vysielačky strážcov v opátovom knižničnom trezore hneď za nádvorím."
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch16_close_01",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "text": {
+            "en": "The 2549 stele serial numbers match the vault index inside the temple library. Let's crack the abbot's vault.",
+            "sk": "Sériové čísla zo stély z roku 2549 sa zhodujú s registrom trezoru v chrámovej knižnici. Poďme otvoriť opátov trezor."
+          }
+        }
+      ],
+      "choices": [],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch16_donor_stele",
+          "sourceSceneId": "act4_temple_gate_16",
+          "sourceHotspotId": "stele_dialogue",
+          "titleEn": "Wat Molilok 2549 Donor Stele Inscription (นักการเมืองบริจาคเงินที่วัดโมฬีโลก)",
+          "titleSk": "Nápis na stéle darcov chrámu Wat Molilok z r. 2549 (นักการเมืองบริจาคเงินที่วัดโมฬีโลก)",
+          "summaryEn": "Links MP Banyin and the Kraiwat family's May 2549 temple donation directly to the week of MP Kobkul's assassination.",
+          "summarySk": "Spája chrámový dar poslanca Banyina a rodiny Kraiwat z mája 2549 priamo s týždňom vraždy poslankyne Kobkul.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "banyin",
+            "vorakarn",
+            "kobkul"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch11_cement_weapons_relay"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act4_temple_gate_16"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act4_abbot_vault_17"
+        }
+      ],
+      "contentReview": {
+        "status": "needsThaiReview"
+      }
     },
     {
       "sceneId": "act4_abbot_vault_17",
@@ -146,7 +266,123 @@
       "fieldNotesEn": "A hidden message within the ledger uses silent Karant markers to obscure the sender of critical evidence.",
       "fieldNotesSk": "Skrytá správa v účtovnej knihe používa tiché značky Karant na zatajenie odosielateľa kľúčového dôkazu.",
       "cliffhangerEn": "The evidence is secured, but a muffled cry echoes from the bell tower.",
-      "cliffhangerSk": "Dôkazy sú v bezpečí, ale zo zvonice sa ozýva tlmený výkrik."
+      "cliffhangerSk": "Dôkazy sú v bezpečí, ale zo zvonice sa ozýva tlmený výkrik.",
+      "learningObjectives": [
+        "identify_silent_karant_markers_in_borisut_and_thorasap",
+        "segment_instrumental_phrase_thaang_thorasap"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch17_open_01",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "text": {
+            "en": "Inside the abbot's vault lies the master 'Silent Karant' ledger—connecting Captain Siwakorn's rice-stall delivery notes from Chapter 1 with Arthit's forged share-transfer audits.",
+            "sk": "V opátovom trezore leží hlavná účtovná kniha „Tichého Karantu“ – spájajúca poznámky kapitána Siwakorna zo stánku s ryžou z 1. kapitoly s Arthitovými auditmi sfalšovaných prevodov akcií."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch17_karant_ledger_note",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "thaiText": "คนบริสุทธิ์ส่งหลักฐานทางโทรศัพท์",
+          "thaiTransliteration": "khon bo-ri-sut song lak-thaan thaang thoo-ra-sap",
+          "stagedHints": [
+            {
+              "en": "Notice the silent Karant mark (์) on บริสุทธิ์ and โทรศัพท์—keep each word intact when placing laser cuts.",
+              "sk": "Všimni si tichý znak Karant (์) v slovách บริสุทธิ์ a โทรศัพท์ – pri rezoch laserom ponechaj každé slovo vcelku."
+            },
+            {
+              "en": "Do not cut inside the prefix vowel frame โ- of โทรศัพท์.",
+              "sk": "Nerež vo vnútri predponového samohláskového rámca โ- v slove โทรศัพท์."
+            }
+          ],
+          "text": {
+            "en": "Arthit's margin annotation proves Captain Siwakorn photographed this exact ledger on his canal-side phone before the midnight ambush.",
+            "sk": "Arthitova poznámka na okraji dokazuje, že kapitán Siwakorn odfotografoval presne túto účtovnú knihu na svoj telefón pri kanáli pred polnočným prepadnutím."
+          }
+        },
+        {
+          "id": "ch17_callback_somchai_ledger",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "somchai_trusted",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Because Somchai trusted us with his rice-stall delivery carbon paper in Chapter 1, the torn page edges match this vault ledger millimeter for millimeter!",
+            "sk": "Keďže nám Somchai v 1. kapitole zveril kopírovací papier zo stánku s ryžou, vytrhnuté okraje strán sa na milimeter zhodujú s touto knihou z trezoru!"
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch17_close_01",
+          "speakerId": "noi",
+          "speakerLabel": {
+            "en": "Noi \"Echo\" (Phonetic Analyst)",
+            "sk": "Noi „Ozvena“ (Fonetická analytička)"
+          },
+          "text": {
+            "en": "A muffled shout just echoed from the bell tower above—and the guards are transmitting a Kham Phuan execution order!",
+            "sk": "Zo zvonice nad nami sa práve ozval tlmený výkrik – a strážcovia vysielajú rozkaz v slangu Kham Phuan!"
+          }
+        }
+      ],
+      "choices": [],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch17_karant_ledger",
+          "sourceSceneId": "act4_abbot_vault_17",
+          "sourceHotspotId": "ledger_dialogue",
+          "titleEn": "Abbot's Silent Karant Black Ledger (คนบริสุทธิ์ส่งหลักฐานทางโทรศัพท์)",
+          "titleSk": "Opátova čierna účtovná kniha Tichého Karantu (คนบริสุทธิ์ส่งหลักฐานทางโทรศัพท์)",
+          "summaryEn": "Original share-transfer contracts and state-tender bribes linking MP Banyin, Vorakarn Kraiwat, and Captain Siwakorn's phone leak.",
+          "summarySk": "Originály zmlúv o prevode akcií a úplatkov zo štátnych tendrov spájajúce poslanca Banyina, Vorakarna Kraiwata a únik z telefónu kapitána Siwakorna.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "banyin",
+            "vorakarn",
+            "siwakorn",
+            "arthit"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch05_line_terminal",
+            "ev_ch16_donor_stele"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act4_abbot_vault_17"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act4_bell_tower_cell_18"
+        }
+      ],
+      "contentReview": {
+        "status": "needsThaiReview"
+      }
     },
     {
       "sceneId": "act4_bell_tower_cell_18",
@@ -229,7 +465,238 @@
       "fieldNotesEn": "Guards are using Kham Phuan to communicate holding orders. The hostage's dialogue confirms an assassination order from 2549.",
       "fieldNotesSk": "Strážcovia používajú Kham Phuan na komunikáciu príkazov na zadržanie. Dialóg rukojemníka potvrdzuje príkaz na atentát z roku 2549.",
       "cliffhangerEn": "The hostage is free, but the mastermind is escaping by the river.",
-      "cliffhangerSk": "Rukojemník je voľný, ale hlavný organizátor uteká po rieke."
+      "cliffhangerSk": "Rukojemník je voľný, ale hlavný organizátor uteká po rieke.",
+      "learningObjectives": [
+        "decode_kham_phuan_khang_phayaan",
+        "segment_historical_date_clause_muea_pii_2549"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch18_open_01",
+          "speakerId": "noi",
+          "speakerLabel": {
+            "en": "Noi \"Echo\" (Phonetic Analyst)",
+            "sk": "Noi „Ozvena“ (Fonetická analytička)"
+          },
+          "text": {
+            "en": "Beneath the bronze temple bell, Judge Panida's brother Arthit is bound to a timber pillar while guards exchange the Kham Phuan lock-code ขานพยัง (ขังพยาน — 'imprison the witness').",
+            "sk": "Pod bronzovým chrámovým zvonom je brat sudkyne Panidy Arthit priviazaný k drevenému stĺpu, zatiaľ čo si strážcovia vymieňajú kód Kham Phuan ขานพยัง (ขังพยาน – „väzniť svedka“)."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch18_arthit_testimony",
+          "speakerId": "arthit",
+          "speakerLabel": {
+            "en": "Arthit (Judge Panida's Brother & Temple Archivist)",
+            "sk": "Arthit (Brat sudkyne Panidy a chrámový archivár)"
+          },
+          "thaiText": "สส.บรรยินสั่งฆ่าสส.กอบกุลเมื่อปี๒๕๔๙",
+          "thaiTransliteration": "So-So Ban-yin sang khaa So-So Kop-kun muea pii 2549",
+          "stagedHints": [
+            {
+              "en": "Swap the vowel/final mantles on ขานพยัง to decode ขังพยาน ('imprison the witness').",
+              "sk": "Vymeň samohláskové a koncové plášte na ขานพยัง, čím dekóduješ ขังพยาน („väzniť svedka“)."
+            },
+            {
+              "en": "Keep เมื่อปี๒๕๔๙ ('in year 2549') together and do not cut inside the เ-ือ vowel frame of เมื่อ.",
+              "sk": "Ponechaj เมื่อปี๒๕๔๙ („v roku 2549“) spolu a nerež vo vnútri samohláskového rámca เ-ือ v slove เมื่อ."
+            }
+          ],
+          "text": {
+            "en": "Freed from his gag, Arthit testifies that he witnessed MP Banyin sign the 2549 hit payout against MP Kobkul inside the temple library.",
+            "sk": "Oslobodený od roubíka Arthit vypovedá, že bol svedkom toho, ako poslanec Banyin v chrámovej knižnici podpísal vyplatenie nájomnej vraždy poslankyne Kobkul v roku 2549."
+          }
+        },
+        {
+          "id": "ch18_callback_immediate_breach",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "hostage_unharmed",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Breaching the belfry door immediately got Arthit out unharmed—he's ready to testify in person at the Bangkok Criminal Court!",
+            "sk": "Okamžité vyrazenie dverí zvonice dostalo Arthita von bez zranení – je pripravený osobne svedčiť na Trestnom súde v Bangkoku!"
+          }
+        },
+        {
+          "id": "ch18_callback_delayed_breach",
+          "speakerId": "noi",
+          "speakerLabel": {
+            "en": "Noi \"Echo\" (Phonetic Analyst)",
+            "sk": "Noi „Ozvena“ (Fonetická analytička)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "hostage_injured_in_delay",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Copying the guard radio logs first gave the captors time to strike Arthit before we breached—he's alive and rescued, but too injured to take the witness stand in person.",
+            "sk": "Kopírovanie rádiových záznamov strážcov dalo únoscom čas udrieť Arthita pred naším prienikom – je nažive a zachránený, no príliš zranený na to, aby osobne predstúpil pred súd."
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch18_close_01",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "text": {
+            "en": "Look down at the Chao Phraya pier—MP Banyin, Vorakarn Kraiwat, and the corrupt prosecutor are boarding a private seaplane!",
+            "sk": "Pozri dole na mólo na rieke Chao Phraya – poslanec Banyin, Vorakarn Kraiwat a skorumpovaný prokurátor nastupujú do súkromného hydroplánu!"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "bell_tower_rescue_tactic",
+          "prompt": {
+            "en": "The bell-tower guards are preparing to move Arthit. How do you execute the rescue?",
+            "sk": "Strážcovia vo zvonici sa chystajú presunúť Arthita. Ako vykonáš záchrannú akciu?"
+          },
+          "options": [
+            {
+              "id": "breach_for_hostage_immediately",
+              "label": {
+                "en": "Spoof the ขังพยาน radio code and breach the cell immediately to extract Arthit unharmed",
+                "sk": "Napodobni rádiový kód ขังพยาน a okamžite vnikni do cely, aby si Arthita dostal von bez zranení"
+              },
+              "responseText": {
+                "en": "You disarm the guards in seconds, rescuing Arthit unharmed so he can deliver live courtroom testimony.",
+                "sk": "V priebehu sekúnd odzbrojíš strážcov a zachrániš Arthita bez zranení, takže môže osobne vypovedať pred súdom."
+              },
+              "responseBeatId": "ch18_callback_immediate_breach",
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "targetId": "hostage_saved",
+                  "value": true
+                },
+                {
+                  "type": "setFlag",
+                  "targetId": "hostage_unharmed",
+                  "value": true
+                },
+                {
+                  "type": "adjustRelationship",
+                  "targetId": "panida",
+                  "amount": 3
+                },
+                {
+                  "type": "updateEvidenceStatus",
+                  "targetId": "ev_ch18_hostage_testimony",
+                  "value": "corroborated"
+                }
+              ]
+            },
+            {
+              "id": "secure_ledger_and_radio_first",
+              "label": {
+                "en": "Clone the guard relay transmitter first before breaching the bell-tower door",
+                "sk": "Najprv naklonuj vysielač strážcov pred vyrazením dverí zvonice"
+              },
+              "responseText": {
+                "en": "You capture the relay logs and save Arthit's life, though the delay leaves him injured and able to submit only a hospital deposition.",
+                "sk": "Získaš záznamy z vysielača a zachrániš Arthitovi život, no zdržanie spôsobí, že je zranený a môže podať len nemocničnú výpoveď."
+              },
+              "responseBeatId": "ch18_callback_delayed_breach",
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "targetId": "hostage_saved",
+                  "value": true
+                },
+                {
+                  "type": "setFlag",
+                  "targetId": "hostage_injured_in_delay",
+                  "value": true
+                },
+                {
+                  "type": "updateEvidenceStatus",
+                  "targetId": "ev_ch18_hostage_testimony",
+                  "value": "disputed"
+                },
+                {
+                  "type": "adjustHeat",
+                  "amount": 10
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch18_guard_phuan_code",
+          "sourceSceneId": "act4_bell_tower_cell_18",
+          "sourceHotspotId": "hostage_phuan",
+          "titleEn": "Bell-Tower Guard Holding Order (ขังพยาน)",
+          "titleSk": "Rozkaz strážcov vo zvonici na zadržiavanie svedka (ขังพยาน)",
+          "summaryEn": "Decoded Kham Phuan command (ขานพยัง -> ขังพยาน) proves MP Banyin's men held Judge Panida's brother hostage to coerce the court.",
+          "summarySk": "Dekódovaný príkaz Kham Phuan (ขานพยัง -> ขังพยาน) dokazuje, že ľudia poslanca Banyina držali brata sudkyne Panidy ako rukojemníka na vydieranie súdu.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "banyin",
+            "arthit",
+            "panida"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch15_drop_order_threat"
+          ],
+          "interpretedCorrectly": true
+        },
+        {
+          "evidenceId": "ev_ch18_hostage_testimony",
+          "sourceSceneId": "act4_bell_tower_cell_18",
+          "sourceHotspotId": "hostage_dialogue",
+          "titleEn": "Arthit's 2549 Assassination Eyewitness Testimony (สส.บรรยินสั่งฆ่าสส.กอบกุลเมื่อปี๒๕๔๙)",
+          "titleSk": "Arthitovo očné svedectvo o vražde z r. 2549 (สส.บรรยินสั่งฆ่าสส.กอบกุลเมื่อปี๒๕๔๙)",
+          "summaryEn": "Direct eyewitness statement linking MP Banyin to the 2549 assassination of MP Kobkul.",
+          "summarySk": "Priama výpoveď očného svedka spájajúca poslanca Banyina s vraždou poslankyne Kobkul v roku 2549.",
+          "reliability": "unverified",
+          "category": "known",
+          "relatedCharacters": [
+            "arthit",
+            "banyin",
+            "kobkul"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch10_nuam_2549_crash",
+            "ev_ch16_donor_stele"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act4_bell_tower_cell_18"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act4_river_pier_19"
+        }
+      ],
+      "contentReview": {
+        "status": "needsLegalCulturalReview"
+      }
     },
     {
       "sceneId": "act4_river_pier_19",
@@ -332,7 +799,246 @@
       "fieldNotesEn": "The forged signage at the pier uses a look-alike character. The intercepted Kham Phuan reveals the target is a state official violating Article 157.",
       "fieldNotesSk": "Sfalšované značenie na móle používa podobný znak. Zachytený Kham Phuan odhaľuje, že cieľom je štátny úradník porušujúci § 157.",
       "cliffhangerEn": "The arrest is made, but justice will only be served in the courtroom.",
-      "cliffhangerSk": "Zatknutie je vykonané, ale spravodlivosť bude nastolená až v súdnej sieni."
+      "cliffhangerSk": "Zatknutie je vykonané, ale spravodlivosť bude nastolená až v súdnej sieni.",
+      "learningObjectives": [
+        "spot_forged_initial_po_pla_in_prathet_thai",
+        "decode_tea_money_callback_nam_chaa",
+        "segment_article_157_malfeasance_charge"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch19_open_01",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "text": {
+            "en": "Out on the rain-slick river pier, MP Banyin, Vorakarn Kraiwat, and the Special Prosecutor are flashing forged diplomatic passports (บระเทศไทย -> ประเทศไทย) and paying final 'tea money' (นาช้ำ -> น้ำชา) to board a seaplane.",
+            "sk": "Vonku na dažďom klzkom riečnom móle sa poslanec Banyin, Vorakarn Kraiwat a špeciálny prokurátor preukazujú sfalšovanými diplomatickými pasmi (บระเทศไทย -> ประเทศไทย) a vyplácajú posledné „čajové peniaze“ (นาช้ำ -> น้ำชา), aby nastúpili do hydroplánu."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch19_pier_showdown",
+          "speakerId": "panida",
+          "speakerLabel": {
+            "en": "Judge Panida",
+            "sk": "Sudkyňa Panida"
+          },
+          "thaiText": "เจ้าหน้าที่รัฐปฏิบัติหน้าที่โดยมิชอบตามมาตรา๑๕๗",
+          "thaiTransliteration": "chao-naa-thii rat pa-ti-bat naa-thii dooi mi-choop taam maat-traa 157",
+          "stagedHints": [
+            {
+              "en": "Check the first character of บระเทศไทย against ประเทศไทย and invert นาช้ำ to น้ำชา.",
+              "sk": "Skontroluj prvý znak v บระเทศไทย oproti ประเทศไทย a otoč นาช้ำ na น้ำชา."
+            },
+            {
+              "en": "Segment the formal charge into เจ้าหน้าที่รัฐ + ปฏิบัติหน้าที่ + โดยมิชอบ + ตามมาตรา๑๕๗ without cutting inside เ-้า or โ-.",
+              "sk": "Rozdeľ formálne obvinenie na เจ้าหน้าที่รัฐ + ปฏิบัติหน้าที่ + โดยมิชอบ + ตามมาตรา๑๕๗ bez rezania vo vnútri เ-้า alebo โ-."
+            }
+          ],
+          "text": {
+            "en": "Stepping onto the pier with an emergency judicial warrant, Judge Panida reads the formal malfeasance in office charge under Article 157 against the prosecutor and MP Banyin.",
+            "sk": "Sudkyňa Panida vystúpi na mólo s núdzovým súdnym zatykačom a prečíta formálne obvinenie zo zneužitia právomoci verejného činiteľa podľa § 157 voči prokurátorovi a poslancovi Banyinovi."
+          }
+        },
+        {
+          "id": "ch19_callback_lawful_warrant",
+          "speakerId": "panida",
+          "speakerLabel": {
+            "en": "Judge Panida",
+            "sk": "Sudkyňa Panida"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "lawful_pier_arrest",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "\"Every signature, passport forgery, and Article 157 bribe is logged under judicial seal,\" Judge Panida declares as marine police cuff Banyin and Vorakarn.",
+            "sk": "„Každý podpis, falzifikát pasu a úplatok podľa § 157 je zaevidovaný pod súdnou pečaťou,“ vyhlási sudkyňa Panida, keď riečna polícia nasadzuje putá Banyinovi a Vorakarnovi."
+          }
+        },
+        {
+          "id": "ch19_callback_tactical_raid",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "tactical_pier_arrest",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Chai rams the mooring gangway to stop the seaplane—Banyin and Vorakarn are in custody, though defense counsel will contest the unsealed pier seizure.",
+            "sk": "Chai zablokuje prístavnú lávku, aby zastavil hydroplán – Banyin a Vorakarn sú vo väzbe, hoci obhajoba napadne nezaistené zhabanie dôkazov na móle."
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch19_close_01",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "text": {
+            "en": "The syndicate leaders are in custody. Dawn breaks over the Bangkok Criminal Court for Chapter 20.",
+            "sk": "Vodcovia syndikátu sú vo väzbe. Nad Trestným súdom v Bangkoku svitá na 20. kapitolu."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "pier_showdown_resolution",
+          "prompt": {
+            "en": "How do you execute the arrest of MP Banyin, Vorakarn Kraiwat, and the Special Prosecutor on the pier?",
+            "sk": "Ako vykonáš zatknutie poslanca Banyina, Vorakarna Kraiwata a špeciálneho prokurátora na móle?"
+          },
+          "options": [
+            {
+              "id": "detain_with_corroborated_dossier",
+              "label": {
+                "en": "Serve Judge Panida's Article 157 warrant with the corroborated passport, bribe, and ledger chain",
+                "sk": "Doruč súdny zatykač sudkyne Panidy podľa § 157 s potvrdeným pasom, úplatkom a dôkaznou reťazou z účtovnej knihy"
+              },
+              "responseText": {
+                "en": "Marine police execute an airtight constitutional arrest, locking the Article 157 charge into the court record.",
+                "sk": "Riečna polícia vykoná nepriestrelné ústavné zatknutie a uzamkne obvinenie podľa § 157 do súdneho spisu."
+              },
+              "responseBeatId": "ch19_callback_lawful_warrant",
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "targetId": "lawful_pier_arrest",
+                  "value": true
+                },
+                {
+                  "type": "adjustRelationship",
+                  "targetId": "panida",
+                  "amount": 2
+                },
+                {
+                  "type": "updateEvidenceStatus",
+                  "targetId": "ev_ch19_article157_charge",
+                  "value": "corroborated"
+                }
+              ]
+            },
+            {
+              "id": "immediate_tactical_arrest",
+              "label": {
+                "en": "Disable the seaplane pontoons immediately and seize the suspects by force before takeoff",
+                "sk": "Okamžite vyraď plaváky hydroplánu a zadrž podozrivých silou pred vzletom"
+              },
+              "responseText": {
+                "en": "You stop the escape cold, though the chaotic pier seizure raises syndicate heat and leaves procedural openings.",
+                "sk": "Útek okamžite zastavíš, hoci chaotický zásah na móle zvyšuje tlak syndikátu a zanecháva procesné medzery."
+              },
+              "responseBeatId": "ch19_callback_tactical_raid",
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "targetId": "tactical_pier_arrest",
+                  "value": true
+                },
+                {
+                  "type": "updateEvidenceStatus",
+                  "targetId": "ev_ch19_article157_charge",
+                  "value": "disputed"
+                },
+                {
+                  "type": "adjustHeat",
+                  "amount": 10
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch19_forged_passport",
+          "sourceSceneId": "act4_river_pier_19",
+          "sourceHotspotId": "pier_font",
+          "titleEn": "Forged Diplomatic Escape Passport (บระเทศไทย -> ประเทศไทย)",
+          "titleSk": "Sfalšovaný diplomatický pas na útek (บระเทศไทย -> ประเทศไทย)",
+          "summaryEn": "Lookalike character substitution exposes the counterfeit diplomatic travel documents prepared for Vorakarn and Banyin.",
+          "summarySk": "Zámena podobných znakov odhaľuje falošné diplomatické cestovné doklady pripravené pre Vorakarna a Banyina.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "vorakarn",
+            "banyin"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch14_red_notice"
+          ],
+          "interpretedCorrectly": true
+        },
+        {
+          "evidenceId": "ev_ch19_pier_tea_money",
+          "sourceSceneId": "act4_river_pier_19",
+          "sourceHotspotId": "pier_phuan",
+          "titleEn": "Pier Seaplane Bribe Voucher (นาช้ำ -> น้ำชา)",
+          "titleSk": "Potvrdenka o úplatku pri hydropláne na móle (นาช้ำ -> น้ำชา)",
+          "summaryEn": "Decoded Kham Phuan 'tea money' voucher links the Act I Night Market payout directly to the prosecutor's escape charter.",
+          "summarySk": "Dekódovaná potvrdenka Kham Phuan o „čajových peniazoch“ spája výplatu z Nočného trhu v 1. dejstve priamo s únikovým letom prokurátora.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "banyin"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch04_tea_money_radio"
+          ],
+          "interpretedCorrectly": true
+        },
+        {
+          "evidenceId": "ev_ch19_article157_charge",
+          "sourceSceneId": "act4_river_pier_19",
+          "sourceHotspotId": "pier_dialogue",
+          "titleEn": "Article 157 Official Malfeasance Indictment (เจ้าหน้าที่รัฐปฏิบัติหน้าที่โดยมิชอบตามมาตรา๑๕๗)",
+          "titleSk": "Obžaloba zo zneužitia právomoci podľa § 157 (เจ้าหน้าที่รัฐปฏิบัติหน้าที่โดยมิชอบตามมาตรา๑๕๗)",
+          "summaryEn": "Formal indictment charging state officials with unlawful non-prosecution and evidence tampering under Article 157.",
+          "summarySk": "Formálna obžaloba obviňujúca štátnych úradníkov z nezákonného zastavenia stíhania a manipulácie s dôkazmi podľa § 157.",
+          "reliability": "unverified",
+          "category": "known",
+          "relatedCharacters": [
+            "banyin",
+            "vorakarn",
+            "panida"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch15_drop_order_threat",
+            "ev_ch17_karant_ledger"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act4_river_pier_19"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act4_criminal_court_20"
+        }
+      ],
+      "contentReview": {
+        "status": "needsLegalCulturalReview"
+      }
     },
     {
       "sceneId": "act4_criminal_court_20",
@@ -403,13 +1109,173 @@
       "fieldNotesEn": "The final spaceless decryption reveals the ultimate truth: the criminals receive the death sentence.",
       "fieldNotesSk": "Záverečné dešifrovanie bez medzier odhaľuje konečnú pravdu: zločinci dostanú trest smrti.",
       "cliffhangerEn": "The gavel falls. The Spaceless Syndicate is broken, but in Bangkok, shadows always return.",
-      "cliffhangerSk": "Kladivko udrie. Syndikát je rozbitý, ale v Bangkoku sa tiene vždy vrátia."
+      "cliffhangerSk": "Kladivko udrie. Syndikát je rozbitý, ale v Bangkoku sa tiene vždy vrátia.",
+      "learningObjectives": [
+        "segment_courtroom_verdict_declaration",
+        "preserve_prefix_vowel_frames_in_poet_phoei_and_thoot"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch20_open_01",
+          "speakerId": "panida",
+          "speakerLabel": {
+            "en": "Judge Panida (Presiding Panel)",
+            "sk": "Sudkyňa Panida (Predsedajúci senát)"
+          },
+          "text": {
+            "en": "In Chamber 1 of the Bangkok Criminal Court, the twenty-chapter dossier—spanning Captain Siwakorn's murder, the 177 km/h cover-up, the Broadcast Tower conspiracy, and the 2549 Wat Molilok ledger—is laid before the bench.",
+            "sk": "V pojednávacej sieni č. 1 Trestného súdu v Bangkoku je pred senát predložený dvadsaťkapitolový spis – zahŕňajúci vraždu kapitána Siwakorna, ututlanie rýchlosti 177 km/h, sprisahanie vo Vysielacej veži a účtovnú knihu z chrámu Wat Molilok z roku 2549."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch20_verdict_reading",
+          "speakerId": "panida",
+          "speakerLabel": {
+            "en": "Judge Panida",
+            "sk": "Sudkyňa Panida"
+          },
+          "thaiText": "ความจริงเปิดเผยคนร้ายรับโทษประหารชีวิต",
+          "thaiTransliteration": "khwaam-ching poet-phoei khon-raai rap thoot pra-haan-chii-wit",
+          "stagedHints": [
+            {
+              "en": "Segment the verdict into ความจริง (the truth) + เปิดเผย (is revealed) + คนร้าย (the criminals) + รับโทษประหารชีวิต (receive the capital sentence).",
+              "sk": "Rozdeľ rozsudok na ความจริง (pravda) + เปิดเผย (je odhalená) + คนร้าย (zločinci) + รับโทษประหารชีวิต (prijímajú najvyšší trest)."
+            },
+            {
+              "en": "Do not cut inside the prefix vowel frames เ-ิ (เปิด), เ-ย (เผย), or โ- (โทษ).",
+              "sk": "Nerež vo vnútri predponových samohláskových rámcov เ-ิ (เปิด), เ-ย (เผย) ani โ- (โทษ)."
+            }
+          ],
+          "text": {
+            "en": "As the final spaceless transcript is segmented on the courtroom display, MP Banyin's ironic smile fades.",
+            "sk": "Keď je na súdnej obrazovke rozčlenený posledný prepis bez medzier, ironický úsmev poslanca Banyina mizne."
+          }
+        },
+        {
+          "id": "ch20_ending_strong_evidence",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "hostage_unharmed",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "targetId": "lawful_pier_arrest",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "STRONG EVIDENCE ENDING: With Arthit testifying unharmed and an unbroken chain of corroborated forensic exhibits, the court convicts MP Banyin, Vorakarn Kraiwat, and their accomplices on all counts.",
+            "sk": "KONIEC SILNÝCH DÔKAZOV: Vďaka svedectvu nezraneného Arthita a neprerušenej reťazi potvrdených forenzných dôkazov súd odsudzuje poslanca Banyina, Vorakarna Kraiwata a ich komplicov vo všetkých bodoch obžaloby."
+          }
+        },
+        {
+          "id": "ch20_ending_compromised_justice",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "hostage_injured_in_delay",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "COMPROMISED JUSTICE ENDING: Banyin is convicted for the 2549 assassination and hostage plot, but procedural disputes and Arthit's hospitalization allow several middlemen to plea-bargain reduced terms.",
+            "sk": "KONIEC KOMPROMITOVANEJ SPRAVODLIVOSTI: Banyin je odsúdený za vraždu z roku 2549 a únos rukojemníka, no procesné spory a Arthitova hospitalizácia umožnia viacerým prostredníkom dohodnúť si nižšie tresty."
+          }
+        },
+        {
+          "id": "ch20_ending_partial_accountability",
+          "speakerId": "noi",
+          "speakerLabel": {
+            "en": "Noi \"Echo\" (Phonetic Analyst)",
+            "sk": "Noi „Ozvena“ (Fonetická analytička)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "tactical_pier_arrest",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "EXPOSED BUT PARTIAL ACCOUNTABILITY: Even where defense lawyers challenged our tactical seizures, the public broadcast of the Spaceless Syndicate's ledgers shatters their political immunity across Bangkok.",
+            "sk": "ODHALENÁ, NO ČIASTOČNÁ ZODPOVEDNOSŤ: Aj tam, kde obhajcovia napadli naše taktické zásahy, verejné zverejnenie účtovných kníh Syndikátu bez medzier rúcajú ich politickú imunitu v celom Bangkoku."
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch20_close_01",
+          "speakerId": "panida",
+          "speakerLabel": {
+            "en": "Judge Panida",
+            "sk": "Sudkyňa Panida"
+          },
+          "text": {
+            "en": "The gavel falls. Language was their shield; forensic linguistics became the city's reckoning.",
+            "sk": "Kladivko udrie. Jazyk bol ich štítom; forenzná lingvistika sa stala zúčtovaním mesta."
+          }
+        }
+      ],
+      "choices": [],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch20_final_verdict",
+          "sourceSceneId": "act4_criminal_court_20",
+          "sourceHotspotId": "verdict_dialogue",
+          "titleEn": "Bangkok Criminal Court Final Judgment (ความจริงเปิดเผยคนร้ายรับโทษประหารชีวิต)",
+          "titleSk": "Záverečný rozsudok Trestného súdu v Bangkoku (ความจริงเปิดเผยคนร้ายรับโทษประหารชีวิต)",
+          "summaryEn": "Consolidated judicial verdict synthesizing the twenty-chapter forensic and linguistic investigation.",
+          "summarySk": "Konsolidovaný súdny rozsudok syntetizujúci dvadsaťkapitolové forenzné a lingvistické vyšetrovanie.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "banyin",
+            "vorakarn",
+            "panida",
+            "siwakorn",
+            "kobkul"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch18_hostage_testimony",
+            "ev_ch19_article157_charge"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act4_criminal_court_20"
+        },
+        {
+          "type": "setFlag",
+          "targetId": "act4_completed",
+          "value": true
+        },
+        {
+          "type": "setFlag",
+          "targetId": "campaign_completed",
+          "value": true
+        }
+      ],
+      "contentReview": {
+        "status": "needsLegalCulturalReview"
+      }
     }
-  ],
-  "storyIntro": "Act 4 Intro: The final showdown at Wat Molilok.",
-  "storyIntroSk": "Dejstvo 4 Úvod: Záverečné zúčtovanie vo Wat Molilok.",
-  "storyOutro": "Act 4 Outro: Justice is served, but shadows remain.",
-  "storyOutroSk": "Dejstvo 4 Záver: Spravodlivosti je učinené zadosť, ale tiene zostávajú.",
-  "linguisticTip": "Act 4 Tip: Master Kham Phuan and silent Karant.",
-  "linguisticTipSk": "Dejstvo 4 Tip: Zvládnite Kham Phuan a tichý Karant."
+  ]
 }

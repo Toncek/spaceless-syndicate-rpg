@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'specialist_profile.dart';
+import 'story_schema_v2.dart';
 import 'syllable_breakdown.dart';
 
 @immutable
@@ -35,15 +36,46 @@ class CaseFile {
   });
 
   factory CaseFile.fromJson(Map<String, dynamic> json) {
+    // Support standalone v2 ChapterDefinition JSON wrapped as a single-node CaseFile
+    if (json['nodes'] == null &&
+        (json['chapterId'] != null || json['sceneId'] != null)) {
+      final chapterDef = ChapterDefinition.fromJson(json, strict: true);
+      final node = chapterDef.toCaseNode();
+      return CaseFile(
+        caseId: (json['caseId'] ?? chapterDef.campaignId).toString(),
+        act: chapterDef.act,
+        district: (json['district'] ?? 'NIGHT_FOOD_MARKET').toString(),
+        obecStage: (json['obecStage'] as num?)?.toInt() ?? chapterDef.act,
+        title: chapterDef.title.forLang('en'),
+        titleSk: chapterDef.title.forLang('sk'),
+        nodes: [node],
+        introText: node.introText,
+        introTextSk: node.introTextSk,
+        outroText: node.outroText,
+        outroTextSk: node.outroTextSk,
+      );
+    }
+
+    final titleLoc = LocalizedText.fromDynamic(
+      json['title'],
+      fallbackSk: (json['titleSk'] ?? '').toString(),
+    );
+    final actNum = (json['act'] as num?)?.toInt() ?? 1;
+
     return CaseFile(
       caseId: (json['caseId'] ?? '').toString(),
-      act: (json['act'] as num?)?.toInt() ?? 1,
+      act: actNum,
       district: (json['district'] ?? '').toString(),
-      obecStage: (json['obecStage'] as num?)?.toInt() ?? 1,
-      title: (json['title'] ?? '').toString(),
-      titleSk: (json['titleSk'] ?? '').toString(),
+      obecStage: (json['obecStage'] as num?)?.toInt() ?? actNum,
+      title: titleLoc.en,
+      titleSk: titleLoc.sk,
       nodes: (json['nodes'] as List<dynamic>?)
-              ?.map((n) => CaseNode.fromJson(n as Map<String, dynamic>))
+              ?.map(
+                (n) => CaseNode.fromJson(
+                  n as Map<String, dynamic>,
+                  defaultAct: actNum,
+                ),
+              )
               .toList() ??
           [],
       prologueText: (json['prologueText'] as List<dynamic>?)?.map((e) => e.toString()).toList() ?? [],
@@ -95,14 +127,14 @@ class CaseFile {
       return const [
         'KAPITOLA 0: VÝPADOK V ROKU 2549\n\nDážď zmýva neónové uličky nočného trhu v Bangkoku. V zatopenej uličke za stánkami našli telo policajného kapitána Siwakorna. V ruke zvieral premočenú účtovnú knihu, z ktorej niekto chirurgicky vymazal každú jednu medzeru medzi slovami.',
         'BEZMEDZERNÍKOVÝ SYNDIKÁT (แก๊งไร้ช่องว่าง)\n\nPodsvetie Bangkoku komunikuje priamo pred očami polície: falšuje bezslučkové korporátne neónové nápisy, skrýva príkazy do súvislého thajského textu bez medzier a kóduje vysielačky cez prešmyčky Kham Phuan.',
-        'TVOJ FORENZNÝ TÍM\n\n• Cryptographer (Korn): Reže súvislé thajské vety laserom na syntaktické bloky bez prerezania viazaných samohlások.\n• Street Fixer (Dao): Odhaľuje falošné neónové znaky pomocou lupy a terminálu LINE.\n• Phonetic Analyst (Krit): Dešifruje šatrovanie Kham Phuan a tónové kontúry.',
+        'TVOJ FORENZNÝ TÍM\n\n• Cryptographer (Dr. Vanya): Reže súvislé thajské vety laserom na syntaktické bloky bez prerezania viazaných samohlások.\n• Street Fixer (Chai "The Crowbar"): Odhaľuje falošné neónové znaky pomocou lupy a terminálu LINE.\n• Phonetic Analyst (Noi "Echo"): Dešifruje šatrovanie Kham Phuan a tónové kontúry.',
         'CESTA K CHRÁMU WAT MOLILOK\n\nKaždá kapitola je novou stranou temného príbehu. Prečítaj si spis miesta činu, natrénuj si nové thajské slová v tréningovej minihre, vyrieš forenzné stopy a odomkni dramatický epilóg každej kapitoly!'
       ];
     }
     return const [
       'PROLOGUE: THE 2549 BLACKOUT\n\nMonsoon rain washes through the neon alleys of Bangkok\'s Night Food Market. In a flooded service lane, Police Captain Siwakorn was found dead—clutching a waterlogged paper ledger where every single space between words had been surgically erased.',
       'THE SPACELESS SYNDICATE (แก๊งไร้ช่องว่าง)\n\nBangkok\'s shadow cartel hides its operations in plain sight: forging loop-less corporate neon signs, burying assassination orders inside continuous spaceless Thai script, and scrambling radio frequencies with Kham Phuan spoonerisms.',
-      'YOUR FORENSIC SPECIALISTS\n\n• Cryptographer (Korn): Slices continuous Thai streams with the Syntactic Laser Cutter without rupturing bound vowel frames.\n• Street Fixer (Dao): Exposes forged neon characters with the Font Inspector Loupe & LINE Terminal.\n• Phonetic Analyst (Krit): Inverts Kham Phuan street argot and tonal contours.',
+      'YOUR FORENSIC SPECIALISTS\n\n• Cryptographer (Dr. Vanya): Slices continuous Thai streams with the Syntactic Laser Cutter without rupturing bound vowel frames.\n• Street Fixer (Chai "The Crowbar"): Exposes forged neon characters with the Font Inspector Loupe & LINE Terminal.\n• Phonetic Analyst (Noi "Echo"): Inverts Kham Phuan street argot and tonal contours.',
       'THE TRAIL TO WAT MOLILOK\n\nEvery chapter unfolds like an interactive cyber-noir thriller book. Read the crime scene narrative, master the chapter\'s Thai words in the training minigames, solve the forensic clues, and unlock each chapter\'s cliffhanger!'
     ];
   }
@@ -122,6 +154,7 @@ class CaseNode {
   final String outroTextSk;
   final String linguisticTip;
   final String linguisticTipSk;
+  final ChapterDefinition? chapterDefinition;
 
   const CaseNode({
     required this.sceneId,
@@ -136,28 +169,120 @@ class CaseNode {
     this.outroTextSk = '',
     this.linguisticTip = '',
     this.linguisticTipSk = '',
+    this.chapterDefinition,
   });
 
-  factory CaseNode.fromJson(Map<String, dynamic> json) {
+  ChapterDefinition toChapterDefinition({int act = 1}) {
+    return chapterDefinition ?? ChapterDefinition.fromCaseNode(this, act: act);
+  }
+
+  factory CaseNode.fromJson(
+    Map<String, dynamic> json, {
+    int defaultAct = 1,
+    bool strictV2 = true,
+  }) {
+    final hasV2Fields = json['schemaVersion'] == 2 ||
+        json.containsKey('openingBeats') ||
+        json.containsKey('dialogueBeats') ||
+        json.containsKey('dialogueSequences') ||
+        json.containsKey('closingBeats') ||
+        json.containsKey('choices') ||
+        json.containsKey('evidenceOutputs') ||
+        json.containsKey('learningObjectives') ||
+        json.containsKey('unlockConditions') ||
+        json.containsKey('completionEffects');
+
+    final ChapterDefinition? parsedChapterDef = hasV2Fields
+        ? ChapterDefinition.fromJson(
+            json,
+            defaultAct: defaultAct,
+            strict: strictV2,
+          )
+        : null;
+
+    final titleLoc = LocalizedText.fromDynamic(
+      json['title'],
+      fallbackSk: (json['titleSk'] ?? '').toString(),
+    );
+
+    final rawIntroEn = (json['storyIntroEn'] ??
+            json['storyIntro'] ??
+            json['introductionEn'] ??
+            json['introText'] ??
+            '')
+        .toString();
+    final rawIntroSk = (json['storyIntroSk'] ??
+            json['introductionSk'] ??
+            json['introTextSk'] ??
+            '')
+        .toString();
+
+    final rawOutroEn = (json['storyOutroEn'] ??
+            json['storyOutro'] ??
+            json['cliffhangerEn'] ??
+            json['outroText'] ??
+            '')
+        .toString();
+    final rawOutroSk = (json['storyOutroSk'] ??
+            json['cliffhangerSk'] ??
+            json['outroTextSk'] ??
+            '')
+        .toString();
+
+    final effectiveIntroEn = rawIntroEn.isNotEmpty
+        ? rawIntroEn
+        : (parsedChapterDef?.openingBeats
+                .map((b) => b.text.forLang('en'))
+                .join('\n\n') ??
+            '');
+    final effectiveIntroSk = rawIntroSk.isNotEmpty
+        ? rawIntroSk
+        : (parsedChapterDef?.openingBeats
+                .map((b) => b.text.forLang('sk'))
+                .join('\n\n') ??
+            '');
+
+    final effectiveOutroEn = rawOutroEn.isNotEmpty
+        ? rawOutroEn
+        : (parsedChapterDef?.closingBeats
+                .map((b) => b.text.forLang('en'))
+                .join('\n\n') ??
+            '');
+    final effectiveOutroSk = rawOutroSk.isNotEmpty
+        ? rawOutroSk
+        : (parsedChapterDef?.closingBeats
+                .map((b) => b.text.forLang('sk'))
+                .join('\n\n') ??
+            '');
+
+    final tipLoc = LocalizedText.fromDynamic(
+      json['linguisticTipEn'] ?? json['linguisticTip'] ?? json['fieldNotesEn'] ?? '',
+      fallbackSk:
+          (json['linguisticTipSk'] ?? json['fieldNotesSk'] ?? '').toString(),
+    );
+
+    final hotspotsJson = (json['hotspots'] ?? json['clues']) as List<dynamic>?;
+
     return CaseNode(
-      sceneId: (json['sceneId'] ?? '').toString(),
-      title: (json['title'] ?? '').toString(),
-      titleSk: (json['titleSk'] ?? '').toString(),
+      sceneId: (json['sceneId'] ?? json['chapterId'] ?? '').toString(),
+      title: titleLoc.en,
+      titleSk: titleLoc.sk,
       backgroundAsset: (json['backgroundAsset'] ?? '').toString(),
       connectedNodes: (json['connectedNodes'] as List<dynamic>?)
               ?.map((e) => e.toString())
               .toList() ??
           [],
-      hotspots: (json['hotspots'] as List<dynamic>?)
+      hotspots: hotspotsJson
               ?.map((h) => SceneHotspot.fromJson(h as Map<String, dynamic>))
               .toList() ??
           [],
-      introText: (json['storyIntroEn'] ?? json['storyIntro'] ?? json['introductionEn'] ?? json['introText'] ?? '').toString(),
-      introTextSk: (json['storyIntroSk'] ?? json['introductionSk'] ?? json['introTextSk'] ?? '').toString(),
-      outroText: (json['storyOutroEn'] ?? json['storyOutro'] ?? json['cliffhangerEn'] ?? json['outroText'] ?? '').toString(),
-      outroTextSk: (json['storyOutroSk'] ?? json['cliffhangerSk'] ?? json['outroTextSk'] ?? '').toString(),
-      linguisticTip: (json['linguisticTipEn'] ?? json['linguisticTip'] ?? json['fieldNotesEn'] ?? '').toString(),
-      linguisticTipSk: (json['linguisticTipSk'] ?? json['fieldNotesSk'] ?? '').toString(),
+      introText: effectiveIntroEn,
+      introTextSk: effectiveIntroSk,
+      outroText: effectiveOutroEn,
+      outroTextSk: effectiveOutroSk,
+      linguisticTip: tipLoc.en,
+      linguisticTipSk: tipLoc.sk,
+      chapterDefinition: parsedChapterDef,
     );
   }
 

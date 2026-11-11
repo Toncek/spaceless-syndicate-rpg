@@ -68,19 +68,19 @@ The goal is complete only when all of the following are true:
 
 | ID | Task | Phase | Initial status |
 |---|---|---:|---|
-| G00 | Canon and content audit | 0 | NOT STARTED |
-| G01 | Active content inventory and validator | 1 | NOT STARTED |
-| G02 | Story state and save migration | 2 | NOT STARTED |
-| G03 | Content schema v2 and legacy adapter | 3 | NOT STARTED |
-| G04 | Deterministic story engine | 4 | NOT STARTED |
-| G05 | Dialogue and choice presentation | 5 | NOT STARTED |
-| G06 | Act I Chapter 1 vertical slice | 6 | NOT STARTED |
-| G07 | Complete Act I, Chapters 2–5 | 7 | NOT STARTED |
-| G08 | Act II, Chapters 6–10 | 8 | NOT STARTED |
-| G09 | Act III, Chapters 11–15 | 8 | NOT STARTED |
-| G10 | Act IV and ending variations | 9 | NOT STARTED |
-| G11 | Thai-language content audit and SRS | 10 | NOT STARTED |
-| G12 | Release audit | 10 | NOT STARTED |
+| G00 | Canon and content audit | 0 | DONE |
+| G01 | Active content inventory and validator | 1 | DONE |
+| G02 | Story state and save migration | 2 | DONE |
+| G03 | Content schema v2 and legacy adapter | 3 | DONE |
+| G04 | Deterministic story engine | 4 | DONE |
+| G05 | Dialogue and choice presentation | 5 | DONE |
+| G06 | Act I Chapter 1 vertical slice | 6 | DONE |
+| G07 | Complete Act I, Chapters 2–5 | 7 | DONE |
+| G08 | Act II, Chapters 6–10 | 8 | DONE |
+| G09 | Act III, Chapters 11–15 | 8 | DONE |
+| G10 | Act IV and ending variations | 9 | DONE |
+| G11 | Thai-language content audit and SRS | 10 | DONE |
+| G12 | Release audit | 10 | DONE |
 
 ---
 

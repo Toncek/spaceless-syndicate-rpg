@@ -99,5 +99,41 @@ void main() {
       expect(loadedEntry.srsInterval, 2);
       expect(loadedEntry.repetitions, 1);
     });
+
+    test('G11 non-destructive consultation preserves learned mastery and tracks consultationCount', () {
+      service.registerWord(
+        wordId: 'w_act4_karant',
+        th: 'บริสุทธิ์',
+        confirmedEn: 'innocent',
+        initialOpacity: 0.5,
+      );
+
+      service.recordRecallWithoutPeeking('w_act4_karant');
+      service.recordRecallWithoutPeeking('w_act4_karant');
+      final beforeLookup = service.getEntry('w_act4_karant')!;
+      final learnedOpacity = beforeLookup.inkOpacity;
+      final learnedReps = beforeLookup.repetitions;
+      final learnedEase = beforeLookup.easeFactor;
+      expect(learnedReps, 2);
+      expect(learnedOpacity, 1.0);
+
+      // Non-destructive helpful lookup outside interrogation
+      service.recordHelpfulLookup('w_act4_karant', schedulePractice: false);
+      expect(beforeLookup.consultationCount, 1);
+      expect(beforeLookup.inkOpacity, learnedOpacity);
+      expect(beforeLookup.repetitions, learnedReps);
+      expect(beforeLookup.easeFactor, learnedEase);
+      expect(service.hasPendingStreetInterception, isFalse);
+
+      // Even an interrogation peek schedules near-term review (srsInterval = 1)
+      // without wiping out repetitions, easeFactor, or inkOpacity
+      service.recordCasebookPeek('w_act4_karant', isInterrogationActive: true);
+      expect(beforeLookup.consultationCount, 2);
+      expect(beforeLookup.srsInterval, 1);
+      expect(beforeLookup.inkOpacity, learnedOpacity);
+      expect(beforeLookup.repetitions, learnedReps);
+      expect(beforeLookup.easeFactor, learnedEase);
+      expect(service.hasPendingStreetInterception, isTrue);
+    });
   });
 }

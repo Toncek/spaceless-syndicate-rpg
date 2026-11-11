@@ -5,10 +5,10 @@
   "obecStage": 2,
   "title": "The Neon Transit Hub Conspiracy",
   "titleSk": "Konšpirácia v Neónovom dopravnom uzle",
-  "storyIntro": "Act 2 Intro: The transit hub buzzes with illicit activity.",
-  "storyIntroSk": "Act 2 Intro SK: Dopravný uzol bzučí nezákonnou činnosťou.",
-  "storyOutro": "Act 2 Outro: The phantom cargo is intercepted.",
-  "storyOutroSk": "Act 2 Outro SK: Fantómový náklad je zachytený.",
+  "storyIntro": "At the Neon Transit Hub, the cover-up shifts from street thugs to institutional manipulation: a 177 km/h supercar radar log rewritten to 79 km/h, a planted witness with a Chiang Mai bus ticket, and a doctored LINE bank slip leading back to the Vibhavadi footbridge of 2549.",
+  "storyIntroSk": "V Neónovom dopravnom uzle sa zahmlievanie presúva z pouličných bitkárov na inštitucionálnu manipuláciu: radarový záznam superšportu zo 177 km/h prepísaný na 79 km/h, nastrčený svedok s lístkom do Chiang Mai a sfalšovaný bankový ústrižok v sieti LINE vedúci k nadchodu Vibhavadi z roku 2549.",
+  "storyOutro": "With the 79 km/h radar fraud exposed, Jaruchart's highway ambush thwarted, and Uncle Nuam's 2549 footbridge file recovered, the signal trail leads upward to the Sky-Train Broadcast Tower.",
+  "storyOutroSk": "Po odhalení podvodu s rýchlosťou 79 km/h,odvrátení prepadnutia Jarucharta na diaľnici a získaní spisu strýka Nuama z nadchodu z roku 2549 vedie signálna stopa nahor do Vysielacej veže nadzemnej dráhy.",
   "linguisticTip": "Act 2 Tip: Distinguish high and low class consonants to crack the code.",
   "linguisticTipSk": "Act 2 Tip SK: Rozlišujte spoluhlásky vysokej a nízkej triedy, aby ste rozlúštili kód.",
   "nodes": [
@@ -180,7 +180,118 @@
       "outroText": "The forensic commander and university expert deliberately altered the speed data. The digital forgery is undeniable, changing a fatal crash into a mere accident.",
       "outroTextSk": "Forenzný veliteľ a univerzitný expert úmyselne zmenili údaje o rýchlosti. Digitálny falzifikát je nepopierateľný, mení smrteľnú zrážku na obyčajnú nehodu.",
       "linguisticTip": "OBEC Stage 2: Distinguish the inward loop of ด (mid class) from the outward loop of ค (low class).",
-      "linguisticTipSk": "OBEC Fáza 2: Rozlíšte vnútornú slučku písmena ด (stredná trieda) od vonkajšej slučky písmena ค (nízka trieda)."
+      "linguisticTipSk": "OBEC Fáza 2: Rozlíšte vnútornú slučku písmena ด (stredná trieda) od vonkajšej slučky písmena ค (nízka trieda).",
+      "learningObjectives": [
+        "distinguish_inward_loop_do_dek_from_outward_loop_kho_khwai",
+        "segment_high_and_low_class_adverbial_clause"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch06_open_01",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "text": {
+            "en": "Look at the tollgate telemetry server: the optical frame counter clocked Vorakarn's Golden Bull at 177 km/h, yet the summary sheet sent to prosecutors says 79 km/h—and even misprints ความเร็ว (speed) as ดวามเร็ว.",
+            "sk": "Pozri na telemetrický server mýtnej brány: optické počítadlo snímok nameralo Vorakarnovmu Zlatému Býkovi 177 km/h, no súhrnný hárok zaslaný prokuratúre uvádza 79 km/h – a dokonca má preklep ดวามเร็ว namiesto ความเร็ว (rýchlosť)."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch06_radar_technician",
+          "speakerId": "toll_tech",
+          "speakerLabel": {
+            "en": "Tollgate Radar Technician",
+            "sk": "Technik mýtneho radaru"
+          },
+          "thaiText": "เขาขับรถเร็วมากเมื่อคืน",
+          "thaiTransliteration": "khao khap rot reo mak muea-khuen",
+          "stagedHints": [
+            {
+              "en": "Spot the outward loop of ค vs. inward loop of ด in ดวามเร็ว -> ความเร็ว.",
+              "sk": "Všimni si vonkajšiu slučku ค oproti vnútornej slučke ด v ดวามเร็ว -> ความเร็ว."
+            },
+            {
+              "en": "Segment Subject (เขา) + Verb (ขับ) + Object (รถ) + Adverb (เร็วมาก) + Time (เมื่อคืน).",
+              "sk": "Rozdeľ Podmet (เขา) + Prísudok (ขับ) + Predmet (รถ) + Príslovku (เร็วมาก) + Čas (เมื่อคืน)."
+            }
+          ],
+          "text": {
+            "en": "The night-shift radar operator admits the car was flying at extreme speed last night before a senior commander ordered the 79 km/h recalculation based on a surprise 'eyewitness'.",
+            "sk": "Operátor radaru z nočnej zmeny priznáva, že auto včera v noci letelo extrémnou rýchlosťou predtým, než vyšší veliteľ nariadil prepočet na 79 km/h na základe prekvapivého „očitého svedka“."
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch06_close_01",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "text": {
+            "en": "That '79 km/h miracle' rests entirely on a sudden witness named Jaruchart—and he's already boarding a northbound coach at the bus depot.",
+            "sk": "Ten „zázrak 79 km/h“ stojí len na náhlom svedkovi menom Jaruchart – a ten už nastupuje do diaľkového autobusu na sever v autobusovom depe."
+          }
+        }
+      ],
+      "choices": [],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch06_radar_font",
+          "sourceSceneId": "act2_station_concourse",
+          "sourceHotspotId": "confused_transit_sign_06",
+          "titleEn": "Doctored 79 km/h Speed Report Header (ดวามเร็ว)",
+          "titleSk": "Upravená hlavička správy o rýchlosti 79 km/h (ดวามเร็ว)",
+          "summaryEn": "Font inspection exposes ด substituted for ค in ความเร็ว on the hastily fabricated 79 km/h physics addendum.",
+          "summarySk": "Inšpekcia písma odhaľuje ด nahradené namiesto ค v slove ความเร็ว na narýchlo sfabrišovanom fyzikálnom dodatku o 79 km/h.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "vorakarn"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch05_garage_receipt_forgery"
+          ],
+          "interpretedCorrectly": true
+        },
+        {
+          "evidenceId": "ev_ch06_radar_tampering",
+          "sourceSceneId": "act2_station_concourse",
+          "sourceHotspotId": "dialogue_06",
+          "titleEn": "Raw 177 km/h Tollgate Telemetry Log",
+          "titleSk": "Surový telemetrický záznam 177 km/h z mýtnej brány",
+          "summaryEn": "Technician testimony (เขาขับรถเร็วมากเมื่อคืน) and raw optical frames prove the Golden Bull was traveling at 177 km/h.",
+          "summarySk": "Výpoveď technika (เขาขับรถเร็วมากเมื่อคืน) a surové optické snímky dokazujú, že Zlatý Býk išiel rýchlosťou 177 km/h.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "vorakarn"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch06_radar_font"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act2_station_concourse"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act2_bus_depot_07"
+        }
+      ],
+      "contentReview": {
+        "status": "needsLegalCulturalReview"
+      }
     },
     {
       "sceneId": "act2_bus_depot_07",
@@ -317,7 +428,224 @@
       "outroText": "Jaruchart was nowhere near the crash; he was at the Chiang Mai bus depot. He's a bought-and-paid-for liar planted to destroy the case.",
       "outroTextSk": "Jaruchart nebol ani zďaleka pri nehode; bol v autobusovom depe do Chiang Mai. Je to podplatený klamár nasadený, aby zničil celý prípad.",
       "linguisticTip": "OBEC Stage 2: Tell apart the visual triad ข (high class), ช (low class, top tail), and ซ (low class, broken head).",
-      "linguisticTipSk": "OBEC Fáza 2: Rozlišujte vizuálnu trojicu ข (vysoká trieda), ช (nízka trieda, horný chvost) a ซ (nízka trieda, zlomená hlava)."
+      "linguisticTipSk": "OBEC Fáza 2: Rozlišujte vizuálnu trojicu ข (vysoká trieda), ช (nízka trieda, horný chvost) a ซ (nízka trieda, zlomená hlava).",
+      "learningObjectives": [
+        "distinguish_visual_triad_kho_cho_so",
+        "segment_svo_perjury_statement"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch07_open_01",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "text": {
+            "en": "We caught up with 'star witness' Jaruchart at Gate 4 of the northern bus depot. He swore he was driving behind Captain Siwakorn at midnight, yet his jacket pocket holds a Chiang Mai ticket receipt.",
+            "sk": "Dostihli sme „korunného svedka“ Jarucharta pri bráne č. 4 severného autobusového depa. Prisahal, že o polnoci šoféroval za kapitánom Siwakornom, no vo vrecku bundy má doklad o lístku do Chiang Mai."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch07_jaruchart_interrogation",
+          "speakerId": "jaruchart",
+          "speakerLabel": {
+            "en": "Jaruchart (Planted Witness)",
+            "sk": "Jaruchart (Nastrčený svedok)"
+          },
+          "thaiText": "พยานโกหกตำรวจ",
+          "thaiTransliteration": "pha-yan ko-hok tam-ruat",
+          "stagedHints": [
+            {
+              "en": "Check the tone mark on ซื่อตั๋วเชียงใหม่ -> ซื้อตั๋วเชียงใหม่.",
+              "sk": "Skontroluj tónovú značku na ซื่อตั๋วเชียงใหม่ -> ซื้อตั๋วเชียงใหม่."
+            },
+            {
+              "en": "Keep the prefix vowel โ- attached to ก in โกหก.",
+              "sk": "Ponechaj predponovú samohlásku โ- spojenú s ก v slove โกหก."
+            }
+          ],
+          "text": {
+            "en": "Sweating under the neon departure board, Jaruchart cracks when shown the timestamped Chiang Mai ticket stub.",
+            "sk": "Potiaci sa pod neónovou tabuľou odchodov sa Jaruchart zlomí, keď mu ukážete časovo opečiatkovaný ústrižok lístka do Chiang Mai."
+          }
+        },
+        {
+          "id": "ch07_callback_protected",
+          "speakerId": "jaruchart",
+          "speakerLabel": {
+            "en": "Jaruchart (Planted Witness)",
+            "sk": "Jaruchart (Nastrčený svedok)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "jaruchart_protected",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "\"If you keep me off the evening news, I'll give you the BTS cafe table where Banyin's fixer paid me—and the burner phone they gave me,\" Jaruchart whispers.",
+            "sk": "„Ak ma udržíte mimo večerných správ, prezradím vám stôl v kaviarni pri BTS, kde mi Banyinov sprostredkovateľ zaplatil – aj jednorazový telefón, ktorý mi dali,“ zašepká Jaruchart."
+          }
+        },
+        {
+          "id": "ch07_callback_exposed",
+          "speakerId": "jaruchart",
+          "speakerLabel": {
+            "en": "Jaruchart (Planted Witness)",
+            "sk": "Jaruchart (Nastrčený svedok)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "jaruchart_exposed",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Terrified after his lie is exposed at the terminal, Jaruchart blurts out the BTS cafe payoff location and scrambles toward his motorcycle.",
+            "sk": "Vydesený po odhalení svojho klamstva na termináli Jaruchart vyhŕkne miesto vyplatenia v kaviarni pri BTS a ponáhľa sa k svojmu motocyklu."
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch07_close_01",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "text": {
+            "en": "Jaruchart's 60 km/h story is dead. Trace his handler's payment to the cafe beneath BTS Thonglor.",
+            "sk": "Jaruchartova historka o 60 km/h padla. Vystopujme platbu od jeho riadiaceho dôstojníka do kaviarne pod stanicou BTS Thonglor."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "jaruchart_witness_handling",
+          "prompt": {
+            "en": "How do you deal with Jaruchart after proving his Chiang Mai ticket alibi is fake?",
+            "sk": "Ako naložíš s Jaruchartom po dokázaní, že jeho alibi s lístkom do Chiang Mai je falošné?"
+          },
+          "options": [
+            {
+              "id": "protect_jaruchart",
+              "label": {
+                "en": "Offer protective custody in exchange for a signed recantation and his burner phone route",
+                "sk": "Ponúkni mu ochranný dohľad výmenou za podpísané odvolanie výpovede a trasu s telefónom"
+              },
+              "responseText": {
+                "en": "Jaruchart agrees to cooperate quietly and warns you that his handlers monitor his highway route.",
+                "sk": "Jaruchart súhlasí s tichou spoluprácou a varuje ťa, že jeho ľudia sledujú jeho trasu po diaľnici."
+              },
+              "responseBeatId": "ch07_callback_protected",
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "targetId": "jaruchart_protected",
+                  "value": true
+                },
+                {
+                  "type": "adjustRelationship",
+                  "targetId": "jaruchart",
+                  "amount": 2
+                },
+                {
+                  "type": "updateEvidenceStatus",
+                  "targetId": "ev_ch07_perjury_admission",
+                  "value": "corroborated"
+                }
+              ]
+            },
+            {
+              "id": "expose_jaruchart_lie",
+              "label": {
+                "en": "Publicly expose his perjury at the depot counter to discredit the 79 km/h report immediately",
+                "sk": "Verejne odhaľ jeho krivú výpoveď pri prepážke v depe, aby si okamžite zdiskreditoval správu o 79 km/h"
+              },
+              "responseText": {
+                "en": "Reporters at the depot catch wind of the fake witness, alerting syndicate cleaners that Jaruchart is a liability.",
+                "sk": "Reportéri v depe sa dozvedia o falošnom svedkovi, čo zalarmuje čističov syndikátu, že Jaruchart je hrozbou."
+              },
+              "responseBeatId": "ch07_callback_exposed",
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "targetId": "jaruchart_exposed",
+                  "value": true
+                },
+                {
+                  "type": "adjustRelationship",
+                  "targetId": "jaruchart",
+                  "amount": -2
+                },
+                {
+                  "type": "adjustHeat",
+                  "amount": 10
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch07_chiang_mai_ticket",
+          "sourceSceneId": "act2_bus_depot_07",
+          "sourceHotspotId": "font_puzzle_07",
+          "titleEn": "Altered Chiang Mai Coach Ticket Receipt",
+          "titleSk": "Upravený doklad o autobusovom lístku do Chiang Mai",
+          "summaryEn": "Ticket stub (ซื้อตั๋วเชียงใหม่) places Jaruchart at the northern bus terminal during the midnight crash.",
+          "summarySk": "Ústrižok lístka (ซื้อตั๋วเชียงใหม่) umiestňuje Jarucharta počas polnočnej zrážky na severný autobusový terminál.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "jaruchart"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch06_radar_tampering"
+          ],
+          "interpretedCorrectly": true
+        },
+        {
+          "evidenceId": "ev_ch07_perjury_admission",
+          "sourceSceneId": "act2_bus_depot_07",
+          "sourceHotspotId": "dialogue_07",
+          "titleEn": "Jaruchart's Perjury Admission (พยานโกหกตำรวจ)",
+          "titleSk": "Jaruchartovo priznanie ku krivej výpovedi (พยานโกหกตำรวจ)",
+          "summaryEn": "Segmented statement confirms Jaruchart was paid to fabricate the 60 km/h eyewitness story.",
+          "summarySk": "Rozčlenená výpoveď potvrdzuje, že Jaruchart dostal zaplatené za vymyslenie svedectva o 60 km/h.",
+          "reliability": "unverified",
+          "category": "inferred",
+          "relatedCharacters": [
+            "jaruchart",
+            "banyin"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch07_chiang_mai_ticket"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act2_bus_depot_07"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act2_bts_cafe_08"
+        }
+      ],
+      "contentReview": {
+        "status": "needsLegalCulturalReview"
+      }
     },
     {
       "sceneId": "act2_bts_cafe_08",
@@ -476,7 +804,139 @@
       "outroText": "The fake bank slip was meticulously altered to hide the money trail from the Anti-Corruption Commission. But the subtle spelling error gave them away.",
       "outroTextSk": "Falošný bankový ústrižok bol precízne upravený, aby skryl finančnú stopu pred protikorupčnou komisiou. Drobná pravopisná chyba ich však prezradila.",
       "linguisticTip": "OBEC Stage 2: Differentiate the high class pairs (ผ, ฝ - inward loop) from low class pairs (พ, ฟ - outward loop).",
-      "linguisticTipSk": "OBEC Fáza 2: Rozlišujte páry vysokej triedy (ผ, ฝ - vnútorná slučka) od párov nízkej triedy (พ, ฟ - vonkajšia slučka)."
+      "linguisticTipSk": "OBEC Fáza 2: Rozlišujte páry vysokej triedy (ผ, ฝ - vnútorná slučka) od párov nízkej triedy (พ, ฟ - vonkajšia slučka).",
+      "learningObjectives": [
+        "differentiate_high_class_fo_fa_from_low_class_fo_fan",
+        "segment_compound_prepositional_phrase_khao_ban_chi"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch08_open_01",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "text": {
+            "en": "On the cafe table under BTS Thonglor: a cached LINE image of the payoff slip. The syndicate template substituted low-class ฟ for high-class ฝ in ฝากเงิน (deposit money).",
+            "sk": "Na kaviarenskom stole pod stanicou BTS Thonglor: uložený obrázok výplatného ústrižku zo siete LINE. Šablóna syndikátu nahradila ฝ vysokej triedy písmenom ฟ nízkej triedy v slove ฝากเงิน (vložiť peniaze)."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch08_bank_slip_analysis",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "thaiText": "พี่ชายฝากเงินเข้าบัญชี",
+          "thaiTransliteration": "phi-chai fak ngoen khao-ban-chi",
+          "stagedHints": [
+            {
+              "en": "Check the inward head loop of high-class ฝ vs. low-class ฟ in ฟากเงิน -> ฝากเงิน.",
+              "sk": "Skontroluj vnútornú slučku hlavičky vysokej triedy ฝ oproti nízkej triede ฟ v ฟากเงิน -> ฝากเงิน."
+            },
+            {
+              "en": "Do not cut inside the prefix vowel frames of เงิน (เ-ิ) or เข้า (เ-า).",
+              "sk": "Nerež vo vnútri predponových samohláskových rámcov v slovách เงิน (เ-ิ) alebo เข้า (เ-า)."
+            }
+          ],
+          "text": {
+            "en": "The transfer note mentions 'older brother' (พี่ชาย) depositing funds—the same account routing code that paid the Night Market 'tea money' in Chapter 4.",
+            "sk": "Poznámka k prevodu spomína „staršieho brata“ (พี่ชาย), ktorý vložil peniaze – rovnaký smerovací kód účtu, z ktorého bolo vyplatené „čajové“ na nočnom trhu v 4. kapitole."
+          }
+        },
+        {
+          "id": "ch08_callback_tea_money",
+          "speakerId": "noi",
+          "speakerLabel": {
+            "en": "Noi \"Echo\" (Phonetic Analyst)",
+            "sk": "Noi „Ozvena“ (Fonetická analytička)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "tea_money_chain_logged",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Matching this LINE slip against our hash-sealed Chapter 4 NVR log proves the same syndicate paymaster funded both the precinct silence and Jaruchart's perjury.",
+            "sk": "Porovnanie tohto ústrižku zo siete LINE s naším zapečateným záznamom NVR zo 4. kapitoly dokazuje, že ten istý pokladník syndikátu financoval mlčanie okrsku aj Jaruchartovu krivú výpoveď."
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch08_close_01",
+          "speakerId": "noi",
+          "speakerLabel": {
+            "en": "Noi \"Echo\" (Phonetic Analyst)",
+            "sk": "Noi „Ozvena“ (Fonetická analytička)"
+          },
+          "text": {
+            "en": "Wait—an emergency burst just came over the northern highway frequency! Cleaners are tailing Jaruchart's motorcycle right now.",
+            "sk": "Počkaj – cez frekvenciu severnej diaľnice práve preblesklo núdzové vysielanie! Čističi práve teraz sledujú Jaruchartov motocykel."
+          }
+        }
+      ],
+      "choices": [],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch08_bank_slip_forgery",
+          "sourceSceneId": "act2_bts_cafe_08",
+          "sourceHotspotId": "font_puzzle_08",
+          "titleEn": "Forged LINE Bank Transfer Slip (ฟากเงิน -> ฝากเงิน)",
+          "titleSk": "Sfalšovaný bankový ústrižok v sieti LINE (ฟากเงิน -> ฝากเงิน)",
+          "summaryEn": "Font inspection exposes low-class ฟ substituted for high-class ฝ on the payoff receipt.",
+          "summarySk": "Inšpekcia písma odhaľuje ฟ nízkej triedy nahradené namiesto ฝ vysokej triedy na potvrdenke o výplate.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "jaruchart",
+            "banyin"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch04_server_payout",
+            "ev_ch07_perjury_admission"
+          ],
+          "interpretedCorrectly": true
+        },
+        {
+          "evidenceId": "ev_ch08_account_transfer",
+          "sourceSceneId": "act2_bts_cafe_08",
+          "sourceHotspotId": "dialogue_08",
+          "titleEn": "Syndicate 'Older Brother' Account Routing Record",
+          "titleSk": "Záznam o smerovaní účtu „Staršieho brata“ syndikátu",
+          "summaryEn": "Segmented transaction note (พี่ชายฝากเงินเข้าบัญชี) links the witness payoff to the syndicate's central shell account.",
+          "summarySk": "Rozčlenená poznámka o transakcii (พี่ชายฝากเงินเข้าบัญชี) spája vyplatenie svedka s centrálnym schránkovým účtom syndikátu.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "banyin"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch08_bank_slip_forgery"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act2_bts_cafe_08"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act2_highway_ambush_09"
+        }
+      ],
+      "contentReview": {
+        "status": "machineValidated"
+      }
     },
     {
       "sceneId": "act2_highway_ambush_09",
@@ -633,7 +1093,257 @@
       "outroText": "We intercepted their radio command and aborted the ambush just in time. The assassins weren't just after his life; they were targeting his phone's SIM card.",
       "outroTextSk": "Zachytili sme ich rádiový príkaz a prekazili sme pascu práve včas. Vrahom nešlo len o jeho život; cielili na SIM kartu v jeho telefóne.",
       "linguisticTip": "OBEC Stage 2: Recognize minimal pairs contrasting high class (rising tone) and low class (mid tone), like ขา vs. คา.",
-      "linguisticTipSk": "OBEC Fáza 2: Rozpoznajte minimálne páry, ktoré dávajú do kontrastu vysokú triedu (stúpavý tón) a nízku triedu (stredný tón), ako napríklad ขา a คา."
+      "linguisticTipSk": "OBEC Fáza 2: Rozpoznajte minimálne páry, ktoré dávajú do kontrastu vysokú triedu (stúpavý tón) a nízku triedu (stredný tón), ako napríklad ขา a คา.",
+      "learningObjectives": [
+        "decode_kham_phuan_son_mue_thue",
+        "segment_high_and_low_class_threat_clause"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch09_open_01",
+          "speakerId": "noi",
+          "speakerLabel": {
+            "en": "Noi \"Echo\" (Phonetic Analyst)",
+            "sk": "Noi „Ozvena“ (Fonetická analytička)"
+          },
+          "text": {
+            "en": "Skid marks across the wet highway shoulder! An unmarked pickup forced Jaruchart's motorcycle into the guardrail. Before diving into the culvert, he shouted a Kham Phuan clue about where he hid his phone.",
+            "sk": "Brzdné stopy cez mokrú krajnicu diaľnice! Neoznačený pikap vytlačil Jaruchartov motocykel do zvodidiel. Predtým, než skočil do priepustu, zakričal nápovedu v Kham Phuan o tom, kde ukryl svoj telefón."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch09_jaruchart_distress",
+          "speakerId": "jaruchart",
+          "speakerLabel": {
+            "en": "Jaruchart (Ambushed Witness)",
+            "sk": "Jaruchart (Prepadnutý svedok)"
+          },
+          "thaiText": "คนร้ายตามฆ่าฉันที่ถนน",
+          "thaiTransliteration": "khon-rai tam-kha chan thi-tha-non",
+          "stagedHints": [
+            {
+              "en": "Invert the tone mantles on ซอนมื้อถือ to decode ซ่อนมือถือ ('hide the mobile phone').",
+              "sk": "Vymeň tónové plášte na ซอนมื้อถือ, čím dekóduješ ซ่อนมือถือ („schovať mobilný telefón“)."
+            },
+            {
+              "en": "Segment Subject (คนร้าย) + Verb (ตามฆ่า) + Object (ฉัน) + Place (ที่ถนน).",
+              "sk": "Rozdeľ Podmet (คนร้าย) + Prísudok (ตามฆ่า) + Predmet (ฉัน) + Miesto (ที่ถนน)."
+            }
+          ],
+          "text": {
+            "en": "Bleeding by the drainage ditch, Jaruchart gasps that the hit squad was sent to stage a fatal motorcycle accident and wipe his SIM card.",
+            "sk": "Krvácajúci pri odvodňovacej priekope Jaruchart lapá po dychu a hovorí, že komando bolo vyslané zinscenovať smrteľnú nehodu motocykla a vymazať jeho SIM kartu."
+          }
+        },
+        {
+          "id": "ch09_callback_jaruchart_trusts",
+          "speakerId": "jaruchart",
+          "speakerLabel": {
+            "en": "Jaruchart (Ambushed Witness)",
+            "sk": "Jaruchart (Prepadnutý svedok)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "jaruchart_protected",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Because you offered him protection at the depot in Chapter 7, Jaruchart immediately hands over the passcode to the hidden SIM card.",
+            "sk": "Keďže si mu v 7. kapitole v depe ponúkol ochranu, Jaruchart ti okamžite odovzdá prístupový kód k ukrytej SIM karte."
+          }
+        },
+        {
+          "id": "ch09_callback_jaruchart_panics",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "jaruchart_exposed",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "After being exposed at the depot in Chapter 7, Jaruchart is shaking too badly to speak at first—until Chai pulls the burner phone from the mile-marker post.",
+            "sk": "Po odhalení v depe v 7. kapitole sa Jaruchart spočiatku trasie príliš silno na to, aby prehovoril – až kým Chai nevytiahne jednorazový telefón z kilometrovníka."
+          }
+        },
+        {
+          "id": "ch09_resp_extract",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "jaruchart_safe",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "We got Jaruchart into the armored van before the second sweep arrived, and he pointed us straight to the hidden handset.",
+            "sk": "Dostali sme Jarucharta do pancierovej dodávky skôr, než dorazila druhá vlna prenasledovateľov, a ukázal nám priamo na ukrytý telefón."
+          }
+        },
+        {
+          "id": "ch09_resp_sim",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "sim_evidence_secured",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "We imaged the burner SIM card in a Faraday pouch before the remote wipe signal could reach it, then pulled Jaruchart to cover.",
+            "sk": "Vytvorili sme obraz SIM karty vo Faradayovom puzdre skôr, než ju mohol zasiahnuť signál na diaľkové vymazanie, a potom sme Jarucharta stiahli do krytu."
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch09_close_01",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "text": {
+            "en": "The SIM card's last encrypted coordinates point back to Bangkok: the Vibhavadi footbridge where taxi driver Uncle Nuam died in 2549.",
+            "sk": "Posledné zašifrované súradnice na SIM karte ukazujú späť do Bangkoku: na nadchod Vibhavadi, kde v roku 2549 zomrel taxikár strýko Nuam."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "highway_ambush_priority",
+          "prompt": {
+            "en": "Headlights sweep across the highway embankment—what is your first priority during the ambush?",
+            "sk": "Svetlomety prečesávajú násyp diaľnice – čo je tvojou prvou prioritou počas prepadnutia?"
+          },
+          "options": [
+            {
+              "id": "extract_jaruchart_first",
+              "label": {
+                "en": "Pull Jaruchart into the armored van first to guarantee the witness survives",
+                "sk": "Najprv vytiahni Jarucharta do pancierovej dodávky, aby si zaručil prežitie svedka"
+              },
+              "responseText": {
+                "en": "Jaruchart is extracted unharmed and gratefully reveals the exact culvert crevice holding his phone.",
+                "sk": "Jaruchart je vytiahnutý bez zranení a vďačne prezradí presnú štrbinu v priepuste, kde je jeho telefón."
+              },
+              "responseBeatId": "ch09_resp_extract",
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "targetId": "jaruchart_safe",
+                  "value": true
+                },
+                {
+                  "type": "adjustRelationship",
+                  "targetId": "jaruchart",
+                  "amount": 2
+                }
+              ]
+            },
+            {
+              "id": "secure_sim_card_first",
+              "label": {
+                "en": "Bag the hidden phone in a Faraday sleeve immediately before a remote wipe hits",
+                "sk": "Okamžite vlož ukrytý telefón do Faradayovho puzdra skôr, než dorazí signál na vymazanie"
+              },
+              "responseText": {
+                "en": "Vanya blocks the remote wipe just in time and corroborates the full SIM image before extracting Jaruchart.",
+                "sk": "Vanya práve včas zablokuje diaľkové vymazanie a potvrdí kompletný obraz SIM karty pred evakuáciou Jarucharta."
+              },
+              "responseBeatId": "ch09_resp_sim",
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "targetId": "sim_evidence_secured",
+                  "value": true
+                },
+                {
+                  "type": "updateEvidenceStatus",
+                  "targetId": "ev_ch09_ambush_sim",
+                  "value": "corroborated"
+                },
+                {
+                  "type": "adjustHeat",
+                  "amount": 5
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch09_ambush_sim",
+          "sourceSceneId": "act2_highway_ambush_09",
+          "sourceHotspotId": "kham_phuan_09",
+          "titleEn": "Jaruchart's Hidden Burner Phone SIM (ซ่อนมือถือ)",
+          "titleSk": "Ukrytá SIM karta z Jaruchartovho telefónu (ซ่อนมือถือ)",
+          "summaryEn": "Decoded Kham Phuan clue (ซอนมื้อถือ -> ซ่อนมือถือ) recovers the burner SIM linking today's hit squad to the 2549 footbridge case.",
+          "summarySk": "Dekódovaná stopa Kham Phuan (ซอนมื้อถือ -> ซ่อนมือถือ) zachráni SIM kartu spájajúcu dnešné komando s prípadom nadchodu z roku 2549.",
+          "reliability": "unverified",
+          "category": "inferred",
+          "relatedCharacters": [
+            "jaruchart",
+            "banyin"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch08_account_transfer"
+          ],
+          "interpretedCorrectly": true
+        },
+        {
+          "evidenceId": "ev_ch09_highway_distress",
+          "sourceSceneId": "act2_highway_ambush_09",
+          "sourceHotspotId": "dialogue_09",
+          "titleEn": "Highway Ambush Testimony (คนร้ายตามฆ่าฉันที่ถนน)",
+          "titleSk": "Svedectvo o prepadnutí na diaľnici (คนร้ายตามฆ่าฉันที่ถนน)",
+          "summaryEn": "Segmented statement proves the syndicate attempted to stage a fatal motorcycle crash to silence their own planted witness.",
+          "summarySk": "Rozčlenená výpoveď dokazuje, že syndikát sa pokúsil zinscenovať smrteľnú nehodu motocykla, aby umlčal vlastného nastrčeného svedka.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "jaruchart"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch09_ambush_sim"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act2_highway_ambush_09"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act2_vibhavadi_footbridge_10"
+        }
+      ],
+      "contentReview": {
+        "status": "needsLegalCulturalReview"
+      }
     },
     {
       "sceneId": "act2_vibhavadi_footbridge_10",
@@ -801,7 +1511,166 @@
       "outroText": "Uncle Nuam's \"suicide note\" was forged by Banyin's construction firm. The dark truth behind the 2549 assassination of Congresswoman Kobkul is finally emerging from the shadows.",
       "outroTextSk": "List na rozlúčku strýka Nuama sfalšovala Banyinova stavebná firma. Temná pravda o vražde poslankyne Kobkul z roku 2549 sa konečne vynára z tieňov.",
       "linguisticTip": "OBEC Stage 2: Synthesize all three Traiyang classes and check for font misprints among lookalikes like ด, ต, and ค.",
-      "linguisticTipSk": "OBEC Fáza 2: Syntetizujte všetky tri triedy Traiyang a skontrolujte chyby tlače medzi podobnými znakmi, ako sú ด, ต a ค."
+      "linguisticTipSk": "OBEC Fáza 2: Syntetizujte všetky tri triedy Traiyang a skontrolujte chyby tlače medzi podobnými znakmi, ako sú ด, ต a ค.",
+      "learningObjectives": [
+        "synthesize_traiyang_classes_in_historical_dossier",
+        "identify_repeated_do_dek_kho_khwai_forgery_signature"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch10_open_01",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "text": {
+            "en": "Standing on the Vibhavadi footbridge where taxi driver Uncle Nuam was found in 2549. Look at the archived 'suicide note' Captain Siwakorn was re-examining: it has the exact same ด/ค font swap (ดวามจริง -> ความจริง) as the 79 km/h radar report in Chapter 6.",
+            "sk": "Stojíme na nadchode Vibhavadi, kde v roku 2549 našli taxikára strýka Nuama. Pozri na archivovaný „list na rozlúčku“, ktorý kapitán Siwakorn znovu skúmal: má presne tú istú zámenu písma ด/ค (ดวามจริง -> ความจริง) ako správa o radare 79 km/h v 6. kapitole."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch10_footbridge_ghost",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "thaiText": "ลุงขับแท็กซี่ชนรถถัง",
+          "thaiTransliteration": "lung khap thaek-si chon rot-thang",
+          "stagedHints": [
+            {
+              "en": "Do not cut inside the prefix vowel frame แ-็ of แท็กซี่.",
+              "sk": "Nerež vo vnútri predponového samohláskového rámca แ-็ v slove แท็กซี่."
+            },
+            {
+              "en": "Compare the forged ด in ดวามจริง with the true ค in ความจริง ('truth').",
+              "sk": "Porovnaj sfalšované ด v ดวามจริง so skutočným ค v ความจริง („pravda“)."
+            }
+          ],
+          "text": {
+            "en": "Uncle Nuam witnessed the cement-truck hit squad that assassinated MP Kobkul in 2549—and after he drove his taxi into an armored vehicle in protest, the same syndicate printing press forged his note on this footbridge.",
+            "sk": "Strýko Nuam bol svedkom komanda s domiešavačom cementu, ktoré v roku 2549 zavraždilo poslankyňu Kobkul – a po tom, čo na protest narazil taxíkom do obrneného vozidla, tá istá tlačiareň syndikátu sfalšovala jeho list na tomto nadchode."
+          }
+        },
+        {
+          "id": "ch10_callback_jaruchart_safe",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "jaruchart_safe",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "With Jaruchart safely in protective custody after Chapter 9, he confirmed that MP Banyin's security chief still uses the Sky-Train Broadcast Tower to relay orders.",
+            "sk": "Keďže je Jaruchart po 9. kapitole v bezpečí v ochrannej väzbe, potvrdil, že šéf ochranky poslanca Banyina stále používa Vysielaciu vežu nadzemnej dráhy na odovzdávanie rozkazov."
+          }
+        },
+        {
+          "id": "ch10_callback_sim_decrypted",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "sim_evidence_secured",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "The Faraday-shielded SIM image we captured in Chapter 9 decodes directly to a microwave relay frequency atop the Sky-Train Broadcast Tower.",
+            "sk": "Obraz SIM karty z Faradayovho puzdra, ktorý sme zachytili v 9. kapitole, sa dekóduje priamo na mikrovlnnú reléovú frekvenciu na vrchole Vysielacej veže nadzemnej dráhy."
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch10_close_01",
+          "speakerId": "noi",
+          "speakerLabel": {
+            "en": "Noi \"Echo\" (Phonetic Analyst)",
+            "sk": "Noi „Ozvena“ (Fonetická analytička)"
+          },
+          "text": {
+            "en": "Act II connects the 2549 assassination and Uncle Nuam's footbridge death directly to Captain Siwakorn's murder. Now we climb to Act III: the Sky-Train Broadcast Tower.",
+            "sk": "Druhé dejstvo spája vraždu z roku 2549 a smrť strýka Nuama na nadchode priamo s vraždou kapitána Siwakorna. Teraz stúpame do 3. dejstva: na Vysielaciu vežu nadzemnej dráhy."
+          }
+        }
+      ],
+      "choices": [],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch10_forged_suicide_note",
+          "sourceSceneId": "act2_vibhavadi_footbridge_10",
+          "sourceHotspotId": "font_puzzle_10",
+          "titleEn": "2549 Footbridge Note Forgery (ดวามจริง -> ความจริง)",
+          "titleSk": "Sfalšovaný list z nadchodu z roku 2549 (ดวามจริง -> ความจริง)",
+          "summaryEn": "Identical ด/ค typographic defect links Uncle Nuam's 2549 note to the modern 79 km/h speed report.",
+          "summarySk": "Identická typografická chyba ด/ค spája list strýka Nuama z roku 2549 so súčasnou správou o rýchlosti 79 km/h.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "nuam",
+            "siwakorn",
+            "banyin"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch06_radar_font",
+            "ev_ch05_line_terminal"
+          ],
+          "interpretedCorrectly": true
+        },
+        {
+          "evidenceId": "ev_ch10_nuam_2549_crash",
+          "sourceSceneId": "act2_vibhavadi_footbridge_10",
+          "sourceHotspotId": "dialogue_10",
+          "titleEn": "Uncle Nuam's 2549 Vibhavadi Case File (ลุงขับแท็กซี่ชนรถถัง)",
+          "titleSk": "Spis strýka Nuama z Vibhavadi z roku 2549 (ลุงขับแท็กซี่ชนรถถัง)",
+          "summaryEn": "Reconstructed dossier confirms Uncle Nuam witnessed the 2549 Kobkul assassination before being silenced at the footbridge.",
+          "summarySk": "Zrekonštruovaný spis potvrdzuje, že strýko Nuam bol svedkom vraždy poslankyne Kobkul v roku 2549 predtým, než ho umlčali na nadchode.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "nuam",
+            "kobkul",
+            "banyin"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch10_forged_suicide_note"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act2_vibhavadi_footbridge_10"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act3_relay_antenna_11"
+        },
+        {
+          "type": "setFlag",
+          "targetId": "act2_completed",
+          "value": true
+        }
+      ],
+      "contentReview": {
+        "status": "needsLegalCulturalReview"
+      }
     }
   ]
 }

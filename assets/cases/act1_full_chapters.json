@@ -158,12 +158,243 @@
       "outroText": "The neon sign was deliberately forged in the report to silence Uncle Somchai's testimony. With the deception exposed, the oil trail leads us straight to the imposing gates of the Kraiwat family garage.",
       "outroTextSk": "Neónový nápis v správe sfalšovali úmyselne, aby umlčali svedectvo strýka Somchaia. S odhaleným klamstvom nás olejová stopa vedie priamo k impozantným bránam garáže rodiny Kraiwatovcov.",
       "linguisticTip": "OBEC Stage 1: Focus on mid-class consonants (ก จ ด ต บ ป อ) and the long vowel -า.",
-      "linguisticTipSk": "OBEC Fáza 1: Sústreďte sa na spoluhlásky strednej triedy (ก จ ด ต บ ป อ) a dlhú samohlásku -า."
+      "linguisticTipSk": "OBEC Fáza 1: Sústreďte sa na spoluhlásky strednej triedy (ก จ ด ต บ ป อ) a dlhú samohlásku -า.",
+      "learningObjectives": [
+        "identify_mid_class_consonants_and_headless_font_swap",
+        "segment_basic_svo_time_clause"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch01_open_01",
+          "speakerId": "narrator",
+          "speakerLabel": {
+            "en": "Field Dispatch",
+            "sk": "Terénne hlásenie"
+          },
+          "text": {
+            "en": "Monsoon rain washes over the Night Food Market. Minutes ago, a golden supercar struck Police Captain Siwakorn and vanished toward the Kraiwat private garage. Official precinct radio already claims Uncle Somchai's rice stall was closed—erasing the only witness.",
+            "sk": "Monzúnový dážď zmýva nočné trhovisko. Pred niekoľkými minútami zlatý superšport zrazil policajného kapitána Siwakorna a zmizol smerom k súkromnej garáži Kraiwatovcov. Oficiálna policajná vysielačka už tvrdí, že stánok s ryžou strýka Somchaia bol zatvorený – čím vymazáva jediného svedka."
+          }
+        },
+        {
+          "id": "ch01_open_02",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "text": {
+            "en": "Look at the steam rising from Somchai's cauldron and the doctored photo in the patrol report. Someone altered the neon sign character so the stall wouldn't register as an active eatery.",
+            "sk": "Pozri na paru stúpajúcu zo Somchaiovho kotla a upravenú fotku v hliadkovej správe. Niekto zmenil znak na neónovom nápise, aby stánok nebol vedený ako otvorená jedáleň."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch01_somchai_intro",
+          "speakerId": "somchai",
+          "speakerLabel": {
+            "en": "Uncle Somchai",
+            "sk": "Strýko Somchai"
+          },
+          "thaiText": "ฉันกินข้าวเมื่อวาน",
+          "thaiTransliteration": "chan kin khaao muea-waan",
+          "stagedHints": [
+            {
+              "en": "Break the continuous stream into Subject (ฉัน) + Verb (กิน) + Object (ข้าว) + Time (เมื่อวาน).",
+              "sk": "Rozdeľ súvislý prúd na Podmet (ฉัน) + Prísudok (กิน) + Predmet (ข้าว) + Čas (เมื่อวาน)."
+            },
+            {
+              "en": "Do not cut inside the compound vowel frame เ-ือ of เมื่อวาน.",
+              "sk": "Nerež vo vnútri zloženého samohláskového rámca เ-ือ v slove เมื่อวาน."
+            }
+          ],
+          "text": {
+            "en": "Uncle Somchai keeps his eyes on the wet asphalt, repeating a rehearsed timeline while hiding his delivery ledger under the counter.",
+            "sk": "Strýko Somchai upiera zrak na mokrý asfalt a opakuje nacvičenú časovú os, zatiaľ čo pod pultom skrýva svoju knihu dodávok."
+          }
+        },
+        {
+          "id": "ch01_callback_patient",
+          "speakerId": "somchai",
+          "speakerLabel": {
+            "en": "Uncle Somchai",
+            "sk": "Strýko Somchai"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "somchai_testimony_secured",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "\"Captain Siwakorn left his shorthand notes inside my rice delivery book before the golden car hit him,\" Somchai whispers, sliding you the damp pages.",
+            "sk": "„Kapitán Siwakorn nechal svoje poznámky bez medzier v mojej knihe dodávok ryže predtým, než ho zrazilo zlaté auto,“ zašepká Somchai a posunie ti vlhké strany."
+          }
+        },
+        {
+          "id": "ch01_callback_pressed",
+          "speakerId": "somchai",
+          "speakerLabel": {
+            "en": "Uncle Somchai",
+            "sk": "Strýko Somchai"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "somchai_feels_exposed",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Startled by your confrontation, Somchai admits the stall was open and points toward the Kraiwat garage oil trail, though he keeps his delivery book locked away.",
+            "sk": "Vyľakaný tvojou konfrontáciou Somchai prizná, že stánok bol otvorený, a ukáže na olejovú stopu ku garáži Kraiwatovcov, no svoju knihu dodávok nechá zamknutú."
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch01_close_01",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "text": {
+            "en": "Both the forged neon sign (ป้านข้าว -> ร้านข้าว) and Somchai's segmented statement contradict the precinct cover story. Follow the fresh oil slick to the Kraiwat garage gate.",
+            "sk": "Sfalšovaný neónový nápis (ป้านข้าว -> ร้านข้าว) aj rozčlenená výpoveď Somchaia vyvracajú kryciu verziu okrsku. Sledujme čerstvú olejovú stopu k bráne garáže Kraiwatovcov."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "somchai_interview_approach",
+          "prompt": {
+            "en": "How do you question Uncle Somchai about the crash outside his stall?",
+            "sk": "Ako sa opýtaš strýka Somchaia na zrážku pred jeho stánkom?"
+          },
+          "options": [
+            {
+              "id": "patient_reassure",
+              "label": {
+                "en": "Reassure him privately and promise to keep his name out of the precinct log",
+                "sk": "Súkromne ho uisti a sľúb, že jeho meno sa nedostane do policajného záznamu"
+              },
+              "responseText": {
+                "en": "Somchai exhales and trusts the team enough to share what Captain Siwakorn wrote before the crash.",
+                "sk": "Somchai si vydýchne a dôveruje tímu natoľko, že prezradí, čo si kapitán Siwakorn zapísal pred zrážkou."
+              },
+              "responseBeatId": "ch01_callback_patient",
+              "effects": [
+                {
+                  "type": "adjustRelationship",
+                  "targetId": "somchai",
+                  "amount": 2
+                },
+                {
+                  "type": "setFlag",
+                  "targetId": "somchai_testimony_secured",
+                  "value": true
+                },
+                {
+                  "type": "updateEvidenceStatus",
+                  "targetId": "ev_ch01_somchai_statement",
+                  "value": "corroborated"
+                }
+              ]
+            },
+            {
+              "id": "press_with_forgery",
+              "label": {
+                "en": "Confront him directly with the forged neon sign photo to force an immediate answer",
+                "sk": "Konfrontuj ho priamo so sfalšovanou fotkou neónového nápisu a žiadaj okamžitú odpoveď"
+              },
+              "responseText": {
+                "en": "Somchai confirms the golden supercar's direction under pressure, but syndicate lookouts notice the commotion.",
+                "sk": "Somchai pod tlakom potvrdí smer jazdy zlatého superšportu, no hliadky syndikátu si všimnú rozruch."
+              },
+              "responseBeatId": "ch01_callback_pressed",
+              "effects": [
+                {
+                  "type": "adjustRelationship",
+                  "targetId": "somchai",
+                  "amount": -1
+                },
+                {
+                  "type": "setFlag",
+                  "targetId": "somchai_feels_exposed",
+                  "value": true
+                },
+                {
+                  "type": "adjustHeat",
+                  "amount": 10
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch01_sign_forgery",
+          "sourceSceneId": "act1_market_stall_01",
+          "sourceHotspotId": "neon_sign_forgery",
+          "titleEn": "Doctored Market Neon Sign Photo",
+          "titleSk": "Upravená fotografia neónového nápisu na trhu",
+          "summaryEn": "Patrol report altered ร้านข้าว (rice shop) to ป้านข้าว by swapping ร with ป in a headless font to claim the stall was not operating.",
+          "summarySk": "Hliadková správa zmenila ร้านข้าว (reštaurácia s ryžou) na ป้านข้าว výmenou ร za ป v bezhlavom písme, aby tvrdila, že stánok nefungoval.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "somchai",
+            "chai"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch01_somchai_statement"
+          ],
+          "interpretedCorrectly": true
+        },
+        {
+          "evidenceId": "ev_ch01_somchai_statement",
+          "sourceSceneId": "act1_market_stall_01",
+          "sourceHotspotId": "witness_somchai_dialogue",
+          "titleEn": "Uncle Somchai's Timeline & Stall Ledger Lead",
+          "titleSk": "Časová os strýka Somchaia a stopa ku knihe dodávok",
+          "summaryEn": "Segmented statement (ฉันกินข้าวเมื่อวาน) and stall activity confirm Somchai witnessed the midnight crash and holds Siwakorn's margin notes.",
+          "summarySk": "Rozčlenená výpoveď (ฉันกินข้าวเมื่อวาน) a prevádzka stánku potvrdzujú, že Somchai bol svedkom polnočnej zrážky a má Siwakornove poznámky.",
+          "reliability": "unverified",
+          "category": "inferred",
+          "relatedCharacters": [
+            "somchai",
+            "siwakorn"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch01_sign_forgery"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act1_market_stall_01"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act1_garage_gate_02"
+        }
+      ],
+      "contentReview": {
+        "status": "machineValidated"
+      }
     },
     {
       "sceneId": "act1_garage_gate_02",
       "title": "Chapter 2: The Chauffeur's Confession",
       "titleSk": "Kapitola 2: Obetný baránok v garáži Zlatého Býka",
+      "backgroundAsset": "assets/scenes/act1_garage_gate_02.webp",
       "connectedNodes": [
         "act1_vip_banquet_03"
       ],
@@ -230,12 +461,212 @@
       "outroText": "The slow audio playback reveals the truth: Grandpa Dii only guarded the supercar; he didn't drive it. The real culprit is being shielded by powerful friends at a VIP banquet tonight.",
       "outroTextSk": "Spomalená zvuková nahrávka odhaľuje pravdu: Dedo Dii superšport iba strážil, nešoféroval ho. Skutočného vinníka dnes večer na VIP bankete chránia vplyvní priatelia.",
       "linguisticTip": "OBEC Stage 1: Anchor mid-class consonants with long vowels (-า, -ี, -ู, โ-) in live syllables (Kham Pen).",
-      "linguisticTipSk": "OBEC Fáza 1: Ukotvite spoluhlásky strednej triedy s dlhými samohláskami (-า, -ี, -ู, โ-) v živých slabikách (Kham Pen)."
+      "linguisticTipSk": "OBEC Fáza 1: Ukotvite spoluhlásky strednej triedy s dlhými samohláskami (-า, -ี, -ู, โ-) v živých slabikách (Kham Pen).",
+      "learningObjectives": [
+        "anchor_mid_class_consonants_in_live_syllables",
+        "preserve_prefix_vowel_frame_o"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch02_open_01",
+          "speakerId": "noi",
+          "speakerLabel": {
+            "en": "Noi \"Echo\" (Phonetic Analyst)",
+            "sk": "Noi „Ozvena“ (Fonetická analytička)"
+          },
+          "text": {
+            "en": "Listen to Grandpa Dii's cadence at the Kraiwat garage gate. The arresting officers wrote down a hit-and-run confession, but his actual Thai words say something completely different.",
+            "sk": "Počúvaj kadenciu Deda Diiho pri bráne garáže Kraiwatovcov. Zatýkajúci policajti zapísali priznanie k zrážke a úteku, no jeho skutočné thajské slová hovoria niečo úplne iné."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch02_dii_confession",
+          "speakerId": "grandpa_dii",
+          "speakerLabel": {
+            "en": "Grandpa Dii (Chauffeur)",
+            "sk": "Dedo Dii (Šofér)"
+          },
+          "thaiText": "ตาดีดูรถโต",
+          "thaiTransliteration": "taa dii duu rot too",
+          "stagedHints": [
+            {
+              "en": "Segment the five words: ตา (grandfather) + ดี (Dii/good) + ดู (watched/guarded) + รถ (car) + โต (big).",
+              "sk": "Rozdeľ päť slov: ตา (dedo) + ดี (Dii/dobrý) + ดู (strážil) + รถ (auto) + โต (veľké)."
+            },
+            {
+              "en": "Keep the prefix vowel โ- attached to ต in โต.",
+              "sk": "Nechaj predponovú samohlásku โ- spojenú s ต v slove โต."
+            }
+          ],
+          "text": {
+            "en": "Handcuffed beside the oil-stained gate, Grandpa Dii repeats that he merely watched the big car from the guardhouse while Young Master Vorakarn took the keys.",
+            "sk": "Spútaný vedľa brány poškvrnenej olejom Dedo Dii opakuje, že veľké auto iba strážil zo strážnice, zatiaľ čo mladý pán Vorakarn si vzal kľúče."
+          }
+        },
+        {
+          "id": "ch02_callback_cleared",
+          "speakerId": "grandpa_dii",
+          "speakerLabel": {
+            "en": "Grandpa Dii (Chauffeur)",
+            "sk": "Dedo Dii (Šofér)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "grandpa_dii_cleared",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "\"Thank you for listening to the tape,\" Grandpa Dii murmurs. \"Vorakarn drove straight from MP Banyin's banquet hall before the crash.\"",
+            "sk": "„Ďakujem, že ste si vypočuli pásku,“ zamrmle Dedo Dii. „Vorakarn šoféroval priamo z banketovej sály poslanca Banyina pred zrážkou.“"
+          }
+        },
+        {
+          "id": "ch02_callback_challenged",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "dii_arrest_challenged",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Calling out the patrol sergeant in front of the gate forced him to pause the booking, though Kraiwat security cameras just flagged our faces.",
+            "sk": "Verejná konfrontácia hliadkového seržanta pred bránou ho prinútila pozastaviť väzbu, no bezpečnostné kamery Kraiwatovcov práve zaznamenali naše tváre."
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch02_close_01",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "text": {
+            "en": "Grandpa Dii's statement (ตาดีดูรถโต) proves he only guarded the vehicle. Our next stop is the VIP banquet hall where Captain Siwakorn was last seen alive.",
+            "sk": "Výpoveď Deda Diiho (ตาดีดูรถโต) dokazuje, že vozidlo iba strážil. Našou ďalšou zastávkou je VIP banketová sála, kde kapitána Siwakorna naposledy videli živého."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "dii_interrogation_method",
+          "prompt": {
+            "en": "How do you handle the coerced confession at the Kraiwat garage gate?",
+            "sk": "Ako naložíš s vynúteným priznaním pri bráne garáže Kraiwatovcov?"
+          },
+          "options": [
+            {
+              "id": "verify_audio_quietly",
+              "label": {
+                "en": "Record and verify Dii's exact phrasing quietly for Judge Panida's file",
+                "sk": "Potichu nahraj a over presnú formuláciu Deda Diiho pre spis sudkyne Panidy"
+              },
+              "responseText": {
+                "en": "Noi isolates the clean voice print proving Dii said ดู (watched), not ขับ (drove).",
+                "sk": "Noi izoluje čistú hlasovú stopu dokazujúcu, že Dii povedal ดู (strážil), nie ขับ (šoféroval)."
+              },
+              "responseBeatId": "ch02_callback_cleared",
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "targetId": "grandpa_dii_cleared",
+                  "value": true
+                },
+                {
+                  "type": "adjustRelationship",
+                  "targetId": "dii",
+                  "amount": 2
+                },
+                {
+                  "type": "updateEvidenceStatus",
+                  "targetId": "ev_ch02_dii_audio",
+                  "value": "corroborated"
+                }
+              ]
+            },
+            {
+              "id": "challenge_arrest_publicly",
+              "label": {
+                "en": "Confront the arresting officers at the gate with the mistranscribed verb",
+                "sk": "Konfrontuj zatýkajúcich policajtov pri bráne so zle prepísaným slovesom"
+              },
+              "responseText": {
+                "en": "The officers back down under scrutiny, but syndicate lookouts report your interference.",
+                "sk": "Policajti pod dohľadom ustúpia, no hliadky syndikátu nahlásia tvoj zásah."
+              },
+              "responseBeatId": "ch02_callback_challenged",
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "targetId": "dii_arrest_challenged",
+                  "value": true
+                },
+                {
+                  "type": "adjustRelationship",
+                  "targetId": "dii",
+                  "amount": 1
+                },
+                {
+                  "type": "adjustHeat",
+                  "amount": 10
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch02_dii_audio",
+          "sourceSceneId": "act1_garage_gate_02",
+          "sourceHotspotId": "chauffeur_dialogue",
+          "titleEn": "Grandpa Dii's Gatehouse Audio Recording",
+          "titleSk": "Zvukový záznam Deda Diiho zo strážnice",
+          "summaryEn": "Segmented statement (ตาดีดูรถโต) confirms the elderly chauffeur only guarded the supercar and was framed as a scapegoat.",
+          "summarySk": "Rozčlenená výpoveď (ตาดีดูรถโต) potvrdzuje, že starší šofér superšport iba strážil a bol nastrčený ako obetný baránok.",
+          "reliability": "unverified",
+          "category": "inferred",
+          "relatedCharacters": [
+            "dii",
+            "vorakarn"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch01_somchai_statement"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act1_garage_gate_02"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act1_vip_banquet_03"
+        }
+      ],
+      "contentReview": {
+        "status": "needsThaiReview"
+      }
     },
     {
       "sceneId": "act1_vip_banquet_03",
       "title": "Chapter 3: The Banquet of 24 Badges",
       "titleSk": "Kapitola 3: Čínsky banket a dvadsaťštyri nemých svedkov",
+      "backgroundAsset": "assets/scenes/act1_vip_banquet_03.webp",
       "connectedNodes": [
         "act1_alley_radio_box"
       ],
@@ -295,7 +726,136 @@
       "outroText": "The banquet was a deadly trap. The officers sealed the witnesses' lips, but in the chaos, the CCTV server was ripped out to bury the evidence.",
       "outroTextSk": "Banket bol smrtiacou pascou. Policajti zapečatili svedkom ústa, no v chaose vytrhli server z bezpečnostných kamier, aby pochovali dôkazy.",
       "linguisticTip": "OBEC Stage 1: Contrast live syllables (ending in -น, -ม, -ง) with dead syllables (ending in -ก, -บ, -ด).",
-      "linguisticTipSk": "OBEC Fáza 1: Porovnajte živé slabiky (končiace na -น, -ม, -ง) s mŕtvymi slabikami (končiace na -ก, -บ, -ด)."
+      "linguisticTipSk": "OBEC Fáza 1: Porovnajte živé slabiky (končiace na -น, -ม, -ง) s mŕtvymi slabikami (končiace na -ก, -บ, -ด).",
+      "learningObjectives": [
+        "contrast_live_kham_pen_and_dead_kham_taai_syllables",
+        "segment_compound_verb_object_idiom"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch03_open_01",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "text": {
+            "en": "Twenty-four place settings for officers at MP Banyin's banquet table, and chlorine bleach poured right where Captain Siwakorn was sitting before he fled into the rain.",
+            "sk": "Dvadsaťštyri prestretých miest pre dôstojníkov pri banketovom stole poslanca Banyina a chlórové bielidlo vyliate presne tam, kde sedel kapitán Siwakorn predtým, než vybehol do dažďa."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch03_banquet_witness",
+          "speakerId": "banquet_waiter",
+          "speakerLabel": {
+            "en": "Terrified Banquet Server",
+            "sk": "Vydesený čašník z banketu"
+          },
+          "thaiText": "ตำรวจปิดปากพยาน",
+          "thaiTransliteration": "tam-ruat pit paak pha-yaan",
+          "stagedHints": [
+            {
+              "en": "Notice the dead stop endings in ปิด (-ด) and ปาก (-ก) versus the live sonorant ending in พยาน (-น).",
+              "sk": "Všimni si mŕtve koncovky v slovách ปิด (-ด) a ปาก (-ก) oproti živej sonorantnej koncovke v slove พยาน (-น)."
+            }
+          ],
+          "text": {
+            "en": "A kitchen server whispers from behind the service screen that senior officers ordered everyone in the hall to silence the witnesses and strip the security rack.",
+            "sk": "Čašník z kuchyne zašepká spoza paravánu, že vyšší dôstojníci nariadili všetkým v sále umlčať svedkov a vytrhnúť bezpečnostný server."
+          }
+        },
+        {
+          "id": "ch03_callback_somchai_ledger",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "somchai_testimony_secured",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Because Uncle Somchai trusted us with Siwakorn's delivery-book notes in Chapter 1, we can match the seat numbers at this banquet table directly to the officers who unplugged the CCTV rack.",
+            "sk": "Keďže nám strýko Somchai v 1. kapitole zveril Siwakornove poznámky z knihy dodávok, dokážeme priradiť čísla miest pri tomto stole priamo k dôstojníkom, ktorí odpojili kamerový server."
+          }
+        },
+        {
+          "id": "ch03_callback_somchai_guarded",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "somchai_feels_exposed",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Without Somchai's margin notes we don't have every officer's seat number yet, but the severed coaxial cables on the floor still point straight toward the canal.",
+            "sk": "Bez Somchaiových poznámok zatiaľ nemáme čísla sedadiel všetkých dôstojníkov, no pretrhnuté koaxiálne káble na podlahe stále vedú priamo ku kanálu."
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch03_close_01",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "text": {
+            "en": "They dumped the banquet hall's NVR server into the khlong behind the alley radio box. Grab the grappling line—we're dredging it up.",
+            "sk": "Hodili kamerový server z banketovej sály do kanála za uličnou rádiovou skrinkou. Vezmi hák s lanom – vylovíme ho."
+          }
+        }
+      ],
+      "choices": [],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch03_banquet_cleanup",
+          "sourceSceneId": "act1_vip_banquet_03",
+          "sourceHotspotId": "banquet_dialogue",
+          "titleEn": "Bleached VIP Banquet Floor & Severed CCTV Rack",
+          "titleSk": "Vybielená podlaha VIP banketu a vytrhnutý kamerový stojan",
+          "summaryEn": "Witness statement (ตำรวจปิดปากพยาน) confirms officers silenced banquet staff and dumped the CCTV server after Siwakorn confronted MP Banyin.",
+          "summarySk": "Výpoveď svedka (ตำรวจปิดปากพยาน) potvrdzuje, že policajti umlčali personál banketu a zbavili sa kamerového servera po tom, čo Siwakorn konfrontoval poslanca Banyina.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "banyin",
+            "siwakorn"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch01_somchai_statement",
+            "ev_ch02_dii_audio"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act1_vip_banquet_03"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act1_alley_radio_box"
+        }
+      ],
+      "contentReview": {
+        "status": "needsLegalCulturalReview"
+      }
     },
     {
       "sceneId": "act1_alley_radio_box",
@@ -371,7 +931,224 @@
       "outroText": "The decoded spoonerism confirms our worst fears: the \"tea money\" has been paid. The corruption runs deep, orchestrating the cover-up from the shadows.",
       "outroTextSk": "Dekódovaný spoonerizmus potvrdzuje naše najhoršie obavy: „čajové“ bolo zaplatené. Korupcia siaha hlboko a riadi utajovanie priamo z tieňov.",
       "linguisticTip": "OBEC Stage 1: Decode Kham Phuan slang by swapping vowel mantles while keeping initial consonants.",
-      "linguisticTipSk": "OBEC Fáza 1: Dekódujte slang Kham Phuan výmenou samohláskových plášťov, pričom počiatočné spoluhlásky zostávajú na mieste."
+      "linguisticTipSk": "OBEC Fáza 1: Dekódujte slang Kham Phuan výmenou samohláskových plášťov, pričom počiatočné spoluhlásky zostávajú na mieste.",
+      "learningObjectives": [
+        "decode_kham_phuan_vowel_mantle_swap",
+        "segment_compound_noun_khaa_nam_chaa"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch04_open_01",
+          "speakerId": "noi",
+          "speakerLabel": {
+            "en": "Noi \"Echo\" (Phonetic Analyst)",
+            "sk": "Noi „Ozvena“ (Fonetická analytička)"
+          },
+          "text": {
+            "en": "While Chai pulls the banquet server housing out of the canal mud, listen to the relay box. Street lookouts are disguising their payoff confirmation with Kham Phuan syllable inversion.",
+            "sk": "Zatiaľ čo Chai ťahá schránku banketového servera z bahna kanála, počúvaj reléovú skrinku. Pouličné hliadky maskujú potvrdenie o výplate pomocou slabičnej inverzie Kham Phuan."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch04_radio_intercept",
+          "speakerId": "radio_dispatch",
+          "speakerLabel": {
+            "en": "Scrambled Khlong Relay",
+            "sk": "Kódované relé pri kanáli"
+          },
+          "thaiText": "บอสจ่ายค่าน้ำชาวันนี้",
+          "thaiTransliteration": "bos jaai khaa-nam-chaa wan-nii",
+          "stagedHints": [
+            {
+              "en": "Swap the vowel/tone mantles on นาช้ำ to reveal น้ำชา (tea).",
+              "sk": "Vymeň samohláskové a tónové plášte na นาช้ำ, čím odhalíš น้ำชา (čaj)."
+            },
+            {
+              "en": "Keep ค่าน้ำชา together as the compound object ('tea-money bribe').",
+              "sk": "Ponechaj ค่าน้ำชา spolu ako zložený predmet („úplatok – čajové“)."
+            }
+          ],
+          "text": {
+            "en": "The relay crackles with a coded dispatch confirming that the 'Boss' distributed tea-money bribes today to seal the precinct's silence.",
+            "sk": "V relé praská kódované hlásenie potvrdzujúce, že „Boss“ dnes rozdal úplatky (čajové), aby si poistil mlčanie okrsku."
+          }
+        },
+        {
+          "id": "ch04_callback_custody",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "tea_money_chain_logged",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Hash-sealing the dredged NVR drive and the Kham Phuan audio log gives Judge Panida an unbreakable chain of custody.",
+            "sk": "Zapečatenie vyloveného disku NVR a záznamu Kham Phuan pomocou kryptografického hashu dáva sudkyni Panide nespochybniteľnú dôkaznú reťaz."
+          }
+        },
+        {
+          "id": "ch04_callback_leaked",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "tea_money_leaked",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Playing the decoded payoff audio back over their own frequency rattled the canal lookouts—one of them just bolted past the dock where Siwakorn hid his phone.",
+            "sk": "Prehratie dekódovanej nahrávky o úplatkoch späť do ich vlastnej frekvencie vyľakalo hliadky pri kanáli – jeden z nich práve ušiel okolo móla, kde Siwakorn ukryl telefón."
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch04_close_01",
+          "speakerId": "noi",
+          "speakerLabel": {
+            "en": "Noi \"Echo\" (Phonetic Analyst)",
+            "sk": "Noi „Ozvena“ (Fonetická analytička)"
+          },
+          "text": {
+            "en": "With นาช้ำ decoded to น้ำชา and the payoff logged, the server's last ping points fifty meters down the canal to the smuggler's dock.",
+            "sk": "Keď je นาช้ำ dekódované na น้ำชา a výplata zaznamenaná, posledný signál servera ukazuje päťdesiat metrov dolu kanálom k pašeráckemu mólu."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "tea_money_handling",
+          "prompt": {
+            "en": "How do you handle the recovered khlong server and the decoded 'tea-money' radio intercept?",
+            "sk": "Ako naložíš s vyloveným serverom z kanála a dekódovaným odpočúvaním o „čajovom“?"
+          },
+          "options": [
+            {
+              "id": "log_chain_of_custody",
+              "label": {
+                "en": "Cryptographically seal the drive and radio capture for judicial chain of custody",
+                "sk": "Kryptograficky zapečať disk a rádiový záznam pre súdnu dôkaznú reťaz"
+              },
+              "responseText": {
+                "en": "Dr. Vanya signs the SHA-256 manifest, corroborating the bribe intercept for court.",
+                "sk": "Dr. Vanya podpíše manifest SHA-256, čím potvrdí záznam o úplatku pre súd."
+              },
+              "responseBeatId": "ch04_callback_custody",
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "targetId": "tea_money_chain_logged",
+                  "value": true
+                },
+                {
+                  "type": "adjustRelationship",
+                  "targetId": "vanya",
+                  "amount": 2
+                },
+                {
+                  "type": "updateEvidenceStatus",
+                  "targetId": "ev_ch04_tea_money_radio",
+                  "value": "corroborated"
+                }
+              ]
+            },
+            {
+              "id": "street_leverage_leak",
+              "label": {
+                "en": "Broadcast the decoded payoff back onto the lookouts' channel to flush out their courier",
+                "sk": "Odvysielaj dekódovanú výplatu späť do kanála hliadok, aby si vyplašil ich kuriéra"
+              },
+              "responseText": {
+                "en": "Chai grins as the lookouts panic on the dock, though syndicate heat rises across the district.",
+                "sk": "Chai sa uškrnie, keď hliadky na móle spanikária, no tlak syndikátu v štvrti stúpne."
+              },
+              "responseBeatId": "ch04_callback_leaked",
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "targetId": "tea_money_leaked",
+                  "value": true
+                },
+                {
+                  "type": "adjustRelationship",
+                  "targetId": "chai",
+                  "amount": 2
+                },
+                {
+                  "type": "adjustHeat",
+                  "amount": 10
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch04_tea_money_radio",
+          "sourceSceneId": "act1_alley_radio_box",
+          "sourceHotspotId": "radio_kham_phuan_code",
+          "titleEn": "Decoded 'Tea Money' (น้ำชา) Radio Intercept",
+          "titleSk": "Dekódovaný rádiový odposluch o „čajovom“ (น้ำชา)",
+          "summaryEn": "Kham Phuan inversion (นาช้ำ -> น้ำชา) reveals coordinated bribe payouts after the banquet cover-up.",
+          "summarySk": "Inverzia Kham Phuan (นาช้ำ -> น้ำชา) odhaľuje koordinované vyplácanie úplatkov po zahmlievaní na bankete.",
+          "reliability": "unverified",
+          "category": "inferred",
+          "relatedCharacters": [
+            "banyin",
+            "noi"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch03_banquet_cleanup"
+          ],
+          "interpretedCorrectly": true
+        },
+        {
+          "evidenceId": "ev_ch04_server_payout",
+          "sourceSceneId": "act1_alley_radio_box",
+          "sourceHotspotId": "server_dialogue",
+          "titleEn": "Dredged Khlong NVR Server Log",
+          "titleSk": "Záznam z vyloveného kamerového servera NVR",
+          "summaryEn": "Segmented dispatch (บอสจ่ายค่าน้ำชาวันนี้) timestamps the payoff to the exact hour the banquet server was submerged.",
+          "summarySk": "Rozčlenená správa (บอสจ่ายค่าน้ำชาวันนี้) datuje výplatu úplatku na presnú hodinu, keď bol banketový server potopený.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "banyin"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch04_tea_money_radio"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act1_alley_radio_box"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act1_canal_dock_05"
+        }
+      ],
+      "contentReview": {
+        "status": "needsThaiReview"
+      }
     },
     {
       "sceneId": "act1_canal_dock_05",
@@ -540,7 +1317,164 @@
       "outroText": "The garage receipt was a cheap, manipulated forgery, proving the supercar was indeed on the road. Armed with these fragments of truth, we head to the neon transit hub.",
       "outroTextSk": "Účtenka z garáže bol len lacný, zmanipulovaný falzifikát, ktorý dokazuje, že superšport bol skutočne na ceste. Vyzbrojení týmito úlomkami pravdy mierime do neónového dopravného uzla.",
       "linguisticTip": "OBEC Stage 1: Identify Thai numerals (๒๕๔๙) and distinguish the short-tailed บ from the long-tailed ป in modern fonts.",
-      "linguisticTipSk": "OBEC Fáza 1: Identifikujte thajské číslice (๒๕๔๙) a rozlíšte บ s krátkym chvostom od ป s dlhým chvostom v moderných fontoch."
+      "linguisticTipSk": "OBEC Fáza 1: Identifikujte thajské číslice (๒๕๔๙) a rozlíšte บ s krátkym chvostom od ป s dlhým chvostom v moderných fontoch.",
+      "learningObjectives": [
+        "distinguish_short_tail_bo_baimai_from_long_tail_po_plaa",
+        "segment_high_and_low_class_svo_dispatch"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch05_open_01",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "text": {
+            "en": "Wedged under the dock pilings in a sealed dry-bag: Captain Siwakorn's phone, plus a backdated garage repair invoice meant to claim Vorakarn's Golden Bull supercar was in the shop all week.",
+            "sk": "Zakliesnené pod piliermi móla vo vodotesnom vrecku: telefón kapitána Siwakorna a antidatovaná faktúra z autoservisu, ktorá mala tvrdiť, že Vorakarnov superšport Zlatý Býk bol celý týždeň v oprave."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch05_terminal_intro",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "thaiText": "เขาส่งของคืนนี้",
+          "thaiTransliteration": "khao song khong khuen-nii",
+          "stagedHints": [
+            {
+              "en": "Do not cut inside the prefix vowel frame เ-า of เขา.",
+              "sk": "Nerež vo vnútri predponového samohláskového rámca เ-า v slove เขา."
+            },
+            {
+              "en": "Compare the upward tail on ป vs. บ in อู่ปางกอก -> อู่บางกอก.",
+              "sk": "Porovnaj horný chvostík na ป a บ v อู่ปางกอก -> อู่บางกอก."
+            }
+          ],
+          "text": {
+            "en": "Siwakorn's last saved draft links tonight's contraband transfer at the transit hub to Case File 2549—the assassination of MP Kobkul.",
+            "sk": "Posledný uložený koncept kapitána Siwakorna spája dnešný nočný presun kontrabandu v dopravnom uzle so spisom č. 2549 – vraždou poslankyne Kobkul."
+          }
+        },
+        {
+          "id": "ch05_callback_clean_custody",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "tea_money_chain_logged",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Because we sealed the khlong server chain of custody in Chapter 4, Siwakorn's phone keys authenticate the forged garage invoice automatically.",
+            "sk": "Keďže sme v 4. kapitole zapečatili dôkaznú reťaz servera z kanála, kľúče zo Siwakornovho telefónu automaticky potvrdzujú pravosť záznamu o sfalšovanej faktúre z garáže."
+          }
+        },
+        {
+          "id": "ch05_callback_street_leak",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "tea_money_leaked",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Flushing out the canal courier in Chapter 4 paid off—he dropped the physical copy of the forged Bangkok Garage receipt right by the mooring post.",
+            "sk": "Vyplašenie kuriéra pri kanáli v 4. kapitole sa vyplatilo – priamo pri kotviacom stĺpe stratil fyzickú kópiu sfalšovanej účtenky z Garáže Bangkok."
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch05_close_01",
+          "speakerId": "noi",
+          "speakerLabel": {
+            "en": "Noi \"Echo\" (Phonetic Analyst)",
+            "sk": "Noi „Ozvena“ (Fonetická analytička)"
+          },
+          "text": {
+            "en": "Act I is clear: Vorakarn Kraiwat's Golden Bull was on the road, Grandpa Dii was framed, and Siwakorn was killed because he connected MP Banyin's banquet to the 2549 assassination. Next stop: the Neon Transit Hub.",
+            "sk": "Prvé dejstvo je jasné: Zlatý Býk Vorakarna Kraiwata bol na ceste, Deda Diiho nastrčili a Siwakorna zabili, pretože spojil banket poslanca Banyina s vraždou z roku 2549. Ďalšia zastávka: Neónový dopravný uzol."
+          }
+        }
+      ],
+      "choices": [],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch05_line_terminal",
+          "sourceSceneId": "act1_canal_dock_05",
+          "sourceHotspotId": "line_terminal_leak",
+          "titleEn": "Captain Siwakorn's Waterproofed Phone & 2549 Note",
+          "titleSk": "Vodotesný telefón kapitána Siwakorna a poznámka k spisu 2549",
+          "summaryEn": "Recovered LINE dispatch links tonight's transit transfer to the 2549 assassination of MP Kobkul.",
+          "summarySk": "Získaná správa zo siete LINE spája dnešný presun v dopravnom uzle s vraždou poslankyne Kobkul z roku 2549.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "siwakorn",
+            "banyin",
+            "vorakarn"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch04_server_payout"
+          ],
+          "interpretedCorrectly": true
+        },
+        {
+          "evidenceId": "ev_ch05_garage_receipt_forgery",
+          "sourceSceneId": "act1_canal_dock_05",
+          "sourceHotspotId": "dock_font_puzzle",
+          "titleEn": "Forged Bangkok Garage Alibi Receipt (อู่ปางกอก)",
+          "titleSk": "Sfalšovaná alibistická účtenka z Garáže Bangkok (อู่ปางกอก)",
+          "summaryEn": "Font inspection exposes ป swapped for บ in อู่บางกอก, disproving the alibi that the Golden Bull supercar was in the shop.",
+          "summarySk": "Inšpekcia písma odhaľuje ป vymenené za บ v อู่บางกอก, čím vyvracia alibi, že superšport Zlatý Býk bol v servise.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "vorakarn",
+            "dii"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch02_dii_audio"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act1_canal_dock_05"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act2_station_concourse"
+        },
+        {
+          "type": "setFlag",
+          "targetId": "act1_completed",
+          "value": true
+        }
+      ],
+      "contentReview": {
+        "status": "machineValidated"
+      }
     }
   ]
 }

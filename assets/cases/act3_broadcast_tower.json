@@ -5,6 +5,12 @@
   "obecStage": 3,
   "title": "The Broadcast Tower Cover-Up",
   "titleSk": "Kamufláž vo Vysielacej veži",
+  "storyIntro": "High above Bangkok's sky-train lines, the Broadcast Tower hums with pirate relays, a live on-air confession, altered toxicology logs, and a deleted Interpol Red Notice—until a chilling ransom threat targets Judge Panida's older brother.",
+  "storyIntroSk": "Vysoko nad traťami nadzemnej dráhy v Bangkoku bzučí Vysielacia veža pirátskymi relé, priznaním v priamom prenose, upravenými toxikologickými záznamami a vymazaným červeným obežníkom Interpolu – až kým mrazivá vyhrážka únosom nezasiahne staršieho brata sudkyne Panidy.",
+  "storyOutro": "The dropped charges were coerced through a hostage crisis: MP Banyin's men have abducted Judge Panida's brother, archivist Arthit, and imprisoned him inside Wat Molilok.",
+  "storyOutroSk": "Stiahnutie obžaloby bolo vynútené rukojemníckou krízou: ľudia poslanca Banyina uniesli brata sudkyne Panidy, archivára Arthita, a uväznili ho v chráme Wat Molilok.",
+  "linguisticTip": "Act 3 Tip: Master tone minimal triads, Kham Phuan inversions, and high/low consonant pairs under broadcast pressure.",
+  "linguisticTipSk": "Act 3 Tip SK: Ovládnite tónové minimálne trojice, inverzie Kham Phuan a páry spoluhlások vysokej a nízkej triedy pod tlakom vysielania.",
   "nodes": [
     {
       "sceneId": "act3_relay_antenna_11",
@@ -88,7 +94,119 @@
       "fieldNotesEn": "Linguistic anomalies found in the local thug's speech patterns. The use of Kham Phuan slang indicates a deeper criminal network.",
       "fieldNotesSk": "Lingvistické anomálie nájdené vo vyjadrovaní miestneho zločinca. Použitie slangu Kham Phuan naznačuje hlbšiu kriminálnu sieť.",
       "cliffhangerEn": "But the cement was just the beginning. The real broadcast is about to go live.",
-      "cliffhangerSk": "Ale cement bol len začiatok. Skutočné vysielanie sa práve začína."
+      "cliffhangerSk": "Ale cement bol len začiatok. Skutočné vysielanie sa práve začína.",
+      "learningObjectives": [
+        "decode_kham_phuan_puen_nai_puun",
+        "segment_complex_serial_verb_construction"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch11_open_01",
+          "speakerId": "noi",
+          "speakerLabel": {
+            "en": "Noi \"Echo\" (Phonetic Analyst)",
+            "sk": "Noi „Ozvena“ (Fonetická analytička)"
+          },
+          "text": {
+            "en": "Up on the rain-lashed antenna catwalk, MP Banyin's construction dispatcher is using Kham Phuan slang (ปูในป่าน -> ปืนในปูน) to move the 2549 assault rifles inside highway cement mixers.",
+            "sk": "Hore na dažďom bičovanej lávke pri anténe stavebný dispečer poslanca Banyina používa slang Kham Phuan (ปูในป่าน -> ปืนในปูน) na presun útočných pušiek z roku 2549 vo vnútri diaľničných domiešavačov cementu."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch11_cement_relay",
+          "speakerId": "relay_dispatcher",
+          "speakerLabel": {
+            "en": "Pirate Relay Dispatcher",
+            "sk": "Dispečer pirátskeho relé"
+          },
+          "thaiText": "ทหารบกถือปืนแบกปูนไปโบกตึก",
+          "thaiTransliteration": "tha-haan bok thue puen baek puun pai book tuek",
+          "stagedHints": [
+            {
+              "en": "Swap the vowel mantles on ปูในป่าน to decode ปืนในปูน ('guns in the cement').",
+              "sk": "Vymeň samohláskové plášte na ปูในป่าน, čím dekóduješ ปืนในปูน („zbrane v cemente“)."
+            },
+            {
+              "en": "Do not cut inside the prefix vowel frames แ- (แบก), ไ- (ไป), or โ- (โบก).",
+              "sk": "Nerež vo vnútri predponových samohláskových rámcov แ- (แบก), ไ- (ไป) ani โ- (โบก)."
+            }
+          ],
+          "text": {
+            "en": "The relay uses a classic Thai tongue-twister cadence as an authentication passphrase for the cement-truck weapons convoy.",
+            "sk": "Relé používa klasickú kadenciu thajského jazykolamu ako overovacie heslo pre konvoj so zbraňami v domiešavačoch cementu."
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch11_close_01",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "text": {
+            "en": "The relay logs prove Banyin's cement trucks hid the 2549 rifles that killed MP Kobkul. Wait—Studio B below us just went live with an emergency call-in!",
+            "sk": "Záznamy z relé dokazujú, že Banyinove domiešavače cementu ukrývali pušky z roku 2549, ktorými zavraždili poslankyňu Kobkul. Počkaj – Štúdio B pod nami práve spustilo živé vysielanie s núdzovým telefonátom!"
+          }
+        }
+      ],
+      "choices": [],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch11_cement_weapons_relay",
+          "sourceSceneId": "act3_relay_antenna_11",
+          "sourceHotspotId": "kp_11",
+          "titleEn": "Decoded 'Guns in the Cement' (ปืนในปูน) Relay Log",
+          "titleSk": "Dekódovaný záznam relé „Zbrane v cemente“ (ปืนในปูน)",
+          "summaryEn": "Kham Phuan inversion (ปูในป่าน -> ปืนในปูน) exposes how the 2549 assassination rifles were smuggled inside MP Banyin's cement trucks.",
+          "summarySk": "Inverzia Kham Phuan (ปูในป่าน -> ปืนในปูน) odhaľuje, ako boli pušky z vraždy v roku 2549 prepašované v domiešavačoch cementu poslanca Banyina.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "banyin",
+            "kobkul"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch10_nuam_2549_crash"
+          ],
+          "interpretedCorrectly": true
+        },
+        {
+          "evidenceId": "ev_ch11_cement_convoy_dispatch",
+          "sourceSceneId": "act3_relay_antenna_11",
+          "sourceHotspotId": "sd_11",
+          "titleEn": "Broadcast Tower Pirate Convoy Passphrase",
+          "titleSk": "Overovacie heslo pirátskeho konvoja z Vysielacej veže",
+          "summaryEn": "Segmented dispatch (ทหารบกถือปืนแบกปูนไปโบกตึก) authenticates the routing manifest between the highway depot and Wat Molilok.",
+          "summarySk": "Rozčlenená správa (ทหารบกถือปืนแบกปูนไปโบกตึก) potvrdzuje prepravný manifest medzi diaľničným depom a chrámom Wat Molilok.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "banyin"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch11_cement_weapons_relay"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act3_relay_antenna_11"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act3_live_studio_12"
+        }
+      ],
+      "contentReview": {
+        "status": "needsThaiReview"
+      }
     },
     {
       "sceneId": "act3_live_studio_12",
@@ -167,7 +285,225 @@
       "fieldNotesEn": "The confession seems scripted, but the phonetic slips reveal the speaker's true origin.",
       "fieldNotesSk": "Priznanie sa zdá byť vopred pripravené, ale fonetické prešľapy odhaľujú skutočný pôvod hovorcu.",
       "cliffhangerEn": "The transmission was cut short. Who pulled the plug?",
-      "cliffhangerSk": "Vysielanie bolo prerušené. Kto vytiahol kábel zo zásuvky?"
+      "cliffhangerSk": "Vysielanie bolo prerušené. Kto vytiahol kábel zo zásuvky?",
+      "learningObjectives": [
+        "distinguish_tone_minimal_triad_suea",
+        "segment_abbreviation_so_so_in_news_ticker"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch12_open_01",
+          "speakerId": "noi",
+          "speakerLabel": {
+            "en": "Noi \"Echo\" (Phonetic Analyst)",
+            "sk": "Noi „Ozvena“ (Fonetická analytička)"
+          },
+          "text": {
+            "en": "Inside Studio B, Former MP Chalong is on the live phone feed claiming he shot the officer in 'self-defense'—trying to take the fall for Banyin's network while slipping a Kham Phuan code (เสือใส่เสื้อ -> เสื้อใต้เสื่อ) to his cleanup crew.",
+            "sk": "V Štúdiu B je bývalý poslanec Chalong v živom telefonickom prenose a tvrdí, že policajta zastrelil v „sebaobrane“ – snaží sa vziať vinu za Banyinovu sieť a zároveň podsúva kód Kham Phuan (เสือใส่เสื้อ -> เสื้อใต้เสื่อ) svojmu čistiacemu tímu."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch12_chalong_live",
+          "speakerId": "chalong",
+          "speakerLabel": {
+            "en": "Former MP Chalong (On-Air Caller)",
+            "sk": "Bývalý poslanec Chalong (Volajúci vo vysielaní)"
+          },
+          "thaiText": "อดีตสส.ยิงตำรวจตาย",
+          "thaiTransliteration": "a-diit so-so ying tam-ruat taai",
+          "stagedHints": [
+            {
+              "en": "Keep the abbreviation อดีตสส. ('former MP') together as the Subject.",
+              "sk": "Ponechaj skratku อดีตสส. („bývalý poslanec“) spolu ako Podmet."
+            },
+            {
+              "en": "Decode เสือใส่เสื้อ to เสื้อใต้เสื่อ ('vest under the mat') by contrasting rising, low, and falling tones.",
+              "sk": "Dekóduj เสือใส่เสื้อ na เสื้อใต้เสื่อ („vesta pod rohožou“) rozlíšením stúpavého, nízkeho a klesavého tónu."
+            }
+          ],
+          "text": {
+            "en": "Chalong's scripted self-defense story contradicts the ballistic angle—and his hidden phrase reveals where the punctured police vest was stashed.",
+            "sk": "Chalongova naučená verzia o sebaobrane odporuje balistickému uhlu – a jeho skrytá fráza prezrádza, kde bola ukrytá prestrelená policajná vesta."
+          }
+        },
+        {
+          "id": "ch12_callback_corroborated",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "broadcast_corroborated",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Recovering the hidden vest under the studio mat before airing the clip proves Chalong's self-defense claim was staged to shield MP Banyin.",
+            "sk": "Získanie ukrytej vesty spod štúdiovej rohože pred zverejnením klipu dokazuje, že Chalongovo tvrdenie o sebaobrane bolo zinscenované na ochranu poslanca Banyina."
+          }
+        },
+        {
+          "id": "ch12_callback_raw_stream",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "broadcast_published_raw",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Dumping the raw call onto the public feed sent shockwaves through the tower, though defense lawyers are already arguing the unverified stream is hearsay.",
+            "sk": "Vypustenie surového telefonátu do verejného vysielania otriaslo celou vežou, hoci obhajcovia už tvrdia, že neoverený stream je len počutie."
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch12_close_01",
+          "speakerId": "noi",
+          "speakerLabel": {
+            "en": "Noi \"Echo\" (Phonetic Analyst)",
+            "sk": "Noi „Ozvena“ (Fonetická analytička)"
+          },
+          "text": {
+            "en": "While the studio was distracted by Chalong's call, someone in the Forensic Science Wing altered Vorakarn Kraiwat's blood toxicology file. Move!",
+            "sk": "Kým bolo štúdio rozptýlené Chalongovým telefonátom, niekto v krídle Forenznej vedy upravil toxikologický spis Vorakarna Kraiwata. Poďme!"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "chalong_broadcast_response",
+          "prompt": {
+            "en": "How do you handle Former MP Chalong's live call-in confession and the 'vest under the mat' clue?",
+            "sk": "Ako naložíš so živým telefonickým priznaním bývalého poslanca Chalonga a stopou „vesta pod rohožou“?"
+          },
+          "options": [
+            {
+              "id": "corroborate_vest_clue_first",
+              "label": {
+                "en": "Recover the hidden vest first so the broadcast recording is corroborated by physical ballistics",
+                "sk": "Najprv zaisti ukrytú vestu, aby bol záznam vysielania podložený fyzickou balistikou"
+              },
+              "responseText": {
+                "en": "You secure the vest beneath the studio mat, proving Chalong's self-defense story was a decoy.",
+                "sk": "Zaistíš vestu pod štúdiovou rohožou, čím dokážeš, že Chalongova historka o sebaobrane bola návnadou."
+              },
+              "responseBeatId": "ch12_callback_corroborated",
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "targetId": "broadcast_corroborated",
+                  "value": true
+                },
+                {
+                  "type": "adjustRelationship",
+                  "targetId": "noi",
+                  "amount": 2
+                },
+                {
+                  "type": "updateEvidenceStatus",
+                  "targetId": "ev_ch12_chalong_broadcast",
+                  "value": "corroborated"
+                }
+              ]
+            },
+            {
+              "id": "publish_raw_stream_immediately",
+              "label": {
+                "en": "Push the unedited live confession straight to every screen in Bangkok to force the syndicate's hand",
+                "sk": "Пусти neupravené živé priznanie priamo na každú obrazovku v Bangkoku, aby si prinútil syndikát konať"
+              },
+              "responseText": {
+                "en": "The city erupts at the broadcast, raising syndicate heat while leaving the recording disputed in court.",
+                "sk": "Mesto po odvysielaní vrie, čo zvyšuje tlak syndikátu, no necháva nahrávku na súde spornou."
+              },
+              "responseBeatId": "ch12_callback_raw_stream",
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "targetId": "broadcast_published_raw",
+                  "value": true
+                },
+                {
+                  "type": "updateEvidenceStatus",
+                  "targetId": "ev_ch12_chalong_broadcast",
+                  "value": "disputed"
+                },
+                {
+                  "type": "adjustHeat",
+                  "amount": 15
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch12_chalong_broadcast",
+          "sourceSceneId": "act3_live_studio_12",
+          "sourceHotspotId": "sd_12",
+          "titleEn": "Former MP Chalong's Live Broadcast Recording",
+          "titleSk": "Záznam živého vysielania bývalého poslanca Chalonga",
+          "summaryEn": "Segmented on-air statement (อดีตสส.ยิงตำรวจตาย) captures Chalong's coerced attempt to claim sole responsibility.",
+          "summarySk": "Rozčlenené vyhlásenie vo vysielaní (อดีตสส.ยิงตำรวจตาย) zachytáva Chalongov vynútený pokus vziať všetku vinu na seba.",
+          "reliability": "unverified",
+          "category": "inferred",
+          "relatedCharacters": [
+            "chalong",
+            "banyin"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch03_banquet_cleanup"
+          ],
+          "interpretedCorrectly": true
+        },
+        {
+          "evidenceId": "ev_ch12_hidden_vest_clue",
+          "sourceSceneId": "act3_live_studio_12",
+          "sourceHotspotId": "kp_12",
+          "titleEn": "Recovered Ballistic Vest ('Vest Under the Mat' / เสื้อใต้เสื่อ)",
+          "titleSk": "Zaistená balistická vesta („Vesta pod rohožou“ / เสื้อใต้เสื่อ)",
+          "summaryEn": "Decoded Kham Phuan triad (เสือใส่เสื้อ -> เสื้อใต้เสื่อ) locates the concealed vest disproving the self-defense narrative.",
+          "summarySk": "Dekódovaná trojica Kham Phuan (เสือใส่เสื้อ -> เสื้อใต้เสื่อ) lokalizuje ukrytú vestu vyvracajúcu verziu o sebaobrane.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "chalong",
+            "siwakorn"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch12_chalong_broadcast"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act3_live_studio_12"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act3_forensic_lab_13"
+        }
+      ],
+      "contentReview": {
+        "status": "needsLegalCulturalReview"
+      }
     },
     {
       "sceneId": "act3_forensic_lab_13",
@@ -255,7 +591,156 @@
       "fieldNotesEn": "Analysis of the forged documents shows a clear substitution of characters. A classic 'b' for 'p' switch.",
       "fieldNotesSk": "Analýza sfalšovaných dokumentov ukazuje jasnú zámenu znakov. Klasická výmena 'b' za 'p'.",
       "cliffhangerEn": "The evidence has expired, but the trail is hotter than ever.",
-      "cliffhangerSk": "Dôkazy vypršali, ale stopa je horúcejšia ako kedykoľvek predtým."
+      "cliffhangerSk": "Dôkazy vypršali, ale stopa je horúcejšia ako kedykoľvek predtým.",
+      "learningObjectives": [
+        "identify_toxicology_font_substitution_yaa_phit",
+        "segment_compound_medical_object_phon_truat_lueat"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch13_open_01",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "text": {
+            "en": "Inside the Forensic Toxicology Annex, Vorakarn Kraiwat's blood panel tested positive for cocaine metabolites after the midnight crash—so someone relabeled ยาพิษ (toxin/narcotic) as ยาบิด and backdated the chain of custody.",
+            "sk": "V prílohe forenznej toxikológie bol krvný panel Vorakarna Kraiwata po polnočnej zrážke pozitívny na metabolity kokaínu – preto niekto premenoval ยาพิษ (toxín/narkotikum) na ยาบิด a antidatoval dôkaznú reťaz."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch13_lab_technician",
+          "speakerId": "lab_assistant",
+          "speakerLabel": {
+            "en": "Forensic Lab Assistant",
+            "sk": "Asistent vo forenznom laboratóriu"
+          },
+          "thaiText": "หมอซ่อนผลตรวจเลือดสีขาว",
+          "thaiTransliteration": "moo soon phon truat lueat sii khaao",
+          "stagedHints": [
+            {
+              "en": "Spot the forged character in ยาบิด -> ยาพิษ.",
+              "sk": "Odhaľ sfalšovaný znak v ยาบิด -> ยาพิษ."
+            },
+            {
+              "en": "Do not cut inside the compound vowel frame เ-ือ of เลือด within ผลตรวจเลือด.",
+              "sk": "Nerež vo vnútri zloženého samohláskového rámca เ-ือ v slove เลือด v rámci ผลตรวจเลือด."
+            }
+          ],
+          "text": {
+            "en": "The lab assistant confesses that the chief medical officer locked the true gas-chromatography printout inside the cold-storage vault.",
+            "sk": "Laboratórny asistent sa priznáva, že hlavný lekár zamkol skutočný výtlačok z plynovej chromatografie v chladiacom trezore."
+          }
+        },
+        {
+          "id": "ch13_callback_quiet_entry",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "broadcast_corroborated",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Because we held back the raw broadcast in Chapter 12 until we had physical proof, lab security didn't purge the backup spectrometer log before we arrived.",
+            "sk": "Keďže sme v 12. kapitole zadržali surové vysielanie, kým sme nemali fyzický dôkaz, ochranka laboratória nestihla pred naším príchodom vymazať záložný záznam spektrometra."
+          }
+        },
+        {
+          "id": "ch13_callback_high_alert",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "broadcast_published_raw",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Our live stream in Chapter 12 put the whole building on lockdown, but Chai pried open the shredder bin before the chief doctor could burn the original blood vial labels.",
+            "sk": "Náš živý prenos v 12. kapitole uzavrel celú budovu, no Chai vypáčil kôš skartovačky skôr, než hlavný lekár stihol spáliť pôvodné štítky zo skúmaviek s krvou."
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch13_close_01",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "text": {
+            "en": "With the toxicology tampering proven, Vorakarn is preparing to flee the country. Check the Interpol liaison desk on the next floor!",
+            "sk": "Keď je manipulácia s toxikológiou dokázaná, Vorakarn sa chystá utiecť z krajiny. Skontrolujme styčné oddelenie Interpolu na ďalšom poschodí!"
+          }
+        }
+      ],
+      "choices": [],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch13_toxicology_forgery",
+          "sourceSceneId": "act3_forensic_lab_13",
+          "sourceHotspotId": "fi_13",
+          "titleEn": "Altered Toxicology Classification Sheet (ยาบิด -> ยาพิษ)",
+          "titleSk": "Upravený hárok toxikologickej klasifikácie (ยาบิด -> ยาพิษ)",
+          "summaryEn": "Font inspection proves the chemical classification was falsified to let the narcotics charge expire.",
+          "summarySk": "Inšpekcia písma dokazuje, že chemická klasifikácia bola sfalšovaná, aby obvinenie z narkotík premlčalo.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "vorakarn"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch06_radar_tampering"
+          ],
+          "interpretedCorrectly": true
+        },
+        {
+          "evidenceId": "ev_ch13_toxicology_chain",
+          "sourceSceneId": "act3_forensic_lab_13",
+          "sourceHotspotId": "sd_13",
+          "titleEn": "Unedited Blood Spectrometer Result (หมอซ่อนผลตรวจเลือดสีขาว)",
+          "titleSk": "Neupravený výsledok krvného spektrometra (หมอซ่อนผลตรวจเลือดสีขาว)",
+          "summaryEn": "Segmented statement and spectrometer log confirm cocaine metabolites in Vorakarn's blood sample on the night of the crash.",
+          "summarySk": "Rozčlenená výpoveď a záznam spektrometra potvrdzujú metabolity kokaínu vo Vorakarnovej vzorke krvi v noci zrážky.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "vorakarn"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch13_toxicology_forgery"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act3_forensic_lab_13"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act3_interpol_desk_14"
+        }
+      ],
+      "contentReview": {
+        "status": "needsLegalCulturalReview"
+      }
     },
     {
       "sceneId": "act3_interpol_desk_14",
@@ -340,7 +825,225 @@
       "fieldNotesEn": "The deleted logs contain fragments of Thai syntax that suggest an order from a high-ranking official.",
       "fieldNotesSk": "Zmazané logy obsahujú fragmenty thajskej syntaxe, ktoré naznačujú príkaz od vysoko postaveného úradníka.",
       "cliffhangerEn": "The red notice is gone, but someone left a physical copy behind.",
-      "cliffhangerSk": "Červený obežník je preč, ale niekto tu nechal fyzickú kópiu."
+      "cliffhangerSk": "Červený obežník je preč, ale niekto tu nechal fyzickú kópiu.",
+      "learningObjectives": [
+        "decode_kham_phuan_bai_nii",
+        "preserve_prefix_vowels_mai_muan_and_mai_malai"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch14_open_01",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "text": {
+            "en": "At the International Liaison Desk, Lieutenant Somsak tried three times to file an Interpol Red Notice for Vorakarn Kraiwat—until a senior official purged the queue using the Kham Phuan clearance tag บินไห (ใบหนี).",
+            "sk": "Na medzinárodnom styčnom oddelení sa poručík Somsak trikrát pokúsil podať červený obežník Interpolu na Vorakarna Kraiwata – až kým vysoký funkcionár nevyčistil frontu pomocou kódu Kham Phuan บินไห (ใบหนี)."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch14_interpol_clerk",
+          "speakerId": "lt_somsak",
+          "speakerLabel": {
+            "en": "Lt. Somsak (Reassigned Liaison Officer)",
+            "sk": "Poručík Somsak (Preložený styčný dôstojník)"
+          },
+          "thaiText": "ผู้ใหญ่สั่งให้ลบหมายจับไปไกล",
+          "thaiTransliteration": "phuu-yai sang hai lop maai-chap pai klai",
+          "stagedHints": [
+            {
+              "en": "Invert บินไห to ใบหนี ('escape pass').",
+              "sk": "Otoč บินไห na ใบหนี („priepustka na útek“)."
+            },
+            {
+              "en": "Do not cut inside the prefix vowel frames ใ- (ใหญ่, ให้) or ไ- (ไป, ไกล).",
+              "sk": "Nerež vo vnútri predponových samohláskových rámcov ใ- (ใหญ่, ให้) ani ไ- (ไป, ไกล)."
+            }
+          ],
+          "text": {
+            "en": "Packing his desk after a punitive transfer order, Lt. Somsak reveals that the directive to delete the Red Notice came straight from the Prosecutor's Office upstairs.",
+            "sk": "Balil si stôl po trestnom preložení a poručík Somsak prezrádza, že príkaz na vymazanie červeného obežníka prišiel priamo z prokuratúry na poschodí."
+          }
+        },
+        {
+          "id": "ch14_callback_protected_officer",
+          "speakerId": "lt_somsak",
+          "speakerLabel": {
+            "en": "Lt. Somsak (Reassigned Liaison Officer)",
+            "sk": "Poručík Somsak (Preložený styčný dôstojník)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "officer_protected",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "\"With my badge number redacted from your filing, I'll countersign the offline Red Notice audit log for Judge Panida,\" Lt. Somsak says.",
+            "sk": "„Keď bude číslo môjho odznaku vo vašom podaní začiernené, spolupodpíšem offline auditný záznam červeného obežníka pre sudkyňu Panidu,“ hovorí poručík Somsak."
+          }
+        },
+        {
+          "id": "ch14_callback_seized_notice",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "red_notice_preserved",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "We grabbed the carbon-copy dossier straight out of the dispatch tray before internal affairs arrived, though Somsak couldn't sign the affidavit.",
+            "sk": "Vzali sme kópiu spisu priamo z expedičnej priehradky skôr, než dorazila inšpekcia, hoci Somsak nemohol podpísať čestné vyhlásenie."
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch14_close_01",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "text": {
+            "en": "The deletion terminal leads to the Special Prosecutor's suite on Floor 18. Let's see why they killed the warrant.",
+            "sk": "Terminál, z ktorého bol záznam vymazaný, vedie do kancelárie špeciálneho prokurátora na 18. poschodí. Poďme zistiť, prečo zrušili zatykač."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "red_notice_source_choice",
+          "prompt": {
+            "en": "How do you secure the deleted Interpol Red Notice log from Lt. Somsak's terminal?",
+            "sk": "Ako zaistíš vymazaný záznam červeného obežníka Interpolu z terminálu poručíka Somsaka?"
+          },
+          "options": [
+            {
+              "id": "protect_whistleblower_officer",
+              "label": {
+                "en": "Strip Somsak's terminal ID and log the signed offline backup through Judge Panida's channel",
+                "sk": "Odstráň ID Somsakovho terminálu a zaznamenaj podpísanú offline zálohu cez kanál sudkyne Panidy"
+              },
+              "responseText": {
+                "en": "Somsak stays safe from retaliation and provides a corroborated digital signature on the deleted warrant.",
+                "sk": "Somsak zostane chránený pred odvetou a poskytne potvrdený digitálny podpis k vymazanému zatykaču."
+              },
+              "responseBeatId": "ch14_callback_protected_officer",
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "targetId": "officer_protected",
+                  "value": true
+                },
+                {
+                  "type": "adjustRelationship",
+                  "targetId": "vanya",
+                  "amount": 2
+                },
+                {
+                  "type": "updateEvidenceStatus",
+                  "targetId": "ev_ch14_red_notice",
+                  "value": "corroborated"
+                }
+              ]
+            },
+            {
+              "id": "seize_notice_copy_aggressively",
+              "label": {
+                "en": "Seize the physical dispatch folder and terminal drive immediately before security locks the floor",
+                "sk": "Okamžite zhab fyzický zakladač a disk terminálu skôr, než ochranka uzavrie poschodie"
+              },
+              "responseText": {
+                "en": "You secure the physical copy in seconds, though the unsigned dump remains unverified and alerts building security.",
+                "sk": "V priebehu sekúnd zaistíš fyzickú kópiu, hoci nepodpísaný výpis zostáva neoverený a zalarmuje ochranku budovy."
+              },
+              "responseBeatId": "ch14_callback_seized_notice",
+              "effects": [
+                {
+                  "type": "setFlag",
+                  "targetId": "red_notice_preserved",
+                  "value": true
+                },
+                {
+                  "type": "adjustRelationship",
+                  "targetId": "chai",
+                  "amount": 1
+                },
+                {
+                  "type": "adjustHeat",
+                  "amount": 10
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch14_red_notice",
+          "sourceSceneId": "act3_interpol_desk_14",
+          "sourceHotspotId": "kp_14",
+          "titleEn": "Deleted Interpol Red Notice Draft (ใบหนี)",
+          "titleSk": "Vymazaný návrh červeného obežníka Interpolu (ใบหนี)",
+          "summaryEn": "Decoded Kham Phuan tag (บินไห -> ใบหนี) recovers the purged international arrest notice for Vorakarn Kraiwat.",
+          "summarySk": "Dekódovaný kód Kham Phuan (บินไห -> ใบหนี) obnovuje vymazaný medzinárodný zatykač na Vorakarna Kraiwata.",
+          "reliability": "unverified",
+          "category": "inferred",
+          "relatedCharacters": [
+            "vorakarn",
+            "somsak"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch13_toxicology_chain"
+          ],
+          "interpretedCorrectly": true
+        },
+        {
+          "evidenceId": "ev_ch14_deletion_order",
+          "sourceSceneId": "act3_interpol_desk_14",
+          "sourceHotspotId": "sd_14",
+          "titleEn": "VIP Warrant Deletion Directive (ผู้ใหญ่สั่งให้ลบหมายจับไปไกล)",
+          "titleSk": "Príkaz vysokého funkcionára na vymazanie zatykača (ผู้ใหญ่สั่งให้ลบหมายจับไปไกล)",
+          "summaryEn": "Audit trail proves a senior official ordered the warrant purged so Vorakarn could flee abroad.",
+          "summarySk": "Auditná stopa dokazuje, že vysoký funkcionár nariadil vymazanie zatykača, aby Vorakarn mohol utiecť do zahraničia.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "vorakarn",
+            "banyin"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch14_red_notice"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act3_interpol_desk_14"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act3_prosecutor_office_15"
+        }
+      ],
+      "contentReview": {
+        "status": "needsLegalCulturalReview"
+      }
     },
     {
       "sceneId": "act3_prosecutor_office_15",
@@ -413,7 +1116,146 @@
       "fieldNotesEn": "A spaceless threat was decoded from the drop order. The message is clear: stop or else.",
       "fieldNotesSk": "Z príkazu na zrušenie bola dekódovaná hrozba bez medzier. Správa je jasná: zastavte to, inak...",
       "cliffhangerEn": "The case is officially closed, but for the Syndicate, it's just the opening move.",
-      "cliffhangerSk": "Prípad je oficiálne uzavretý, ale pre Syndikát je to len úvodný ťah."
+      "cliffhangerSk": "Prípad je oficiálne uzavretý, ale pre Syndikát je to len úvodný ťah.",
+      "learningObjectives": [
+        "segment_conditional_ransom_threat_clause",
+        "recognize_high_class_silent_ho_hip_lead_in_yut_and_rue"
+      ],
+      "openingBeats": [
+        {
+          "id": "ch15_open_01",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "text": {
+            "en": "On the Special Prosecutor's desk sits a signed Non-Prosecution Order dropping every charge against Vorakarn Kraiwat—and beside it, a burner phone flashing an emergency message sent to Judge Panida.",
+            "sk": "Na stole špeciálneho prokurátora leží podpísané uznesenie o zastavení trestného stíhania voči Vorakarnovi Kraiwatovi – a vedľa neho jednorazový telefón s blikajúcou núdzovou správou pre sudkyňu Panidu."
+          }
+        }
+      ],
+      "dialogueBeats": [
+        {
+          "id": "ch15_drop_order_threat",
+          "speakerId": "panida",
+          "speakerLabel": {
+            "en": "Judge Panida (Encrypted Line)",
+            "sk": "Sudkyňa Panida (Šifrovaná linka)"
+          },
+          "thaiText": "หยุดคดีหรือพี่ชายตาย",
+          "thaiTransliteration": "yut kha-dii rue phii-chaai taai",
+          "stagedHints": [
+            {
+              "en": "Segment the five tokens: หยุด (stop) + คดี (the case) + หรือ (or else) + พี่ชาย (older brother) + ตาย (dies).",
+              "sk": "Rozdeľ päť výrazov: หยุด (zastav) + คดี (prípad) + หรือ (inak) + พี่ชาย (starší brat) + ตาย (zomrie)."
+            },
+            {
+              "en": "Notice silent หนำ (leading ห) in หยุด and หรือ shifting low-class sonorants to high-class tone rules.",
+              "sk": "Všimni si tiché predponové ห (หนำ) v slovách หยุด a หรือ, ktoré posúva sonórne spoluhlásky do tónových pravidiel vysokej triedy."
+            }
+          ],
+          "text": {
+            "en": "\"MP Banyin's men abducted my older brother Arthit—the archivist at Wat Molilok,\" Judge Panida's voice trembles over the encrypted channel. \"They forced the prosecutor to sign the drop order and locked Arthit in the temple bell tower!\"",
+            "sk": "„Ľudia poslanca Banyina uniesli môjho staršieho brata Arthita – archivára v chráme Wat Molilok,“ chveje sa hlas sudkyne Panidy v šifrovanom kanáli. „Donútili prokurátora podpísať zrušenie obžaloby a Arthita zamkli v chrámovej zvonici!“"
+          }
+        },
+        {
+          "id": "ch15_callback_whistleblower_ally",
+          "speakerId": "noi",
+          "speakerLabel": {
+            "en": "Noi \"Echo\" (Phonetic Analyst)",
+            "sk": "Noi „Ozvena“ (Fonetická analytička)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "officer_protected",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Because we protected Lt. Somsak in Chapter 14, he just traced the kidnapper's cell ping directly to the courtyard of Wat Molilok.",
+            "sk": "Keďže sme v 14. kapitole ochránili poručíka Somsaka, práve vystopoval signál mobilu únoscov priamo na nádvorie chrámu Wat Molilok."
+          }
+        },
+        {
+          "id": "ch15_callback_raw_pressure",
+          "speakerId": "chai",
+          "speakerLabel": {
+            "en": "Chai \"The Crowbar\" (Street Fixer)",
+            "sk": "Chai „Páčidlo“ (Street Fixer)"
+          },
+          "conditions": [
+            {
+              "type": "flagEquals",
+              "targetId": "broadcast_published_raw",
+              "value": true
+            }
+          ],
+          "text": {
+            "en": "Banyin accelerated the hostage ultimatum after our raw broadcast in Chapter 12—we have to breach Wat Molilok before midnight!",
+            "sk": "Banyin urýchlil rukojemnícke ultimátum po našom surovom vysielaní v 12. kapitole – musíme preniknúť do chrámu Wat Molilok pred polnocou!"
+          }
+        }
+      ],
+      "closingBeats": [
+        {
+          "id": "ch15_close_01",
+          "speakerId": "vanya",
+          "speakerLabel": {
+            "en": "Dr. Vanya (Cryptographer)",
+            "sk": "Dr. Vanya (Kryptografka)"
+          },
+          "text": {
+            "en": "All threads converge at Wat Molilok: the 2549 donor records, the silent Karant ledger, and Judge Panida's kidnapped brother. Act IV begins now.",
+            "sk": "Všetky stopy sa zbiehajú v chráme Wat Molilok: záznamy darcov z roku 2549, účtovná kniha s tichým znakom Karant a unesený brat sudkyne Panidy. Štvrté dejstvo sa začína."
+          }
+        }
+      ],
+      "choices": [],
+      "evidenceOutputs": [
+        {
+          "evidenceId": "ev_ch15_drop_order_threat",
+          "sourceSceneId": "act3_prosecutor_office_15",
+          "sourceHotspotId": "sd_15",
+          "titleEn": "Coerced Non-Prosecution Order & Hostage Ultimatum (หยุดคดีหรือพี่ชายตาย)",
+          "titleSk": "Vynútené zrušenie obžaloby a rukojemnícke ultimátum (หยุดคดีหรือพี่ชายตาย)",
+          "summaryEn": "Segmented ransom message proves the drop order was coerced by abducting Judge Panida's older brother Arthit.",
+          "summarySk": "Rozčlenená vydieračská správa dokazuje, že zrušenie obžaloby bolo vynútené únosom staršieho brata sudkyne Panidy, Arthita.",
+          "reliability": "corroborated",
+          "category": "known",
+          "relatedCharacters": [
+            "panida",
+            "arthit",
+            "banyin",
+            "vorakarn"
+          ],
+          "relatedEvidenceIds": [
+            "ev_ch14_deletion_order"
+          ],
+          "interpretedCorrectly": true
+        }
+      ],
+      "unlockConditions": [],
+      "completionEffects": [
+        {
+          "type": "completeChapter",
+          "targetId": "act3_prosecutor_office_15"
+        },
+        {
+          "type": "unlockChapter",
+          "targetId": "act4_temple_gate_16"
+        },
+        {
+          "type": "setFlag",
+          "targetId": "act3_completed",
+          "value": true
+        }
+      ],
+      "contentReview": {
+        "status": "needsLegalCulturalReview"
+      }
     }
   ]
 }

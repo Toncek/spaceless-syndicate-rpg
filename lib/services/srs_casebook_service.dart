@@ -12,6 +12,7 @@ class CasebookWordEntry {
   int srsInterval; // SRS interval counter in steps / days
   int repetitions;
   double easeFactor;
+  int consultationCount;
   bool peekedDuringInterrogation;
   DateTime? lastReviewedAt;
 
@@ -24,6 +25,7 @@ class CasebookWordEntry {
     this.srsInterval = 1,
     this.repetitions = 0,
     this.easeFactor = 2.0,
+    this.consultationCount = 0,
     this.peekedDuringInterrogation = false,
     this.lastReviewedAt,
   });
@@ -38,6 +40,7 @@ class CasebookWordEntry {
       'srsInterval': srsInterval,
       'repetitions': repetitions,
       'easeFactor': easeFactor,
+      'consultationCount': consultationCount,
       'peekedDuringInterrogation': peekedDuringInterrogation,
       'lastReviewedAt': lastReviewedAt?.toIso8601String(),
     };
@@ -53,6 +56,7 @@ class CasebookWordEntry {
       srsInterval: (json['srsInterval'] as num?)?.toInt() ?? 1,
       repetitions: (json['repetitions'] as num?)?.toInt() ?? 0,
       easeFactor: (json['easeFactor'] as num?)?.toDouble() ?? 2.0,
+      consultationCount: (json['consultationCount'] as num?)?.toInt() ?? 0,
       peekedDuringInterrogation: json['peekedDuringInterrogation'] as bool? ?? false,
       lastReviewedAt: json['lastReviewedAt'] != null
           ? DateTime.tryParse(json['lastReviewedAt'].toString())
@@ -166,17 +170,34 @@ class SrsCasebookService extends ChangeNotifier {
     }
   }
 
-  /// Opening the Casebook to peek at notes mid-interrogation triggers syndicate suspicion.
+  /// Consulting the Casebook mid-interrogation schedules near-term practice (`srsInterval = 1`)
+  /// and queues a Street Interception review without destroying accumulated mastery
+  /// (`repetitions`, `easeFactor`, and `inkOpacity` are preserved).
   void recordCasebookPeek(String wordId, {bool isInterrogationActive = true}) {
     final entry = _entries[wordId];
     if (entry != null) {
+      entry.consultationCount++;
+      entry.lastReviewedAt = DateTime.now();
       if (isInterrogationActive) {
-        entry.repetitions = 0;
         entry.srsInterval = 1;
-        entry.easeFactor = 2.0; // Reset ease factor as well on a severe peek.
-        entry.inkOpacity = (entry.inkOpacity - 0.2).clamp(0.2, 1.0);
         entry.peekedDuringInterrogation = true;
         _hasPendingStreetInterception = true;
+      }
+      _notifyAndSave();
+    }
+  }
+
+  /// Non-destructive vocabulary lookup / hint consultation outside high-stakes interrogation.
+  /// Tracks `consultationCount` and optionally schedules next-step practice without
+  /// reducing `inkOpacity`, `repetitions`, or `easeFactor` and without triggering
+  /// a Street Interception penalty.
+  void recordHelpfulLookup(String wordId, {bool schedulePractice = false}) {
+    final entry = _entries[wordId];
+    if (entry != null) {
+      entry.consultationCount++;
+      entry.lastReviewedAt = DateTime.now();
+      if (schedulePractice && entry.srsInterval > 1) {
+        entry.srsInterval = 1;
       }
       _notifyAndSave();
     }

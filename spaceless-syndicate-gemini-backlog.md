@@ -17,19 +17,19 @@
 
 | ID | Task | Phase | Suggested owner | Status |
 |---|---|---:|---|---|
-| G00 | Canon and content audit | 0 | Gemini | NOT STARTED |
-| G01 | Active content inventory and validation design | 1 | Gemini | NOT STARTED |
-| G02 | Story-state and save-migration design | 2 | Gemini | NOT STARTED |
-| G03 | Implement story-state models and migration | 2 | Gemini; Codex review | NOT STARTED |
-| G04 | Design and implement content schema v2 adapter | 3 | Gemini | NOT STARTED |
-| G05 | Implement deterministic story engine | 4 | Gemini; Codex tests/review | NOT STARTED |
-| G06 | Build reusable dialogue and choice UI | 5 | Gemini; Codex verification | NOT STARTED |
-| G07 | Deliver Act I Chapter 1 vertical slice | 6 | Gemini | NOT STARTED |
-| G08 | Upgrade Act I Chapters 2–5 | 7 | Gemini | NOT STARTED |
-| G09 | Upgrade Act II Chapters 6–10 | 8 | Gemini | NOT STARTED |
-| G10 | Upgrade Act III Chapters 11–15 | 8 | Gemini | NOT STARTED |
-| G11 | Upgrade Act IV and ending variations | 9 | Gemini | NOT STARTED |
-| G12 | Thai-learning/content QA and release audit | 10 | Gemini; human Thai reviewer | NOT STARTED |
+| G00 | Canon and content audit | 0 | Gemini | DONE |
+| G01 | Active content inventory and validation design | 1 | Gemini | DONE |
+| G02 | Story-state and save-migration design | 2 | Gemini | DONE |
+| G03 | Implement story-state models and migration | 2 | Gemini; Codex review | DONE |
+| G04 | Design and implement content schema v2 adapter | 3 | Gemini | DONE |
+| G05 | Implement deterministic story engine | 4 | Gemini; Codex tests/review | DONE |
+| G06 | Build reusable dialogue and choice UI | 5 | Gemini; Codex verification | DONE |
+| G07 | Deliver Act I Chapter 1 vertical slice | 6 | Gemini | DONE |
+| G08 | Upgrade Act I Chapters 2–5 | 7 | Gemini | DONE |
+| G09 | Upgrade Act II Chapters 6–10 | 8 | Gemini | DONE |
+| G10 | Upgrade Act III Chapters 11–15 | 8 | Gemini | DONE |
+| G11 | Upgrade Act IV and ending variations | 9 | Gemini | DONE |
+| G12 | Thai-learning/content QA and release audit | 10 | Gemini; human Thai reviewer | DONE |
 
 ---
 

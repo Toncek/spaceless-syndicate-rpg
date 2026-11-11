@@ -9,8 +9,10 @@ import '../widgets/tools/learning_minigame_dialog.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../data/models/case_models.dart';
 import '../../data/models/specialist_profile.dart';
+import '../../data/models/story_schema_v2.dart';
 import '../theme/syndicate_theme.dart';
 import '../view_models/investigation_view_model.dart';
+import '../widgets/narrative/narrative_presentation_widgets.dart';
 import '../widgets/tools/font_inspector_loupe_widget.dart';
 import '../widgets/tools/kham_phuan_oscilloscope_widget.dart';
 import '../widgets/tools/line_chat_terminal_widget.dart';
@@ -393,6 +395,7 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
                 children: [
                 _buildChapterStoryCard(node, vm),
                 const SizedBox(height: 12),
+                ..._buildNarrativeDialogueAndChoices(node, vm),
                 for (final hotspot in node.hotspots)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 16.0),
@@ -400,6 +403,7 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
                       vm.markHotspotSolved(hotspot.id);
                     }),
                   ),
+                ..._buildNarrativeEvidenceAndAftermath(node, vm),
                 _buildChapterCliffhangerCard(node, vm),
                 ],
               ),
@@ -408,6 +412,107 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
         ],
       ),
     );
+  }
+
+  List<Widget> _buildNarrativeDialogueAndChoices(
+    CaseNode node,
+    InvestigationViewModel vm,
+  ) {
+    final chapterDef = vm.currentChapterDefinition;
+    if (chapterDef == null) return const [];
+    final lang = ref.watch(appLanguageProvider);
+    final widgets = <Widget>[];
+
+    final visibleDialogue = vm.storyEngine.visibleBeats(
+      chapterDef.dialogueBeats,
+      vm.storyState,
+    );
+    if (visibleDialogue.isNotEmpty) {
+      widgets.add(
+        NarrativeBeatPanel(
+          sectionTitle: lang == 'sk'
+              ? 'VYŠETROVACÍ DIALÓG'
+              : 'INVESTIGATIVE DIALOGUE',
+          beats: visibleDialogue,
+          lang: lang,
+          onPlayThaiTts: (thai) => vm.ttsService.playNormal(thai),
+        ),
+      );
+    }
+
+    final visibleChoices = vm.storyEngine.visibleChoices(
+      chapterDef,
+      vm.storyState,
+    );
+    for (final choice in visibleChoices) {
+      final visibleOpts = vm.storyEngine.visibleOptions(choice, vm.storyState);
+      final selectedOptId = vm.storyState.selectedOptionFor(choice.id);
+      StoryBeat? responseBeat;
+      if (selectedOptId != null && selectedOptId.isNotEmpty) {
+        for (final opt in choice.options) {
+          if (opt.id == selectedOptId && opt.responseBeatId.isNotEmpty) {
+            for (final beat in [
+              ...chapterDef.dialogueBeats,
+              ...chapterDef.openingBeats,
+              ...chapterDef.closingBeats,
+            ]) {
+              if (beat.id == opt.responseBeatId) {
+                responseBeat = beat;
+                break;
+              }
+            }
+          }
+        }
+      }
+      widgets.add(
+        ConditionalChoicePanel(
+          choice: choice,
+          visibleOptions: visibleOpts,
+          selectedOptionId: selectedOptId,
+          committedResponseBeat: responseBeat,
+          lang: lang,
+          onSelectOption: (optionId) {
+            vm.selectStoryChoice(choice.id, optionId);
+          },
+        ),
+      );
+    }
+
+    return widgets;
+  }
+
+  List<Widget> _buildNarrativeEvidenceAndAftermath(
+    CaseNode node,
+    InvestigationViewModel vm,
+  ) {
+    final chapterDef = vm.currentChapterDefinition;
+    if (chapterDef == null) return const [];
+    final lang = ref.watch(appLanguageProvider);
+
+    final chapterEvidence = vm.storyState.evidence.values
+        .where((e) => e.sourceSceneId == node.sceneId)
+        .toList();
+    final allSolved = node.hotspots.isNotEmpty &&
+        node.hotspots.every((h) => vm.isHotspotSolved(h.id));
+    final closingBeats = allSolved && node.chapterDefinition != null
+        ? vm.storyEngine.visibleBeats(
+            node.chapterDefinition!.closingBeats,
+            vm.storyState,
+          )
+        : const <StoryBeat>[];
+
+    if (chapterEvidence.isEmpty && closingBeats.isEmpty) {
+      return const [];
+    }
+
+    return [
+      EvidenceAndAftermathPanel(
+        evidenceRecords: chapterEvidence,
+        closingBeats: closingBeats,
+        syndicateHeat: vm.storyState.syndicateHeat,
+        lang: lang,
+      ),
+    ];
   }
 
 

@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 2,
+  "campaignId": "echoes_of_bangkok_s1",
+  "act": 1,
+  "chapterId": "act1_market_stall_01",
+  "sceneId": "act1_market_stall_01",
+  "title": {
+    "en": "Chapter 1: Uncle Somchai's Rice Stall",
+    "sk": "Kapitola 1: Stánok s ryžou strýka Somchaia"
+  },
+  "backgroundAsset": "assets/scenes/market_rice_stall.webp",
+  "connectedNodes": [
+    "act1_garage_gate_02"
+  ],
+  "learningObjectives": [
+    "identify_mid_class_consonants_and_headless_font_swap",
+    "segment_basic_svo_time_clause"
+  ],
+  "prerequisites": [],
+  "linguisticTip": {
+    "en": "OBEC Stage 1: Focus on mid-class consonants (ก จ ด ต บ ป อ), the long vowel -า, and prefix vowel frames (เ-ือ).",
+    "sk": "OBEC Fáza 1: Sústreďte sa na spoluhlásky strednej triedy (ก จ ด ต บ ป อ), dlhú samohlásku -า a predponové samohláskové rámce (เ-ือ)."
+  },
+  "openingBeats": [
+    {
+      "id": "ch01_open_01",
+      "speakerId": "narrator",
+      "speakerLabel": {
+        "en": "Field Dispatch",
+        "sk": "Terénne hlásenie"
+      },
+      "text": {
+        "en": "Monsoon rain washes over the Night Food Market. Minutes ago, a golden supercar struck Police Captain Siwakorn and vanished toward the Kraiwat private garage. Official precinct radio already claims Uncle Somchai's rice stall was closed—erasing the only witness.",
+        "sk": "Monzúnový dážď zmýva nočné trhovisko. Pred niekoľkými minútami zlatý superšport zrazil policajného kapitána Siwakorna a zmizol smerom k súkromnej garáži Kraiwatovcov. Oficiálna policajná vysielačka už tvrdí, že stánok s ryžou strýka Somchaia bol zatvorený – čím vymazáva jediného svedka."
+      }
+    },
+    {
+      "id": "ch01_open_02",
+      "speakerId": "chai",
+      "speakerLabel": {
+        "en": "Chai \"The Crowbar\" (Street Fixer)",
+        "sk": "Chai „Páčidlo“ (Street Fixer)"
+      },
+      "text": {
+        "en": "Look at the steam rising from Somchai's cauldron and the doctored photo in the patrol report. Someone altered the neon sign character so the stall wouldn't register as an active eatery.",
+        "sk": "Pozri na paru stúpajúcu zo Somchaiovho kotla a upravenú fotku v hliadkovej správe. Niekto zmenil znak na neónovom nápise, aby stánok nebol vedený ako otvorená jedáleň."
+      }
+    }
+  ],
+  "dialogueBeats": [
+    {
+      "id": "ch01_somchai_intro",
+      "speakerId": "somchai",
+      "speakerLabel": {
+        "en": "Uncle Somchai",
+        "sk": "Strýko Somchai"
+      },
+      "thaiText": "ฉันกินข้าวเมื่อวาน",
+      "thaiTransliteration": "chan kin khaao muea-waan",
+      "stagedHints": [
+        {
+          "en": "Break the continuous stream into Subject (ฉัน) + Verb (กิน) + Object (ข้าว) + Time (เมื่อวาน).",
+          "sk": "Rozdeľ súvislý prúd na Podmet (ฉัน) + Prísudok (กิน) + Predmet (ข้าว) + Čas (เมื่อวาน)."
+        },
+        {
+          "en": "Do not cut inside the compound vowel frame เ-ือ of เมื่อวาน.",
+          "sk": "Nerež vo vnútri zloženého samohláskového rámca เ-ือ v slove เมื่อวาน."
+        }
+      ],
+      "text": {
+        "en": "Uncle Somchai keeps his eyes on the wet asphalt, repeating a rehearsed timeline while hiding his delivery ledger under the counter.",
+        "sk": "Strýko Somchai upiera zrak na mokrý asfalt a opakuje nacvičenú časovú os, zatiaľ čo pod pultom skrýva svoju knihu dodávok."
+      }
+    },
+    {
+      "id": "ch01_callback_patient",
+      "speakerId": "somchai",
+      "speakerLabel": {
+        "en": "Uncle Somchai",
+        "sk": "Strýko Somchai"
+      },
+      "conditions": [
+        {
+          "type": "flagEquals",
+          "targetId": "somchai_testimony_secured",
+          "value": true
+        }
+      ],
+      "text": {
+        "en": "\"Captain Siwakorn left his shorthand notes inside my rice delivery book before the golden car hit him,\" Somchai whispers, sliding you the damp pages.",
+        "sk": "„Kapitán Siwakorn nechal svoje poznámky bez medzier v mojej knihe dodávok ryže predtým, než ho zrazilo zlaté auto,“ zašepká Somchai a posunie ti vlhké strany."
+      }
+    },
+    {
+      "id": "ch01_callback_pressed",
+      "speakerId": "somchai",
+      "speakerLabel": {
+        "en": "Uncle Somchai",
+        "sk": "Strýko Somchai"
+      },
+      "conditions": [
+        {
+          "type": "flagEquals",
+          "targetId": "somchai_feels_exposed",
+          "value": true
+        }
+      ],
+      "text": {
+        "en": "Startled by your confrontation, Somchai admits the stall was open and points toward the Kraiwat garage oil trail, though he keeps his delivery book locked away.",
+        "sk": "Vyľakaný tvojou konfrontáciou Somchai prizná, že stánok bol otvorený, a ukáže na olejovú stopu ku garáži Kraiwatovcov, no svoju knihu dodávok nechá zamknutú."
+      }
+    }
+  ],
+  "closingBeats": [
+    {
+      "id": "ch01_close_01",
+      "speakerId": "vanya",
+      "speakerLabel": {
+        "en": "Dr. Vanya (Cryptographer)",
+        "sk": "Dr. Vanya (Kryptografka)"
+      },
+      "text": {
+        "en": "Both the forged neon sign (ป้านข้าว -> ร้านข้าว) and Somchai's segmented statement contradict the precinct cover story. Follow the fresh oil slick to the Kraiwat garage gate.",
+        "sk": "Sfalšovaný neónový nápis (ป้านข้าว -> ร้านข้าว) aj rozčlenená výpoveď Somchaia vyvracajú kryciu verziu okrsku. Sledujme čerstvú olejovú stopu k bráne garáže Kraiwatovcov."
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "somchai_interview_approach",
+      "prompt": {
+        "en": "How do you question Uncle Somchai about the crash outside his stall?",
+        "sk": "Ako sa opýtaš strýka Somchaia na zrážku pred jeho stánkom?"
+      },
+      "options": [
+        {
+          "id": "patient_reassure",
+          "label": {
+            "en": "Reassure him privately and promise to keep his name out of the precinct log",
+            "sk": "Súkromne ho uisti a sľúb, že jeho meno sa nedostane do policajného záznamu"
+          },
+          "responseText": {
+            "en": "Somchai exhales and trusts the team enough to share what Captain Siwakorn wrote before the crash.",
+            "sk": "Somchai si vydýchne a dôveruje tímu natoľko, že prezradí, čo si kapitán Siwakorn zapísal pred zrážkou."
+          },
+          "responseBeatId": "ch01_callback_patient",
+          "effects": [
+            {
+              "type": "adjustRelationship",
+              "targetId": "somchai",
+              "amount": 2
+            },
+            {
+              "type": "setFlag",
+              "targetId": "somchai_testimony_secured",
+              "value": true
+            },
+            {
+              "type": "updateEvidenceStatus",
+              "targetId": "ev_ch01_somchai_statement",
+              "value": "corroborated"
+            }
+          ]
+        },
+        {
+          "id": "press_with_forgery",
+          "label": {
+            "en": "Confront him directly with the forged neon sign photo to force an immediate answer",
+            "sk": "Konfrontuj ho priamo so sfalšovanou fotkou neónového nápisu a žiadaj okamžitú odpoveď"
+          },
+          "responseText": {
+            "en": "Somchai confirms the golden supercar's direction under pressure, but syndicate lookouts notice the commotion.",
+            "sk": "Somchai pod tlakom potvrdí smer jazdy zlatého superšportu, no hliadky syndikátu si všimnú rozruch."
+          },
+          "responseBeatId": "ch01_callback_pressed",
+          "effects": [
+            {
+              "type": "adjustRelationship",
+              "targetId": "somchai",
+              "amount": -1
+            },
+            {
+              "type": "setFlag",
+              "targetId": "somchai_feels_exposed",
+              "value": true
+            },
+            {
+              "type": "adjustHeat",
+              "amount": 10
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evidenceOutputs": [
+    {
+      "evidenceId": "ev_ch01_sign_forgery",
+      "sourceSceneId": "act1_market_stall_01",
+      "sourceHotspotId": "neon_sign_forgery",
+      "titleEn": "Doctored Market Neon Sign Photo",
+      "titleSk": "Upravená fotografia neónového nápisu na trhu",
+      "summaryEn": "Patrol report altered ร้านข้าว (rice shop) to ป้านข้าว by swapping ร with ป in a headless font to claim the stall was not operating.",
+      "summarySk": "Hliadková správa zmenila ร้านข้าว (reštaurácia s ryžou) na ป้านข้าว výmenou ร za ป v bezhlavom písme, aby tvrdila, že stánok nefungoval.",
+      "reliability": "corroborated",
+      "category": "known",
+      "relatedCharacters": [
+        "somchai",
+        "chai"
+      ],
+      "relatedEvidenceIds": [
+        "ev_ch01_somchai_statement"
+      ],
+      "interpretedCorrectly": true
+    },
+    {
+      "evidenceId": "ev_ch01_somchai_statement",
+      "sourceSceneId": "act1_market_stall_01",
+      "sourceHotspotId": "witness_somchai_dialogue",
+      "titleEn": "Uncle Somchai's Timeline & Stall Ledger Lead",
+      "titleSk": "Časová os strýka Somchaia a stopa ku knihe dodávok",
+      "summaryEn": "Segmented statement (ฉันกินข้าวเมื่อวาน) and stall activity confirm Somchai witnessed the midnight crash and holds Siwakorn's margin notes.",
+      "summarySk": "Rozčlenená výpoveď (ฉันกินข้าวเมื่อวาน) a prevádzka stánku potvrdzujú, že Somchai bol svedkom polnočnej zrážky a má Siwakornove poznámky.",
+      "reliability": "unverified",
+      "category": "inferred",
+      "relatedCharacters": [
+        "somchai",
+        "siwakorn"
+      ],
+      "relatedEvidenceIds": [
+        "ev_ch01_sign_forgery"
+      ],
+      "interpretedCorrectly": true
+    }
+  ],
+  "unlockConditions": [],
+  "completionEffects": [
+    {
+      "type": "completeChapter",
+      "targetId": "act1_market_stall_01"
+    },
+    {
+      "type": "unlockChapter",
+      "targetId": "act1_garage_gate_02"
+    }
+  ],
+  "contentReview": {
+    "status": "machineValidated"
+  },
+  "hotspots": [
+    {
+      "id": "neon_sign_forgery",
+      "type": "FONT_INSPECTOR_PUZZLE",
+      "requiredSpecialist": "STREET_FIXER",
+      "position": {
+        "x": 0.65,
+        "y": 0.22
+      },
+      "corruptedFontText": "ป้านข้าว",
+      "schoolFontReference": "ร้านข้าว",
+      "lookAlikeGroup": [
+        "ร",
+        "ป",
+        "บ"
+      ],
+      "forgedCharIndex": 0,
+      "explanationEn": "In this headless neon font, the forger swapped ร (r - low class) with ป (p - mid class, long upward tail).",
+      "explanationSk": "V tomto bezhlavom neónovom písme falšovateľ vymenil ร (r - nízka trieda) za ป (p - stredná trieda, dlhý chvost nahor).",
+      "onSolvedEffects": [
+        {
+          "type": "addEvidence",
+          "targetId": "ev_ch01_sign_forgery"
+        }
+      ]
+    },
+    {
+      "id": "witness_somchai_dialogue",
+      "type": "SPACELESS_DIALOGUE",
+      "requiredSpecialist": "CRYPTOGRAPHER",
+      "position": {
+        "x": 0.35,
+        "y": 0.55
+      },
+      "rawContinuousThai": "ฉันกินข้าวเมื่อวาน",
+      "validCutIndices": [
+        3,
+        6,
+        10
+      ],
+      "forbiddenVowelFrameCuts": [
+        1,
+        7,
+        11,
+        12
+      ],
+      "onSolvedEffects": [
+        {
+          "type": "addEvidence",
+          "targetId": "ev_ch01_somchai_statement"
+        }
+      ],
+      "tokens": [
+        {
+          "id": "w_act1_01",
+          "th": "ฉัน",
+          "en": "I / me",
+          "enph": "chan",
+          "sk": "Ja / mňa",
+          "skph": "čan",
+          "posTag": "SUBJECT",
+          "syllables": [
+            {
+              "raw_syllable": "ฉัน",
+              "initial_consonant": "ฉ (ch - high class)",
+              "vowel_pattern": "ั (short a)",
+              "final_consonant": "น (n - live sonorant)",
+              "tone_mark": "",
+              "transcribed_syllable": "chan",
+              "transcribed_syllable_sk": "čan"
+            }
+          ]
+        },
+        {
+          "id": "w_act1_02",
+          "th": "กิน",
+          "en": "eat",
+          "enph": "kin",
+          "sk": "jesť",
+          "skph": "kin",
+          "posTag": "VERB",
+          "syllables": [
+            {
+              "raw_syllable": "กิน",
+              "initial_consonant": "ก (k - mid class)",
+              "vowel_pattern": "ิ (short i)",
+              "final_consonant": "น (n - live sonorant)",
+              "tone_mark": "",
+              "transcribed_syllable": "kin",
+              "transcribed_syllable_sk": "kin"
+            }
+          ]
+        },
+        {
+          "id": "w_act1_03",
+          "th": "ข้าว",
+          "en": "rice",
+          "enph": "khaao",
+          "sk": "ryža",
+          "skph": "cháo",
+          "posTag": "OBJECT",
+          "syllables": [
+            {
+              "raw_syllable": "ข้าว",
+              "initial_consonant": "ข (kh - high class)",
+              "vowel_pattern": "า (long aa)",
+              "final_consonant": "ว (w - live sonorant)",
+              "tone_mark": "้ (mai tho)",
+              "transcribed_syllable": "khaao",
+              "transcribed_syllable_sk": "cháo"
+            }
+          ]
+        },
+        {
+          "id": "w_act1_04",
+          "th": "เมื่อวาน",
+          "en": "yesterday",
+          "enph": "muea-waan",
+          "sk": "včera",
+          "skph": "müa-wán",
+          "posTag": "TIME_PARTICLE",
+          "syllables": [
+            {
+              "raw_syllable": "เมื่อ",
+              "initial_consonant": "ม (m - low class)",
+              "vowel_pattern": "เ-ือ (uea compound)",
+              "final_consonant": "",
+              "tone_mark": "่ (mai ek)",
+              "transcribed_syllable": "muea",
+              "transcribed_syllable_sk": "müa"
+            },
+            {
+              "raw_syllable": "วาน",
+              "initial_consonant": "ว (w - low class)",
+              "vowel_pattern": "า (long aa)",
+              "final_consonant": "น (n - live sonorant)",
+              "tone_mark": "",
+              "transcribed_syllable": "waan",
+              "transcribed_syllable_sk": "wán"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

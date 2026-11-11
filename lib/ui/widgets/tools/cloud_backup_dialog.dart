@@ -88,6 +88,7 @@ class _CloudBackupDialogState extends ConsumerState<CloudBackupDialog> {
       appLanguage: lang,
       hasSeenTutorialV1: prefs.getBool('has_seen_tutorial_v1') ?? false,
       timestamp: DateTime.now(),
+      storyState: vm.storyState,
     );
 
     final success = await ref.read(cloudBackupServiceProvider).backupToDrive(model);
@@ -142,6 +143,7 @@ class _CloudBackupDialogState extends ConsumerState<CloudBackupDialog> {
         unlockedActs: backup.unlockedActs,
         solvedHotspotIds: backup.solvedHotspotIds,
         activeSpecialist: backup.activeSpecialist,
+        storyState: backup.effectiveStoryState,
       );
       
       ref.read(srsCasebookServiceProvider).restoreFromBackup(backup.casebookEntries);
