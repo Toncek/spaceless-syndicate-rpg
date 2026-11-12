@@ -1,8 +1,6 @@
 name: Cleanup Old Artifacts
 
 on:
-  schedule:
-    - cron: '0 0 * * *' # Run daily at midnight UTC
   workflow_dispatch:
 
 jobs:
@@ -13,12 +11,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Calculate the date 2 days ago
           DATE=$(date -d "2 days ago" -I)
-          
           echo "Looking for artifacts created before $DATE..."
-          
-          # Use gh api to list artifacts and delete those older than 2 days
           gh api \
             -H "Accept: application/vnd.github+json" \
             -H "X-GitHub-Api-Version: 2022-11-28" \

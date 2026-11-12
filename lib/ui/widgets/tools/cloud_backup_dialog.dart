@@ -21,17 +21,26 @@ class CloudBackupDialog extends ConsumerStatefulWidget {
 class _CloudBackupDialogState extends ConsumerState<CloudBackupDialog> {
   bool _isLoading = false;
   DateTime? _lastBackupTime;
-  GoogleSignInAccount? _account;
+  String? _accountEmail;
   StreamSubscription<GoogleSignInAccount?>? _authSubscription;
+  StreamSubscription<String?>? _emailSubscription;
 
   @override
   void initState() {
     super.initState();
     _loadInitialState();
-    _authSubscription = ref.read(googleAuthServiceProvider).onCurrentUserChanged.listen((account) {
+    final authService = ref.read(googleAuthServiceProvider);
+    _authSubscription = authService.onCurrentUserChanged.listen((account) {
       if (mounted) {
         setState(() {
-          _account = account;
+          _accountEmail = account?.email ?? authService.currentEmail;
+        });
+      }
+    });
+    _emailSubscription = authService.onEmailChanged.listen((email) {
+      if (mounted) {
+        setState(() {
+          _accountEmail = email;
         });
       }
     });
@@ -40,6 +49,7 @@ class _CloudBackupDialogState extends ConsumerState<CloudBackupDialog> {
   @override
   void dispose() {
     _authSubscription?.cancel();
+    _emailSubscription?.cancel();
     super.dispose();
   }
 
@@ -47,11 +57,13 @@ class _CloudBackupDialogState extends ConsumerState<CloudBackupDialog> {
     setState(() => _isLoading = true);
     final authService = ref.read(googleAuthServiceProvider);
     
-    _account = await authService.signInSilently();
+    final account = await authService.signInSilently();
+    final email = account?.email ?? await authService.getSignedInEmail();
     final time = await ref.read(cloudBackupServiceProvider).getLastBackupTime();
     
     if (mounted) {
       setState(() {
+        _accountEmail = email;
         _lastBackupTime = time;
         _isLoading = false;
       });
@@ -60,16 +72,24 @@ class _CloudBackupDialogState extends ConsumerState<CloudBackupDialog> {
 
   Future<void> _signIn() async {
     setState(() => _isLoading = true);
-    await ref.read(googleAuthServiceProvider).signIn();
+    final authService = ref.read(googleAuthServiceProvider);
+    final account = await authService.signIn();
+    final email = account?.email ?? authService.currentEmail ?? await authService.getSignedInEmail();
     if (!mounted) return;
-    setState(() => _isLoading = false);
+    setState(() {
+      _accountEmail = email;
+      _isLoading = false;
+    });
   }
 
   Future<void> _signOut() async {
     setState(() => _isLoading = true);
     await ref.read(googleAuthServiceProvider).signOut();
     if (!mounted) return;
-    setState(() => _isLoading = false);
+    setState(() {
+      _accountEmail = null;
+      _isLoading = false;
+    });
   }
 
   Future<void> _performBackup(String lang) async {
@@ -218,7 +238,7 @@ class _CloudBackupDialogState extends ConsumerState<CloudBackupDialog> {
             const SizedBox(height: 20),
             if (_isLoading)
               const Center(child: CircularProgressIndicator(color: SyndicateColors.neonCyan))
-            else if (_account == null) ...[
+            else if (_accountEmail == null) ...[
               ElevatedButton.icon(
                 icon: const Icon(Icons.login),
                 label: Text(AppStrings.get('btn_sign_in_google', lang)),
@@ -231,7 +251,7 @@ class _CloudBackupDialogState extends ConsumerState<CloudBackupDialog> {
               ),
             ] else ...[
               Text(
-                _account!.email,
+                _accountEmail!,
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 14),
               ),
