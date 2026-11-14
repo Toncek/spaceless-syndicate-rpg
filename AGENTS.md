@@ -19,12 +19,12 @@
 ### Handoffs, safety, and verification
 - Check `git status` before work and preserve unrelated user changes. Before switching agents, update `TASK_HANDOFF.md` or a structured task note with objective, source documents, decisions, modified files, current diff/state, tests/results, and remaining work.
 - Never let two agents modify the same working tree concurrently. Independent parallel work requires separate Git worktrees and deliberate review/merge.
-- Keep normal sandbox and approval protections. Do not default to unrestricted/yolo/bypass permissions. Commit only when the user requests or authorizes it; stage only relevant files.
+- Keep normal sandbox and approval protections. Do not default to unrestricted/yolo/bypass permissions. Always commit (staging only task-related files while preserving unrelated user changes) and push to the active remote branch when you finish work, after required verification passes (unless the user explicitly asks to keep changes uncommitted or a repository has no configured remote).
 - Preserve project architecture, domain constraints, documentation hierarchy, build/test commands, and deprecated-design warnings. Run appropriate project checks and report exactly what ran and what did not. Do not run app builds for documentation-only changes without a project-specific reason.
 - Read targeted sections and use `rg` for discovery. Keep responses concise; do not dump code or diffs unless requested.
 
 ## 1. Git Checkpointing & Safety
-1. **Phase Verification**: Run `flutter analyze` after each implementation phase. Create a focused commit only when the user authorizes committing; stage only task-related files.
+1. **Phase Verification**: Run `flutter analyze` after each implementation phase. Always commit (staging only task-related files while preserving unrelated user changes) and push to the active remote branch when you finish work, after required verification passes (unless the user explicitly asks to keep changes uncommitted or a repository has no configured remote).
 2. **Forbidden Git Commands**: NEVER run `git reset --hard`, `git stash`, `git checkout -- .`, `git restore .`, or `git clean -fd`. Fix errors surgically in place.
 3. **No Temp Scripts**: Edit files directly; delete any `patch_*.dart` before `flutter analyze`.
 4. **Python Env**: Always run `PYTHONPATH=. python3 -m pytest` (verify `pythainlp` via `python3 -c "import pythainlp"`).
@@ -56,7 +56,7 @@
 ---
 
 ## Additional safety and verification rules
-- Verify each phase with `flutter analyze`; commit only when authorized, staging relevant files.
+- Verify each phase with `flutter analyze`. Always commit (staging only task-related files while preserving unrelated user changes) and push to the active remote branch when you finish work, after required verification passes (unless the user explicitly asks to keep changes uncommitted or a repository has no configured remote).
 2. **Strictly Forbidden Destructive Git Commands:**
    - **NEVER** run `git reset --hard`, `git stash`, `git checkout -- .`, `git restore .`, or `git clean -fd` to recover from a lint or compiler error. Doing so wipes out work from earlier phases!
    - Fix compiler and import errors surgically in place.
