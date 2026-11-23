@@ -185,6 +185,22 @@ class AppStrings {
       'en': 'TIME_PARTICLE',
       'sk': 'Časová častica',
     },
+    'pos_modifier': {
+      'en': 'MODIFIER',
+      'sk': 'Prívlastok',
+    },
+    'pos_adverb': {
+      'en': 'ADVERB',
+      'sk': 'Príslovka',
+    },
+    'pos_preposition': {
+      'en': 'PREPOSITION',
+      'sk': 'Predložka',
+    },
+    'pos_place': {
+      'en': 'PLACE',
+      'sk': 'Miesto',
+    },
     
     // UI Buttons & Labels
     'btn_confirm': {

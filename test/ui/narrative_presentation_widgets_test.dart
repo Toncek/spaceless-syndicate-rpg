@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:spaceless_syndicate_rpg/data/models/story_schema_v2.dart';
 import 'package:spaceless_syndicate_rpg/data/models/story_state_models.dart';
+import 'package:spaceless_syndicate_rpg/services/story_engine.dart';
 import 'package:spaceless_syndicate_rpg/ui/theme/syndicate_theme.dart';
 import 'package:spaceless_syndicate_rpg/ui/widgets/narrative/narrative_presentation_widgets.dart';
 
@@ -289,6 +290,110 @@ void main() {
         expect(find.text('Forged Acrylic Stall Sign'), findsOneWidget);
         expect(find.text('CORROBORATED'), findsOneWidget);
         expect(find.text('KNOWN'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'renders CampaignEndingSummaryCard title, summary, evidence count, and key outcomes in EN and SK without overflow',
+      (tester) async {
+        await tester.binding.setSurfaceSize(const Size(320, 640));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+
+        const summary = CampaignEndingSummary(
+          tier: EndingTier.strongEvidence,
+          endingId: 'ending_strong_evidence',
+          title: LocalizedText(
+            en: 'Ending I: Unbroken Chain of Evidence',
+            sk: 'Koniec I: Neprerušená reťaz dôkazov',
+          ),
+          summary: LocalizedText(
+            en: 'The Bangkok Criminal Court convicts all conspirators on every count.',
+            sk: 'Trestný súd v Bangkoku odsúdi všetkých sprisahancov vo všetkých bodoch.',
+          ),
+          corroboratedEvidenceCount: 6,
+          totalEvidenceCount: 7,
+          hostageSaved: true,
+          hostageUnharmed: true,
+          syndicateHeat: 25,
+          keyOutcomes: [
+            LocalizedText(
+              en: 'Arthit was rescued unharmed and testified in person.',
+              sk: 'Arthit bol zachránený bez zranení a svedčil osobne.',
+            ),
+            LocalizedText(
+              en: 'Article 157 warrants executed at Wat Molilok pier.',
+              sk: 'Zatykače podľa § 157 vykonané na móle Wat Molilok.',
+            ),
+          ],
+        );
+
+        await tester.pumpWidget(
+          const MaterialApp(
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: CampaignEndingSummaryCard(
+                  summary: summary,
+                  lang: 'en',
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          find.byKey(const ValueKey('campaign_ending_summary_card')),
+          findsOneWidget,
+        );
+        expect(find.text('STRONG EVIDENCE'), findsOneWidget);
+        expect(find.text('Ending I: Unbroken Chain of Evidence'), findsOneWidget);
+        expect(
+          find.text('The Bangkok Criminal Court convicts all conspirators on every count.'),
+          findsOneWidget,
+        );
+        expect(find.textContaining('6/7'), findsOneWidget);
+        expect(find.text('HEAT: 25'), findsOneWidget);
+        expect(
+          find.text('Arthit was rescued unharmed and testified in person.'),
+          findsOneWidget,
+        );
+        expect(
+          find.text('Article 157 warrants executed at Wat Molilok pier.'),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+
+        await tester.pumpWidget(
+          const MaterialApp(
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: CampaignEndingSummaryCard(
+                  summary: summary,
+                  lang: 'sk',
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('SILNÉ DÔKAZY'), findsOneWidget);
+        expect(find.text('Koniec I: Neprerušená reťaz dôkazov'), findsOneWidget);
+        expect(
+          find.text('Trestný súd v Bangkoku odsúdi všetkých sprisahancov vo všetkých bodoch.'),
+          findsOneWidget,
+        );
+        expect(find.textContaining('6/7'), findsOneWidget);
+        expect(find.text('TLAK: 25'), findsOneWidget);
+        expect(
+          find.text('Arthit bol zachránený bez zranení a svedčil osobne.'),
+          findsOneWidget,
+        );
+        expect(
+          find.text('Zatykače podľa § 157 vykonané na móle Wat Molilok.'),
+          findsOneWidget,
+        );
         expect(tester.takeException(), isNull);
       },
     );

@@ -67,10 +67,17 @@ class _SyntacticLaserCutterWidgetState extends ConsumerState<SyntacticLaserCutte
     });
   }
 
+  String _normalizeRole(String? raw) {
+    final normalized = (raw ?? '').trim().toUpperCase();
+    if (normalized == 'TIME') return 'TIME_PARTICLE';
+    return normalized;
+  }
+
   void _updateCutsComplete() {
     final validSet = widget.validCutIndices.toSet();
     if (_placedCuts.length == validSet.length && _placedCuts.containsAll(validSet)) {
       _cutsComplete = true;
+      _checkCompletion();
     } else {
       _cutsComplete = false;
     }
@@ -88,8 +95,9 @@ class _SyntacticLaserCutterWidgetState extends ConsumerState<SyntacticLaserCutte
 
     bool allCorrect = true;
     for (int i = 0; i < widget.tokens.length; i++) {
-      final expected = widget.tokens[i].posTag.toUpperCase();
-      final assigned = _assignedRoles[i]?.toUpperCase();
+      final expected = _normalizeRole(widget.tokens[i].posTag);
+      if (expected.isEmpty) continue;
+      final assigned = _normalizeRole(_assignedRoles[i]);
       if (assigned != expected) {
         allCorrect = false;
         break;
@@ -103,7 +111,7 @@ class _SyntacticLaserCutterWidgetState extends ConsumerState<SyntacticLaserCutte
   }
 
   Color _getRoleColor(String? role) {
-    switch (role?.toUpperCase()) {
+    switch (_normalizeRole(role)) {
       case 'SUBJECT':
         return SyndicateColors.roleSubject;
       case 'VERB':
@@ -112,6 +120,13 @@ class _SyntacticLaserCutterWidgetState extends ConsumerState<SyntacticLaserCutte
         return SyndicateColors.roleObject;
       case 'TIME_PARTICLE':
         return SyndicateColors.roleTimeParticle;
+      case 'MODIFIER':
+      case 'ADVERB':
+        return SyndicateColors.neonAmber;
+      case 'PREPOSITION':
+        return SyndicateColors.neonCyan;
+      case 'PLACE':
+        return const Color(0xFFA78BFA);
       default:
         return SyndicateColors.textSecondary;
     }
@@ -345,7 +360,14 @@ class _SyntacticLaserCutterWidgetState extends ConsumerState<SyntacticLaserCutte
   }
 
   Widget _buildTokenRoleRow(int index, ThaiToken token) {
-    const roles = ['SUBJECT', 'VERB', 'OBJECT', 'TIME_PARTICLE'];
+    final expectedRole = _normalizeRole(token.posTag);
+    final roles = <String>['SUBJECT', 'VERB', 'OBJECT', 'TIME_PARTICLE'];
+    for (final t in widget.tokens) {
+      final normalized = _normalizeRole(t.posTag);
+      if (normalized.isNotEmpty && !roles.contains(normalized)) {
+        roles.add(normalized);
+      }
+    }
     final assigned = _assignedRoles[index];
     final lang = ref.read(appLanguageProvider);
 
@@ -367,38 +389,42 @@ class _SyntacticLaserCutterWidgetState extends ConsumerState<SyntacticLaserCutte
                   style: SyndicateTheme.thaiStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
               ),
-              Text(
-                '(${token.meaningFor(lang)})',
-                style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
+              Expanded(
+                child: Text(
+                  '(${token.meaningFor(lang)})',
+                  style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 13),
+                ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: roles.map((role) {
-              final isSelected = assigned?.toUpperCase() == role;
-              final color = _getRoleColor(role);
+          if (expectedRole.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: roles.map((role) {
+                final isSelected = _normalizeRole(assigned) == role;
+                final color = _getRoleColor(role);
 
-              return ChoiceChip(
-                label: Text(
-                  AppStrings.get('pos_${role.toLowerCase()}', lang),
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold,
-                    color: isSelected ? Colors.black : color,
+                return ChoiceChip(
+                  label: Text(
+                    AppStrings.get('pos_${role.toLowerCase()}', lang),
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                      color: isSelected ? Colors.black : color,
+                    ),
                   ),
-                ),
-                selected: isSelected,
-                selectedColor: color,
-                backgroundColor: SyndicateColors.surface,
-                onSelected: (val) {
-                  if (val) _onAssignRole(index, role);
-                },
-              );
-            }).toList(),
-          ),
+                  selected: isSelected,
+                  selectedColor: color,
+                  backgroundColor: SyndicateColors.surface,
+                  onSelected: (val) {
+                    if (val) _onAssignRole(index, role);
+                  },
+                );
+              }).toList(),
+            ),
+          ],
         ],
       ),
     );

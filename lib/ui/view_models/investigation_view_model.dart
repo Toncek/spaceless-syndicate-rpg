@@ -167,6 +167,7 @@ class InvestigationViewModel extends ChangeNotifier {
       for (final hotspot in node.hotspots) {
         for (final token in hotspot.tokens) {
           dict[token.id] = token;
+          dict['${node.sceneId}_${hotspot.id}_${token.id}'] = token;
         }
       }
     }
@@ -185,8 +186,12 @@ class InvestigationViewModel extends ChangeNotifier {
     for (final node in caseFile.nodes) {
       for (final hotspot in node.hotspots) {
         for (final token in hotspot.tokens) {
+          final existing = casebookService.getEntry(token.id);
+          final effectiveId = (existing == null || existing.th == token.th)
+              ? token.id
+              : '${node.sceneId}_${hotspot.id}_${token.id}';
           casebookService.registerWord(
-            wordId: token.id,
+            wordId: effectiveId,
             th: token.th,
             confirmedEn: token.en,
           );

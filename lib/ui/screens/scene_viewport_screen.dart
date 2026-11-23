@@ -500,18 +500,27 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
             vm.storyState,
           )
         : const <StoryBeat>[];
+    final showEndingSummary = allSolved &&
+        node.sceneId == 'act4_criminal_court_20' &&
+        vm.campaignEndingSummary != null;
 
-    if (chapterEvidence.isEmpty && closingBeats.isEmpty) {
+    if (chapterEvidence.isEmpty && closingBeats.isEmpty && !showEndingSummary) {
       return const [];
     }
 
     return [
-      EvidenceAndAftermathPanel(
-        evidenceRecords: chapterEvidence,
-        closingBeats: closingBeats,
-        syndicateHeat: vm.storyState.syndicateHeat,
-        lang: lang,
-      ),
+      if (chapterEvidence.isNotEmpty || closingBeats.isNotEmpty)
+        EvidenceAndAftermathPanel(
+          evidenceRecords: chapterEvidence,
+          closingBeats: closingBeats,
+          syndicateHeat: vm.storyState.syndicateHeat,
+          lang: lang,
+        ),
+      if (showEndingSummary)
+        CampaignEndingSummaryCard(
+          summary: vm.campaignEndingSummary!,
+          lang: lang,
+        ),
     ];
   }
 
@@ -603,6 +612,11 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
     final currentIdx = nodes.indexWhere((n) => n.sceneId == node.sceneId);
     final hasPrev = currentIdx > 0;
     final hasNext = currentIdx >= 0 && currentIdx < nodes.length - 1;
+    final currentAct = vm.currentCase?.act ?? 1;
+    final canAdvanceAct = !hasNext &&
+        allSolved &&
+        currentAct < 4 &&
+        vm.isActUnlocked(currentAct + 1);
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -670,6 +684,21 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
                   icon: const Icon(Icons.arrow_forward, size: 16),
                   label: Text(AppStrings.get('btn_next_chapter', lang)),
                   onPressed: () => vm.navigateToNode(nodes[currentIdx + 1].sceneId),
+                ),
+              if (canAdvanceAct)
+                ElevatedButton.icon(
+                  key: const ValueKey('next_act_button'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: SyndicateColors.successEmerald,
+                    foregroundColor: Colors.black,
+                  ),
+                  icon: const Icon(Icons.arrow_forward, size: 16),
+                  label: Text(
+                    lang == 'sk'
+                        ? 'Ďalší akt (Akt ${currentAct + 1})'
+                        : 'Next Act (Act ${currentAct + 1})',
+                  ),
+                  onPressed: () => vm.loadAct(currentAct + 1),
                 ),
             ],
           ),

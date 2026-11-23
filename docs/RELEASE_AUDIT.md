@@ -54,3 +54,15 @@
 ## 3. Remaining Human Sign-Off Items (Non-Blocking for Code Completion)
 1. **Native Thai Linguistic Review (`NEEDS_THAI_REVIEW`):** Populate verified `syllables` arrays and `posTag` metadata for the 54 tokens in Act I (Ch. 2–4), Act III (Ch. 11–15), and Act IV (Ch. 16–20), and review the 6 flagged orthography/slang items listed in `docs/THAI_CONTENT_AUDIT.md`.
 2. **Legal / Cultural Sensitivity Review (`NEEDS_LEGAL_CULTURAL_REVIEW`):** Review dramatized Thai crime-fiction parallels in Chapters 1–20 prior to public store distribution.
+
+---
+
+## 4. Release-Readiness Polish
+
+The following final release-readiness fixes were verified and integrated on top of G00–G12:
+
+- **POS-Tag Normalization (`SyntacticLaserCutterWidget`):** Normalized case/variant part-of-speech tags so all token POS badges render consistently across Acts I–IV.
+- **Generic Token ID Disambiguation:** Disambiguated colliding generic token IDs during SRS casebook registration (`${sceneId}_${hotspotId}_${tokenId}` when `th` differs) so shared vocab entries never overwrite distinct words.
+- **Startup Persistence Restoration (`BangkokMapScreen`):** Startup initialization now awaits `SrsCasebookService.loadFromPrefs()` and `InvestigationViewModel.loadStoryProgress()` before loading the saved act (`currentAct.clamp(1, 4)`) and restoring the saved chapter (`navigateToNode(savedChapterId)`), with dynamic Act 1–4 EN/SK banner subtitles.
+- **Chapter 20 `CampaignEndingSummaryCard` UI:** Surfaced the deterministic `CampaignEndingSummaryCard` at the conclusion of Chapter 20 (`act4_criminal_court_20`) to display localized ending tiers and campaign stats.
+- **Android Launcher Label:** Updated `android/app/src/main/AndroidManifest.xml` `android:label` to `"The Spaceless Syndicate"`.

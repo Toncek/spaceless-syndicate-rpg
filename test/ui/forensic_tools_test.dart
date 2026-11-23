@@ -343,4 +343,92 @@ void main() {
     expect(solved, true);
     expect(find.text('CORRECT!'), findsOneWidget);
   });
+
+  testWidgets('SyntacticLaserCutterWidget solves extended POS tags (MODIFIER, ADVERB, TIME, PREPOSITION, PLACE)', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.view.resetPhysicalSize());
+    bool solved = false;
+    final tokens = [
+      const ThaiToken(id: '1', th: 'มาก', en: 'very', enph: 'maak', posTag: 'MODIFIER'),
+      const ThaiToken(id: '2', th: 'ไว', en: 'fast', enph: 'wai', posTag: 'ADVERB'),
+      const ThaiToken(id: '3', th: 'วาน', en: 'yesterday', enph: 'waan', posTag: 'TIME'),
+      const ThaiToken(id: '4', th: 'ใน', en: 'in', enph: 'nai', posTag: 'PREPOSITION'),
+      const ThaiToken(id: '5', th: 'ตลาด', en: 'market', enph: 'talaat', posTag: 'PLACE'),
+    ];
+
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          home: Scaffold(
+            body: SyntacticLaserCutterWidget(
+              rawContinuousThai: 'มากไววานในตลาด',
+              validCutIndices: const [3, 5, 8, 10],
+              forbiddenVowelFrameCuts: const [],
+              tokens: tokens,
+              onSolved: (val) => solved = val,
+            ),
+          ),
+        ),
+      ),
+    );
+
+    for (final slotIdx in [3, 5, 8, 10]) {
+      final slot = find.byKey(ValueKey('cut_slot_$slotIdx'));
+      await tester.ensureVisible(slot);
+      await tester.tap(slot);
+      await tester.pump();
+    }
+
+    expect(find.text('ASSIGN SYNTACTIC ROLES:'), findsOneWidget);
+    expect(solved, false);
+
+    final expectedChipLabels = ['MODIFIER', 'ADVERB', 'TIME_PARTICLE', 'PREPOSITION', 'PLACE'];
+    for (int i = 0; i < expectedChipLabels.length; i++) {
+      final chip = find.widgetWithText(ChoiceChip, expectedChipLabels[i]).at(i);
+      await tester.ensureVisible(chip);
+      await tester.tap(chip);
+      await tester.pump();
+    }
+
+    expect(solved, true);
+    expect(find.text('VERIFIED'), findsOneWidget);
+  });
+
+  testWidgets('SyntacticLaserCutterWidget auto-solves empty posTag tokens when all valid cuts are placed', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.view.resetPhysicalSize());
+    bool solved = false;
+    final tokens = [
+      const ThaiToken(id: '1', th: 'มา', en: 'come', enph: 'maa', posTag: ''),
+      const ThaiToken(id: '2', th: 'ไป', en: 'go', enph: 'pai', posTag: ''),
+    ];
+
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          home: Scaffold(
+            body: SyntacticLaserCutterWidget(
+              rawContinuousThai: 'มาไป',
+              validCutIndices: const [2],
+              forbiddenVowelFrameCuts: const [],
+              tokens: tokens,
+              onSolved: (val) => solved = val,
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(solved, false);
+
+    await tester.ensureVisible(find.byKey(const ValueKey('cut_slot_2')));
+    await tester.tap(find.byKey(const ValueKey('cut_slot_2')));
+    await tester.pump();
+
+    expect(solved, true);
+    expect(find.text('VERIFIED'), findsOneWidget);
+    expect(find.byType(ChoiceChip), findsNothing);
+  });
 }

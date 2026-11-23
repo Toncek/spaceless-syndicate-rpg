@@ -36,9 +36,18 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
             showDialog(context: context, builder: (_) => const HowToPlayTutorialModal());
           }
         }
+        await ref.read(srsCasebookServiceProvider).loadFromPrefs();
+        if (!mounted) return;
         final vm = ref.read(investigationViewModelProvider);
+        await vm.loadStoryProgress();
+        if (!mounted) return;
         if (vm.currentCase == null && !vm.isLoading) {
-          vm.loadAct1();
+          final savedAct = vm.storyState.currentAct.clamp(1, 4);
+          final savedChapterId = vm.storyState.currentChapterId;
+          await vm.loadAct(savedAct);
+          if (mounted && savedChapterId.isNotEmpty) {
+            vm.navigateToNode(savedChapterId);
+          }
         }
       });
     }
@@ -184,9 +193,7 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          ref.watch(appLanguageProvider) == 'sk' 
-                              ? '1. Dejstvo: Nočný trh s jedlom • OBEC Lingvistická Fáza 1 (Jednoslabičné slová & Traiyang)'
-                              : 'Act 1: Night Food Market • OBEC Linguistic Stage 1 (Monosyllables & Traiyang)',
+                          _actSubtitle(caseFile?.act ?? 1, ref.watch(appLanguageProvider)),
                           style: const TextStyle(color: SyndicateColors.textSecondary, fontSize: 12),
                         ),
                         if (caseFile != null) ...[
@@ -561,5 +568,28 @@ class _BangkokMapScreenState extends ConsumerState<BangkokMapScreen> {
         ],
       ),
     );
+  }
+
+  String _actSubtitle(int act, String lang) {
+    final isSk = lang == 'sk';
+    switch (act) {
+      case 2:
+        return isSk
+            ? '2. Dejstvo: Neónový dopravný uzol • OBEC Lingvistická Fáza 2 (Páry vysokej/nízkej triedy & tóny)'
+            : 'Act 2: Neon Transit Hub • OBEC Linguistic Stage 2 (High/Low Pairs & Tones)';
+      case 3:
+        return isSk
+            ? '3. Dejstvo: Vysielacia veža • OBEC Lingvistická Fáza 3 (Tónové trojice & Kham Phuan)'
+            : 'Act 3: Broadcast Tower • OBEC Linguistic Stage 3 (Tone Triads & Kham Phuan)';
+      case 4:
+        return isSk
+            ? '4. Dejstvo: Svätyňa Wat Molilok • OBEC Lingvistická Fáza 4 (Karant & právna syntax)'
+            : 'Act 4: Wat Molilok Sanctuary • OBEC Linguistic Stage 4 (Karant & Legal Syntax)';
+      case 1:
+      default:
+        return isSk
+            ? '1. Dejstvo: Nočný trh s jedlom • OBEC Lingvistická Fáza 1 (Jednoslabičné slová & Traiyang)'
+            : 'Act 1: Night Food Market • OBEC Linguistic Stage 1 (Monosyllables & Traiyang)';
+    }
   }
 }

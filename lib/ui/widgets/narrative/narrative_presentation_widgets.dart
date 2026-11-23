@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../data/models/story_schema_v2.dart';
 import '../../../data/models/story_state_models.dart';
+import '../../../services/story_engine.dart';
 import '../../theme/syndicate_theme.dart';
 
 /// Renders a sequence of data-driven [StoryBeat] items with speaker identity,
@@ -747,6 +748,214 @@ class EvidenceAndAftermathPanel extends StatelessWidget {
                   : 'CHAPTER AFTERMATH',
               beats: closingBeats,
               lang: lang,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Renders the deterministic Chapter 20 campaign ending tier, evidence count,
+/// hostage outcome, syndicate heat, and key aftermath outcomes.
+class CampaignEndingSummaryCard extends StatelessWidget {
+  final CampaignEndingSummary summary;
+  final String lang;
+
+  const CampaignEndingSummaryCard({
+    super.key,
+    required this.summary,
+    this.lang = 'en',
+  });
+
+  Color _tierColor(EndingTier tier) {
+    switch (tier) {
+      case EndingTier.strongEvidence:
+        return SyndicateColors.successEmerald;
+      case EndingTier.compromisedJustice:
+        return SyndicateColors.neonAmber;
+      case EndingTier.exposedPartialAccountability:
+        return SyndicateColors.alertCrimson;
+    }
+  }
+
+  String _tierLabel(EndingTier tier) {
+    if (lang == 'sk') {
+      switch (tier) {
+        case EndingTier.strongEvidence:
+          return 'SILNÉ DÔKAZY';
+        case EndingTier.compromisedJustice:
+          return 'KOMPROMITOVANÁ SPRAVODLIVOSŤ';
+        case EndingTier.exposedPartialAccountability:
+          return 'ČIASTOČNÁ ZODPOVEDNOSŤ';
+      }
+    }
+    switch (tier) {
+      case EndingTier.strongEvidence:
+        return 'STRONG EVIDENCE';
+      case EndingTier.compromisedJustice:
+        return 'COMPROMISED JUSTICE';
+      case EndingTier.exposedPartialAccountability:
+        return 'PARTIAL ACCOUNTABILITY';
+    }
+  }
+
+  String _hostageOutcomeLabel() {
+    if (lang == 'sk') {
+      if (summary.hostageUnharmed) return 'Rukojemník: Zachránený bez zranení';
+      if (summary.hostageSaved) return 'Rukojemník: Zachránený (zranený)';
+      return 'Rukojemník: Nepotvrdené';
+    }
+    if (summary.hostageUnharmed) return 'Hostage: Rescued Unharmed';
+    if (summary.hostageSaved) return 'Hostage: Rescued (Injured)';
+    return 'Hostage: Unconfirmed';
+  }
+
+  Widget _buildMetricBadge({
+    required String label,
+    required Color color,
+  }) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(4),
+        border: Border.all(color: color.withValues(alpha: 0.5)),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          color: color,
+          fontSize: 10,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tierColor = _tierColor(summary.tier);
+    final evidenceLabel = lang == 'sk'
+        ? 'DÔKAZY: ${summary.corroboratedEvidenceCount}/${summary.totalEvidenceCount} POTVRDENÝCH'
+        : 'EVIDENCE: ${summary.corroboratedEvidenceCount}/${summary.totalEvidenceCount} CORROBORATED';
+    final heatLabel = lang == 'sk'
+        ? 'TLAK: ${summary.syndicateHeat}'
+        : 'HEAT: ${summary.syndicateHeat}';
+
+    return Container(
+      key: const ValueKey('campaign_ending_summary_card'),
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: SyndicateColors.surface.withValues(alpha: 0.96),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: tierColor.withValues(alpha: 0.7), width: 1.5),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.gavel_outlined, color: tierColor, size: 16),
+                  const SizedBox(width: 6),
+                  Text(
+                    lang == 'sk' ? 'ZÁVER KAMPANE' : 'CAMPAIGN VERDICT',
+                    style: GoogleFonts.orbitron(
+                      color: tierColor,
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 0.9,
+                    ),
+                  ),
+                ],
+              ),
+              _buildMetricBadge(label: _tierLabel(summary.tier), color: tierColor),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            summary.title.forLang(lang),
+            style: GoogleFonts.orbitron(
+              color: SyndicateColors.textPrimary,
+              fontSize: 13.5,
+              fontWeight: FontWeight.bold,
+              height: 1.35,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            summary.summary.forLang(lang),
+            style: GoogleFonts.sarabun(
+              color: SyndicateColors.textSecondary,
+              fontSize: 13,
+              height: 1.45,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              _buildMetricBadge(
+                label: evidenceLabel,
+                color: SyndicateColors.neonCyan,
+              ),
+              _buildMetricBadge(
+                label: _hostageOutcomeLabel(),
+                color: summary.hostageUnharmed
+                    ? SyndicateColors.successEmerald
+                    : SyndicateColors.neonAmber,
+              ),
+              _buildMetricBadge(
+                label: heatLabel,
+                color: SyndicateColors.alertCrimson,
+              ),
+            ],
+          ),
+          if (summary.keyOutcomes.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text(
+              lang == 'sk' ? 'KĽÚČOVÉ VÝSLEDKY' : 'KEY OUTCOMES',
+              style: GoogleFonts.orbitron(
+                color: SyndicateColors.neonCyan,
+                fontSize: 10.5,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 0.8,
+              ),
+            ),
+            const SizedBox(height: 6),
+            ...summary.keyOutcomes.map(
+              (outcome) => Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.check_circle_outline,
+                      color: tierColor,
+                      size: 14,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        outcome.forLang(lang),
+                        style: GoogleFonts.sarabun(
+                          color: SyndicateColors.textPrimary,
+                          fontSize: 12.5,
+                          height: 1.4,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ],
         ],
