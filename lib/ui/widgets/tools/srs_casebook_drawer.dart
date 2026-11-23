@@ -142,7 +142,13 @@ class _SrsCasebookDrawerState extends ConsumerState<SrsCasebookDrawer> {
                     );
                   }
                 },
-                child: Text(AppStrings.get('btn_practice_learn', lang)),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    AppStrings.get('btn_practice_learn', lang),
+                    maxLines: 1,
+                  ),
+                ),
               ),
             ),
 

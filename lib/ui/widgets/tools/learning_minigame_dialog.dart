@@ -62,32 +62,35 @@ class _LearningMinigameDialogState extends ConsumerState<LearningMinigameDialog>
     final lang = ref.watch(appLanguageProvider);
 
     return Dialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       backgroundColor: SyndicateColors.background,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: const BorderSide(color: SyndicateColors.neonCyan, width: 2),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                '🎓 ${AppStrings.get('practice_learn_title', lang)}',
-                style: GoogleFonts.orbitron(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: SyndicateColors.neonCyan,
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  '🎓 ${AppStrings.get('practice_learn_title', lang)}',
+                  style: GoogleFonts.orbitron(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: SyndicateColors.neonCyan,
+                  ),
+                  textAlign: TextAlign.center,
                 ),
-                textAlign: TextAlign.center,
               ),
-            ),
-            const SizedBox(height: 20),
-            content,
-          ],
+              const SizedBox(height: 20),
+              content,
+            ],
+          ),
         ),
       ),
     );
@@ -100,7 +103,18 @@ class _LearningMinigameDialogState extends ConsumerState<LearningMinigameDialog>
 
     return Column(
       children: [
-        Text(token.th, style: const TextStyle(fontSize: 48, color: SyndicateColors.neonCyan), textAlign: TextAlign.center),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            token.th,
+            style: SyndicateTheme.thaiStyle(
+              fontSize: 40,
+              fontWeight: FontWeight.bold,
+              color: SyndicateColors.neonCyan,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
         Text(token.enph, style: const TextStyle(fontSize: 24, color: SyndicateColors.textSecondary), textAlign: TextAlign.center),
         Text(token.meaningFor(lang), style: const TextStyle(fontSize: 24, color: SyndicateColors.textPrimary), textAlign: TextAlign.center),
         const SizedBox(height: 16),
@@ -205,7 +219,18 @@ class _LearningMinigameDialogState extends ConsumerState<LearningMinigameDialog>
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 10),
-        Text(currentToken.th, style: const TextStyle(fontSize: 42, color: Colors.white), textAlign: TextAlign.center),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            currentToken.th,
+            style: SyndicateTheme.thaiStyle(
+              fontSize: 36,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
         IconButton(
           icon: const Icon(Icons.volume_up, color: SyndicateColors.neonCyan),
           onPressed: () => vm.ttsService.playNormal(currentToken.th),
@@ -332,27 +357,48 @@ class _LearningMinigameDialogState extends ConsumerState<LearningMinigameDialog>
         ),
         const SizedBox(height: 20),
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: SyndicateColors.alertCrimson, foregroundColor: Colors.white),
-              onPressed: () {
-                if (_builtSentence.isNotEmpty) {
-                  setState(() {
-                    _shuffledSentenceTokens.add(_builtSentence.last);
-                    _builtSentence.removeLast();
-                  });
-                }
-              },
-              child: Text(AppStrings.get('btn_step_back', lang)),
-            ),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: isCorrect ? SyndicateColors.successEmerald : SyndicateColors.surfaceBorder, 
-                foregroundColor: Colors.black,
+            Expanded(
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: SyndicateColors.alertCrimson,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                ),
+                onPressed: () {
+                  if (_builtSentence.isNotEmpty) {
+                    setState(() {
+                      _shuffledSentenceTokens.add(_builtSentence.last);
+                      _builtSentence.removeLast();
+                    });
+                  }
+                },
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    AppStrings.get('btn_step_back', lang),
+                    maxLines: 1,
+                  ),
+                ),
               ),
-              onPressed: isCorrect ? () => Navigator.of(context).pop() : null,
-              child: Text(lang == 'sk' ? 'Dokončiť' : 'Finish'),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: isCorrect ? SyndicateColors.successEmerald : SyndicateColors.surfaceBorder,
+                  foregroundColor: Colors.black,
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                ),
+                onPressed: isCorrect ? () => Navigator.of(context).pop() : null,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    lang == 'sk' ? 'Dokončiť' : 'Finish',
+                    maxLines: 1,
+                  ),
+                ),
+              ),
             ),
           ],
         ),

@@ -587,9 +587,13 @@ class _SceneViewportScreenState extends ConsumerState<SceneViewportScreen> {
                 foregroundColor: Colors.black,
               ),
               icon: const Icon(Icons.school, size: 18),
-              label: Text(
-                AppStrings.get('btn_practice_learn', lang),
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+              label: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  AppStrings.get('btn_practice_learn', lang),
+                  maxLines: 1,
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                ),
               ),
               onPressed: () {
                 showDialog(
