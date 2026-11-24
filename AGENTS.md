@@ -93,3 +93,7 @@
 
 ## Verification commands
 - Run `flutter analyze` and `flutter test` for relevant implementation work.
+
+## Local Image Generation (`vega64_generate_image` / `vega64-img`)
+- Generate 2D cyber-noir Bangkok case backdrops, character portraits, and forensic item sprites locally via the `vega64_generate_image` MCP tool or `~/.local/bin/vega64-img` (SDXL Lightning 4-step with `--vae-tiling`; auto-pauses/restarts `vega64-llm.service`).
+- Keep prompts aligned with the dark cyber-noir Bangkok palette (matching `context.themeBackground` / `context.themeSurface`, never stark white backgrounds), register new files in `assets/` + `pubspec.yaml`, and verify `flutter_gen` / `flutter analyze` asset checks.
