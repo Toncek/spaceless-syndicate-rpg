@@ -3,7 +3,7 @@
 ## 1. Repository Baseline
 - **Repository Root:** `/home/toncek/work/projects/spaceless-syndicate-rpg`
 - **Branch:** `main` (`fc8e454`)
-- **Initial Working-Tree Status:** Clean (`git status --short` empty prior to goal execution; legacy `jules-orchestrator` hook disabled per user request).
+- **Initial Working-Tree Status:** Clean (`git status --short` empty prior to goal execution).
 - **Flutter / Dart Versions:**
   - `Flutter 3.44.0-0.2.pre • channel beta` (revision `8dc49c65cc`)
   - `Dart SDK version: 3.12.0-327.3.beta (beta) on "linux_x64"`

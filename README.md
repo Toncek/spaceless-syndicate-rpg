@@ -29,10 +29,8 @@
 
 ---
 
-## AI-First Development via Google Jules Agents
-This repository is architected specifically for **autonomous development via Google Jules agents**.
+## Development Guidelines
 - Read **`AGENTS.md`** before making any changes.
-- Lead orchestrators MUST decompose features into small, isolated, non-overlapping file scopes and **delegate maximum implementation work to Jules subagents**.
 
 ## Quick Commands
 - Fetch dependencies: `flutter pub get`
