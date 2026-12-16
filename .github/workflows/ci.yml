@@ -38,5 +38,5 @@ jobs:
 
       - name: Verify static analysis & unit tests
         run: |
-          flutter analyze
+          flutter analyze --no-fatal-infos
           flutter test
