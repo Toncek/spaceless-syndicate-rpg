@@ -1,7 +1,7 @@
 # Gemini Goal Progress — Autonomous Story-Driven Upgrade (G00–G12)
 
 ## 1. Repository Baseline
-- **Repository Root:** `/home/toncek/work/projects/spaceless-syndicate-rpg`
+- **Repository Root:** `spaceless-syndicate-rpg`
 - **Branch:** `main` (`fc8e454`)
 - **Initial Working-Tree Status:** Clean (`git status --short` empty prior to goal execution).
 - **Flutter / Dart Versions:**

@@ -1,6 +1,20 @@
 # The Spaceless Syndicate: Echoes of Bangkok
 
+[![CI Tests & Static Analysis](https://github.com/Toncek/spaceless-syndicate-rpg/actions/workflows/ci.yml/badge.svg)](https://github.com/Toncek/spaceless-syndicate-rpg/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Flutter](https://img.shields.io/badge/Flutter-Dart%203.11%2B-02569B?logo=flutter)](https://flutter.dev)
+
 **A 2D Point-and-Click / Node-Based Linguistic Detective RPG** teaching English speakers real Thai script, phonetics, and spaceless syntax through forensic investigation in cyber-noir Bangkok.
+
+> **Try the Live Interactive Demo:** Play the standalone **Syntactic Laser-Cutter** mini-game online at **[toncek.github.io/anton_skapik_cv/apps/](https://toncek.github.io/anton_skapik_cv/apps/)**.
+
+---
+
+## Engineering & Architecture Highlights
+- **Custom Canvas UI (`CustomPainter`):** Bespoke cyber-noir forensic instruments including an acoustic tone-contour oscilloscope (`_ToneContourPainter`), wiretap spectrogram (`SpectrogramPainter`), and interactive audio line scrubber (`_ScrubberPainter`).
+- **Deterministic Story & SRS State Machine:** Riverpod-backed `StoryEngine`, `SrsCasebookService`, and `StoryProgressRepository` drive branching chapter state, save migration, and spaced-repetition word decay without non-deterministic side effects.
+- **Schema & Content Validation:** Strict `StorySchemaV2` models and `CaseContentValidator` verify case JSON assets across all 4 acts for structural integrity, token alignment, and linguistic metadata.
+- **Automated Verification Suite:** 46 Dart test files (`flutter test`) covering story progression, act arcs, SRS decay, schema validation, services, and custom UI widgets.
 
 ---
 
@@ -29,11 +43,13 @@
 
 ---
 
-## Development Guidelines
-- Read **`AGENTS.md`** before making any changes.
-
-## Quick Commands
+## Verification & Local Setup
+Ensure you have the Flutter SDK (Dart 3.11+) installed, then run:
 - Fetch dependencies: `flutter pub get`
-- Static analysis: `flutter analyze`
-- Run tests: `flutter test`
-- Run Python case generators: `PYTHONPATH=. python3 -m pytest`
+- Run static analysis: `flutter analyze`
+- Run the automated test suite: `flutter test`
+
+## Contributing & Security
+- Contributions are welcome via pull requests targeting `main`. Please ensure `flutter analyze` reports zero issues and `flutter test` passes before opening a PR.
+- Security issues should be reported privately as described in [SECURITY.md](SECURITY.md).
+- Released under the [MIT License](LICENSE).
