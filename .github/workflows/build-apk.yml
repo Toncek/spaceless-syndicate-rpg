@@ -14,7 +14,7 @@ on:
       retention_days:
         description: 'Artifact retention period (days)'
         required: false
-        default: '1'
+        default: '90'
         type: string
   schedule:
     # 8:20 PM Bangkok time (13:20 UTC daily) - Strategy C (Hybrid)
@@ -22,7 +22,7 @@ on:
 
 permissions:
   contents: read
-  actions: read
+  actions: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.event.inputs.build_type || 'scheduled' }}
@@ -73,16 +73,22 @@ jobs:
             fi
 
             if [ -z "$COMMITS" ]; then
-              echo "should_build=false" >> "$GITHUB_OUTPUT"
-              echo "### ℹ️ Daily APK Build Skipped (8:20 PM Bangkok)" >> "$GITHUB_STEP_SUMMARY"
-              echo "No new commits detected ${CHECK_TYPE}. Actions minutes preserved." >> "$GITHUB_STEP_SUMMARY"
-              exit 0
+              NON_EXPIRED_COUNT=$(gh api --paginate "/repos/${GITHUB_REPOSITORY}/actions/artifacts" --jq '[.artifacts[] | select(.expired == false)] | length' 2>/dev/null | awk '{s+=$1} END {print s+0}')
+              if [ "${NON_EXPIRED_COUNT:-0}" -gt 0 ]; then
+                echo "should_build=false" >> "$GITHUB_OUTPUT"
+                echo "### ℹ️ Daily APK Build Skipped (8:20 PM Bangkok)" >> "$GITHUB_STEP_SUMMARY"
+                echo "No new commits detected ${CHECK_TYPE}, and ${NON_EXPIRED_COUNT} non-expired artifact(s) remain available. Actions minutes preserved." >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+              echo "No new commits detected ${CHECK_TYPE}, but 0 non-expired artifacts exist. Triggering build to guarantee a downloadable APK."
+              echo "### 🔄 Scheduled APK Build Triggered (Artifact Recovery)" >> "$GITHUB_STEP_SUMMARY"
+              echo "No new commits detected ${CHECK_TYPE}, but no non-expired APK artifacts exist. Building to guarantee at least one downloadable APK." >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "### 🚀 New Commits Detected (${CHECK_TYPE})" >> "$GITHUB_STEP_SUMMARY"
+              echo '```text' >> "$GITHUB_STEP_SUMMARY"
+              echo "$COMMITS" >> "$GITHUB_STEP_SUMMARY"
+              echo '```' >> "$GITHUB_STEP_SUMMARY"
             fi
-
-            echo "### 🚀 New Commits Detected (${CHECK_TYPE})" >> "$GITHUB_STEP_SUMMARY"
-            echo '```text' >> "$GITHUB_STEP_SUMMARY"
-            echo "$COMMITS" >> "$GITHUB_STEP_SUMMARY"
-            echo '```' >> "$GITHUB_STEP_SUMMARY"
           fi
           echo "should_build=true" >> "$GITHUB_OUTPUT"
 
@@ -105,7 +111,7 @@ jobs:
         if: steps.quota-guard.outputs.should_build == 'true'
         env:
           INPUT_BUILD_TYPE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.build_type || 'debug' }}
-          INPUT_RETENTION: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.retention_days || '1' }}
+          INPUT_RETENTION: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.retention_days || '90' }}
           RUN_NUMBER: ${{ github.run_number }}
         run: |
           echo "BUILD_TYPE=$INPUT_BUILD_TYPE" >> "$GITHUB_ENV"
@@ -146,6 +152,87 @@ jobs:
           path: ${{ env.ARTIFACT_PATH }}
           retention-days: ${{ fromJSON(env.RETENTION_DAYS) }}
           if-no-files-found: error
+
+      - name: Prune Older APK Artifacts (Keep Latest Successful)
+        if: steps.quota-guard.outputs.should_build == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ARTIFACT_NAME: ${{ env.ARTIFACT_NAME }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          import time
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          run_id = int(os.environ["GITHUB_RUN_ID"])
+          artifact_name = os.environ["ARTIFACT_NAME"]
+
+          def gh_api(path, method="GET"):
+              cmd = [
+                  "gh", "api",
+                  "--method", method,
+                  "-H", "Accept: application/vnd.github+json",
+                  "-H", "X-GitHub-Api-Version: 2022-11-28",
+                  path,
+              ]
+              out = subprocess.check_output(cmd, text=True)
+              return json.loads(out) if out.strip() else {}
+
+          def list_non_expired_artifacts():
+              items = []
+              page = 1
+              while True:
+                  data = gh_api(f"/repos/{repo}/actions/artifacts?per_page=100&page={page}")
+                  batch = data.get("artifacts", [])
+                  if not batch:
+                      break
+                  items.extend(a for a in batch if not a.get("expired", False))
+                  if len(batch) < 100:
+                      break
+                  page += 1
+              return items
+
+          non_expired = []
+          matched = []
+          for attempt in range(3):
+              non_expired = list_non_expired_artifacts()
+              matched = [
+                  a for a in non_expired
+                  if (a.get("workflow_run") or {}).get("id") == run_id
+                  and a.get("name") == artifact_name
+              ]
+              if matched:
+                  break
+              if attempt < 2:
+                  time.sleep(2)
+
+          if not matched:
+              print(
+                  f"Fail-safe: newly uploaded artifact '{artifact_name}' for run {run_id} "
+                  "was not found among non-expired artifacts; skipping pruning."
+              )
+              raise SystemExit(0)
+
+          keep_artifact = max(matched, key=lambda a: (a.get("created_at", ""), a["id"]))
+          keep_id = keep_artifact["id"]
+          print(f"Verified newly uploaded artifact: id={keep_id}, name={keep_artifact.get('name')}")
+
+          if len(non_expired) <= 1:
+              print(f"Fail-safe: only {len(non_expired)} non-expired artifact(s) exist; skipping pruning.")
+              raise SystemExit(0)
+
+          deleted = 0
+          for artifact in non_expired:
+              if artifact["id"] == keep_id:
+                  continue
+              print(f"Deleting older artifact: id={artifact['id']}, name={artifact.get('name')}")
+              gh_api(f"/repos/{repo}/actions/artifacts/{artifact['id']}", method="DELETE")
+              deleted += 1
+
+          print(f"Pruned {deleted} older non-expired artifact(s); kept id={keep_id}.")
+          PY
 
       - name: Build Summary
         if: steps.quota-guard.outputs.should_build == 'true'

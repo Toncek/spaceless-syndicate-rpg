@@ -2,27 +2,151 @@ name: Cleanup Old Artifacts
 
 on:
   workflow_dispatch:
+    inputs:
+      age_days:
+        description: 'Delete non-protected artifacts older than this many days'
+        required: false
+        default: '2'
+        type: string
+
+permissions:
+  actions: write
 
 jobs:
   cleanup:
     runs-on: ubuntu-latest
     steps:
-      - name: Delete old artifacts
+      - name: Prune old artifacts while preserving latest successful APK
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AGE_DAYS: ${{ github.event.inputs.age_days || '2' }}
         run: |
-          DATE=$(date -d "2 days ago" -I)
-          echo "Looking for artifacts created before $DATE..."
-          gh api \
-            -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            /repos/${{ github.repository }}/actions/artifacts --paginate | \
-          jq -r ".artifacts[] | select(.created_at < \"$DATE\") | .url" | \
-          while read -r url; do
-            echo "Deleting $url"
-            gh api \
-              --method DELETE \
-              -H "Accept: application/vnd.github+json" \
-              -H "X-GitHub-Api-Version: 2022-11-28" \
-              "$url"
-          done
+          python3 - <<'PY'
+          from datetime import datetime, timedelta, timezone
+          import json
+          import os
+          import subprocess
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          raw_age = (os.environ.get("AGE_DAYS") or "2").strip()
+          age_days = float(raw_age)
+          if age_days < 0:
+              raise ValueError(f"age_days must be non-negative, got {raw_age!r}")
+
+          cutoff = datetime.now(timezone.utc) - timedelta(days=age_days)
+
+          def gh_api(path, method="GET"):
+              cmd = [
+                  "gh", "api",
+                  "--method", method,
+                  "-H", "Accept: application/vnd.github+json",
+                  "-H", "X-GitHub-Api-Version: 2022-11-28",
+                  path,
+              ]
+              out = subprocess.check_output(cmd, text=True)
+              return json.loads(out) if out.strip() else {}
+
+          def paginate(path_prefix, item_key):
+              items = []
+              page = 1
+              sep = "&" if "?" in path_prefix else "?"
+              while True:
+                  data = gh_api(f"{path_prefix}{sep}per_page=100&page={page}")
+                  batch = data.get(item_key, [])
+                  if not batch:
+                      break
+                  items.extend(batch)
+                  if len(batch) < 100:
+                      break
+                  page += 1
+              return items
+
+          def write_summary(lines):
+              text = "\n".join(lines) + "\n"
+              print(text, end="")
+              if summary_path:
+                  with open(summary_path, "a", encoding="utf-8") as fh:
+                      fh.write(text)
+
+          successful_runs = paginate(
+              f"/repos/{repo}/actions/workflows/build-apk.yml/runs?status=success",
+              "workflow_runs",
+          )
+          successful_run_ids = {r["id"] for r in successful_runs}
+
+          all_artifacts = paginate(f"/repos/{repo}/actions/artifacts", "artifacts")
+          non_expired = [a for a in all_artifacts if not a.get("expired", False)]
+          non_expired.sort(key=lambda a: (a.get("created_at", ""), a["id"]), reverse=True)
+
+          if not non_expired:
+              write_summary([
+                  "### 🧹 Artifact Cleanup Summary",
+                  f"- **Age threshold:** `{age_days:g} day(s)` (cutoff `{cutoff.isoformat()}`)",
+                  "- **Non-expired artifacts found:** `0`",
+                  "- **Deleted:** `0`",
+                  "- No non-expired artifacts exist; nothing to clean up.",
+              ])
+              raise SystemExit(0)
+
+          keep_artifact = None
+          keep_reason = ""
+
+          for artifact in non_expired:
+              run_id = (artifact.get("workflow_run") or {}).get("id")
+              if run_id in successful_run_ids:
+                  keep_artifact = artifact
+                  keep_reason = f"newest non-expired artifact from successful `build-apk.yml` run `{run_id}`"
+                  break
+
+          if keep_artifact is None:
+              for artifact in non_expired:
+                  name = (artifact.get("name") or "").lower()
+                  if "apk" in name or name.startswith("spaceless-syndicate-"):
+                      keep_artifact = artifact
+                      keep_reason = "fallback to newest non-expired APK artifact overall"
+                      break
+
+          if keep_artifact is None:
+              keep_artifact = non_expired[0]
+              keep_reason = "fallback to newest non-expired artifact overall"
+
+          keep_id = keep_artifact["id"]
+          deleted = []
+          retained = []
+
+          for artifact in non_expired:
+              aid = artifact["id"]
+              name = artifact.get("name", "")
+              created_str = artifact.get("created_at", "")
+              if aid == keep_id:
+                  retained.append((aid, name, created_str, "protected"))
+                  continue
+              created_dt = datetime.fromisoformat(created_str.replace("Z", "+00:00"))
+              if created_dt < cutoff:
+                  print(f"Deleting old artifact: id={aid}, name={name}, created_at={created_str}")
+                  gh_api(f"/repos/{repo}/actions/artifacts/{aid}", method="DELETE")
+                  deleted.append((aid, name, created_str))
+              else:
+                  retained.append((aid, name, created_str, "within age threshold"))
+
+          lines = [
+              "### 🧹 Artifact Cleanup Summary",
+              f"- **Age threshold:** `{age_days:g} day(s)` (cutoff `{cutoff.isoformat()}`)",
+              f"- **Successful `build-apk.yml` runs scanned:** `{len(successful_run_ids)}`",
+              f"- **Non-expired artifacts scanned:** `{len(non_expired)}`",
+              (
+                  f"- **Protected artifact:** `id={keep_id}` (`{keep_artifact.get('name')}`, "
+                  f"created `{keep_artifact.get('created_at')}`) — {keep_reason}"
+              ),
+              f"- **Deleted artifacts:** `{len(deleted)}`",
+              f"- **Retained artifacts:** `{len(retained)}`",
+          ]
+          if deleted:
+              lines.append("")
+              lines.append("#### Deleted")
+              for aid, name, created_str in deleted:
+                  lines.append(f"- `id={aid}` `{name}` (`{created_str}`)")
+
+          write_summary(lines)
+          PY
